@@ -1,0 +1,182 @@
+[
+  {
+    "id": "M-half",
+    "title": "Hệ số 2 bán cầu/cầu H",
+    "evidence": "08/12: tự nhận quên chia 2; 10/12: nhầm 1 pha và 3 pha",
+    "attribution": "user",
+    "remediation": "Viết ngay mức áp ±Ud/2 hoặc ±Ud trước khi Fourier.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-rms",
+    "title": "Biên độ, RMS cơ bản và RMS toàn phần",
+    "evidence": "19/12: ULL bth không phải rms; 19/12 thắc mắc RMS tổng",
+    "attribution": "mixed",
+    "remediation": "Tách mũ hat, RMS_n và RMS_T. Không lấy maUd làm RMS nếu là peak.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-line",
+    "title": "Dây/pha/cực",
+    "evidence": "10/12: nói nhầm áp dây lúc tính dòng; 18/12: tự sửa 000=0",
+    "attribution": "user",
+    "remediation": "Gắn nhãn UAN, UAB, UAO; R,L pha dùng UAN.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-power",
+    "title": "Công suất một pha/ba pha",
+    "evidence": "19/12: P1 quên hệ số 3; 10/12: nhầm S",
+    "attribution": "user",
+    "remediation": "P1=kRI1²; không lấy UI là P nếu lệch pha.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-duty",
+    "title": "RMS qua khóa",
+    "evidence": "19/12: dùng D·ILrms; tự nhận chưa biết căn duty",
+    "attribution": "user",
+    "remediation": "RMS=√(duty)·RMS dẫn, trung bình duty·I.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-current",
+    "title": "Dòng nguồn/khóa/cuộn cảm/tải",
+    "evidence": "12/12: IS khóa nhầm dòng nguồn; 18/12: BB IL=Id+Io chưa hiểu",
+    "attribution": "user",
+    "remediation": "Viết iin, iS, iD, iL và KCL từng trạng thái.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-top",
+    "title": "Nhầm topology buck/boost/chopper",
+    "evidence": "09/12: step-up hỏi Vo/(1−D)=Vs; 18/12: lấy Vo 100 của boost sang BB",
+    "attribution": "user",
+    "remediation": "Xác định tụ đầu ra, vị trí L, cực tính và vL trước.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-ripple",
+    "title": "Δi đỉnh-đỉnh và biên",
+    "evidence": "09/12 và 18/12: max/min tính lệch khỏi IL; 2Δ nhầm",
+    "attribution": "user",
+    "remediation": "Δ=i_max−i_min, biên = IL±Δ/2.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-sign",
+    "title": "Dấu áp diode và chiều công suất",
+    "evidence": "19/12: vS boost lấy Ud thay Vo; 09/12: II nhưng nguồn→tải",
+    "attribution": "user",
+    "remediation": "Đo vAK và vS theo chân; công suất u·i có dấu.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-quadrant",
+    "title": "Góc phần tư",
+    "evidence": "09/12: II và chiều tải về nguồn; 19/12: QIV không tồn tại riêng với E cố định dương",
+    "attribution": "mixed",
+    "remediation": "Xét dấu u và i; giới hạn QIV theo E cụ thể, không nói cầu H không có QIV.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-table",
+    "title": "Chuẩn hóa bảng hài",
+    "evidence": "19/12: bảng trợ lý không ghi chuẩn và user nhầm line/peak",
+    "attribution": "assistant_and_user",
+    "remediation": "Bảng 1 HK241 peak/(Ud/2), Bảng 4.3 slide 68 LL_RMS/Ud; không trộn.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-time",
+    "title": "Khoảng tích phân",
+    "evidence": "19/12: local RMS 1 Ts và total fundamental cycle; 10/12: tính RMS six-step",
+    "attribution": "user",
+    "remediation": "Ghi Ts hoặc T1 ở mẫu, check các khoảng tổng = 1.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-comparator",
+    "title": "Comparator hoặc bỏ dạng sóng",
+    "evidence": "19/12: vẽ gate và bỏ iS3, vL",
+    "attribution": "user",
+    "remediation": "Lập bảng gate, xoay đúng comparator; tally tất cả yêu cầu trước khi nộp.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-Z",
+    "title": "Cảm kháng hài",
+    "evidence": "19/12: quên bình phương Lω; dùng nhầm impedance để tính P",
+    "attribution": "user",
+    "remediation": "Z_n=hypot(R,nωL), I dùng RMS, P=RI².",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-alpha",
+    "title": "Góc kích / tắt / lệch pha",
+    "evidence": "26–27/11: thảo luận α<φ và β; chưa phải chứng cứ sai hoàn toàn",
+    "attribution": "learning_gap",
+    "remediation": "Xét nghiệm dòng và gate đủ dài, α>φ mới có zero gap.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-crit",
+    "title": "Giá trị tới hạn",
+    "evidence": "09/12: DCM/CCM, Rcrit tính nhầm; 18/12: tự nhận bấm nhầm",
+    "attribution": "user",
+    "remediation": "Đặt ILmin=0, đổi IL thành Io đúng topology.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-neutral",
+    "title": "Trung tính tải Y nổi",
+    "evidence": "18/12: 000 tự tính nhầm -2Ud/3 rồi sửa",
+    "attribution": "user",
+    "remediation": "uAN=(2sA−sB−sC)Ud/3, 000 &111=0.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  },
+  {
+    "id": "M-ma",
+    "title": "ma vs mf",
+    "evidence": "10/12: tự nhận lấy lộn mf ma",
+    "attribution": "user",
+    "remediation": "ma tỷ số biên độ, mf tỷ số tần số.",
+    "source_id": "CHAT",
+    "status": "DERIVED",
+    "priority": "P1"
+  }
+]

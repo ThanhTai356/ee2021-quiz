@@ -1,0 +1,1483 @@
+[
+  {
+    "id": "W-buck-ccm",
+    "signals": [
+      "gate",
+      "vL",
+      "iL",
+      "vS",
+      "vD_AK",
+      "iS",
+      "iD",
+      "iC",
+      "iin",
+      "u_o"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "segments": [
+        "[0,D)",
+        "[D,1)"
+      ],
+      "iL": [
+        "Imin+delta*x/D",
+        "Imax-delta*(x-D)/(1-D)"
+      ],
+      "Imin": "IL-delta/2",
+      "Imax": "IL+delta/2",
+      "values_from_states": [
+        "S-buck-on",
+        "S-buck-off"
+      ],
+      "u_o": "signed V plus optional capacitor ripple; integrate iC/C, subtract mean and flip sign for BB",
+      "parameters": "compute from F-buck-gain, -il, -rip; V=abs(Vo), Io=V/R"
+    },
+    "parameters": {
+      "Vs": 48,
+      "D": 0.4,
+      "L": 0.001,
+      "C": 0.00022,
+      "fs": 20000,
+      "R": 10
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-buck-dcm",
+    "signals": [
+      "gate",
+      "vL",
+      "iL",
+      "iD",
+      "iS",
+      "iC",
+      "iin"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "M": "F-buck-dcm",
+      "Ipk": "vL_on*D/(L*fs)",
+      "d2": "(Vs-V)*D/V",
+      "segments": [
+        "[0,D)",
+        "[D,D+d2)",
+        "[D+d2,1)"
+      ],
+      "iL": [
+        "Ipk*x/D",
+        "Ipk*(1-(x-D)/d2)",
+        "0"
+      ],
+      "state_refs": [
+        "S-buck-on",
+        "S-buck-off",
+        "S-buck-zero"
+      ],
+      "guard": "D+d2<1; for buck vL_on=Vs-V, others Vs"
+    },
+    "parameters": {
+      "Vs": 24,
+      "D": 0.3,
+      "L": 1e-05,
+      "C": 0.00047,
+      "fs": 20000,
+      "R": 100
+    },
+    "conditions": "DCM, capacitor voltage nearly flat",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-boost-ccm",
+    "signals": [
+      "gate",
+      "vL",
+      "iL",
+      "vS",
+      "vD_AK",
+      "iS",
+      "iD",
+      "iC",
+      "iin",
+      "u_o"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "segments": [
+        "[0,D)",
+        "[D,1)"
+      ],
+      "iL": [
+        "Imin+delta*x/D",
+        "Imax-delta*(x-D)/(1-D)"
+      ],
+      "Imin": "IL-delta/2",
+      "Imax": "IL+delta/2",
+      "values_from_states": [
+        "S-boost-on",
+        "S-boost-off"
+      ],
+      "u_o": "signed V plus optional capacitor ripple; integrate iC/C, subtract mean and flip sign for BB",
+      "parameters": "compute from F-boost-gain, -il, -rip; V=abs(Vo), Io=V/R"
+    },
+    "parameters": {
+      "Vs": 48,
+      "D": 0.4,
+      "L": 0.001,
+      "C": 0.00022,
+      "fs": 20000,
+      "R": 10
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-boost-dcm",
+    "signals": [
+      "gate",
+      "vL",
+      "iL",
+      "iD",
+      "iS",
+      "iC",
+      "iin"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "M": "F-boost-dcm",
+      "Ipk": "vL_on*D/(L*fs)",
+      "d2": "Vs*D/(V-Vs)",
+      "segments": [
+        "[0,D)",
+        "[D,D+d2)",
+        "[D+d2,1)"
+      ],
+      "iL": [
+        "Ipk*x/D",
+        "Ipk*(1-(x-D)/d2)",
+        "0"
+      ],
+      "state_refs": [
+        "S-boost-on",
+        "S-boost-off",
+        "S-boost-zero"
+      ],
+      "guard": "D+d2<1; for buck vL_on=Vs-V, others Vs"
+    },
+    "parameters": {
+      "Vs": 24,
+      "D": 0.3,
+      "L": 1e-05,
+      "C": 0.00047,
+      "fs": 20000,
+      "R": 100
+    },
+    "conditions": "DCM, capacitor voltage nearly flat",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-buckboost-ccm",
+    "signals": [
+      "gate",
+      "vL",
+      "iL",
+      "vS",
+      "vD_AK",
+      "iS",
+      "iD",
+      "iC",
+      "iin",
+      "u_o"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "segments": [
+        "[0,D)",
+        "[D,1)"
+      ],
+      "iL": [
+        "Imin+delta*x/D",
+        "Imax-delta*(x-D)/(1-D)"
+      ],
+      "Imin": "IL-delta/2",
+      "Imax": "IL+delta/2",
+      "values_from_states": [
+        "S-buckboost-on",
+        "S-buckboost-off"
+      ],
+      "u_o": "signed V plus optional capacitor ripple; integrate iC/C, subtract mean and flip sign for BB",
+      "parameters": "compute from F-buckboost-gain, -il, -rip; V=abs(Vo), Io=V/R"
+    },
+    "parameters": {
+      "Vs": 48,
+      "D": 0.4,
+      "L": 0.001,
+      "C": 0.00022,
+      "fs": 20000,
+      "R": 10
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-buckboost-dcm",
+    "signals": [
+      "gate",
+      "vL",
+      "iL",
+      "iD",
+      "iS",
+      "iC",
+      "iin"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "M": "F-buckboost-dcm",
+      "Ipk": "vL_on*D/(L*fs)",
+      "d2": "Vs*D/V",
+      "segments": [
+        "[0,D)",
+        "[D,D+d2)",
+        "[D+d2,1)"
+      ],
+      "iL": [
+        "Ipk*x/D",
+        "Ipk*(1-(x-D)/d2)",
+        "0"
+      ],
+      "state_refs": [
+        "S-buckboost-on",
+        "S-buckboost-off",
+        "S-buckboost-zero"
+      ],
+      "guard": "D+d2<1; for buck vL_on=Vs-V, others Vs"
+    },
+    "parameters": {
+      "Vs": 24,
+      "D": 0.3,
+      "L": 1e-05,
+      "C": 0.00047,
+      "fs": 20000,
+      "R": 100
+    },
+    "conditions": "DCM, capacitor voltage nearly flat",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-chopper_buck-rle",
+    "signals": [
+      "gate",
+      "uo",
+      "io",
+      "vL",
+      "i_source",
+      "iS",
+      "iD"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "command_on": "S1",
+      "two_levels": [
+        "Ud",
+        "0"
+      ],
+      "intervals": [
+        "[0,D)",
+        "[D,1)"
+      ],
+      "RL_exact": "use periodic_rl below; one-quadrant enforce i sign and zero clamp; if crossing zero use zero interval with uo=E (open i=0)",
+      "state_select": "select based on gate and sign i; i_device=abs(i) only if in conducting list; i_source from state",
+      "periodic_rl": "q1=exp(-R*D*Ts/L), q2=exp(-R*(1-D)*Ts/L); a=(Uon-E)/R; b=(Uoff-E)/R; i0=(b*(1-q2)+a*(1-q1)*q2)/(1-q1*q2); i(DTs)=a+(i0-a)*q1; evaluate exponential each interval."
+    },
+    "parameters": {
+      "Ud": 100,
+      "D": 0.6,
+      "R": 4,
+      "L": 0.004,
+      "E": 20,
+      "fs": 2000
+    },
+    "conditions": "If one-way current sign is violated, apply DCM clamp; sample values chosen to maintain allowed sign.",
+    "chapter": "DC-DC",
+    "topology": "chopper_buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-chopper_boost-rle",
+    "signals": [
+      "gate",
+      "uo",
+      "io",
+      "vL",
+      "i_source",
+      "iS",
+      "iD"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "command_on": "S2",
+      "two_levels": [
+        "0",
+        "Ud"
+      ],
+      "intervals": [
+        "[0,D)",
+        "[D,1)"
+      ],
+      "RL_exact": "use periodic_rl below; one-quadrant enforce i sign and zero clamp; if crossing zero use zero interval with uo=E (open i=0)",
+      "state_select": "select based on gate and sign i; i_device=abs(i) only if in conducting list; i_source from state",
+      "periodic_rl": "q1=exp(-R*D*Ts/L), q2=exp(-R*(1-D)*Ts/L); a=(Uon-E)/R; b=(Uoff-E)/R; i0=(b*(1-q2)+a*(1-q1)*q2)/(1-q1*q2); i(DTs)=a+(i0-a)*q1; evaluate exponential each interval."
+    },
+    "parameters": {
+      "Ud": 100,
+      "D": 0.6,
+      "R": 4,
+      "L": 0.004,
+      "E": 80,
+      "fs": 2000
+    },
+    "conditions": "If one-way current sign is violated, apply DCM clamp; sample values chosen to maintain allowed sign.",
+    "chapter": "DC-DC",
+    "topology": "chopper_boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-chopper_current-rle",
+    "signals": [
+      "gate",
+      "uo",
+      "io",
+      "vL",
+      "i_source",
+      "iS",
+      "iD"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "command_on": "S1",
+      "two_levels": [
+        "Ud",
+        "0"
+      ],
+      "intervals": [
+        "[0,D)",
+        "[D,1)"
+      ],
+      "RL_exact": "use periodic_rl below; one-quadrant enforce i sign and zero clamp; if crossing zero use zero interval with uo=E (open i=0)",
+      "state_select": "select based on gate and sign i; i_device=abs(i) only if in conducting list; i_source from state",
+      "periodic_rl": "q1=exp(-R*D*Ts/L), q2=exp(-R*(1-D)*Ts/L); a=(Uon-E)/R; b=(Uoff-E)/R; i0=(b*(1-q2)+a*(1-q1)*q2)/(1-q1*q2); i(DTs)=a+(i0-a)*q1; evaluate exponential each interval."
+    },
+    "parameters": {
+      "Ud": 100,
+      "D": 0.6,
+      "R": 4,
+      "L": 0.004,
+      "E": 20,
+      "fs": 2000
+    },
+    "conditions": "If one-way current sign is violated, apply DCM clamp; sample values chosen to maintain allowed sign.",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-chopper_voltage-rle",
+    "signals": [
+      "gate",
+      "uo",
+      "io",
+      "vL",
+      "i_source",
+      "iS",
+      "iD"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "command_on": "S1,S2",
+      "two_levels": [
+        "Ud",
+        "-Ud"
+      ],
+      "intervals": [
+        "[0,D)",
+        "[D,1)"
+      ],
+      "RL_exact": "use periodic_rl below; one-quadrant enforce i sign and zero clamp; if crossing zero use zero interval with uo=E (open i=0)",
+      "state_select": "select based on gate and sign i; i_device=abs(i) only if in conducting list; i_source from state",
+      "periodic_rl": "q1=exp(-R*D*Ts/L), q2=exp(-R*(1-D)*Ts/L); a=(Uon-E)/R; b=(Uoff-E)/R; i0=(b*(1-q2)+a*(1-q1)*q2)/(1-q1*q2); i(DTs)=a+(i0-a)*q1; evaluate exponential each interval."
+    },
+    "parameters": {
+      "Ud": 100,
+      "D": 0.6,
+      "R": 4,
+      "L": 0.004,
+      "E": -20,
+      "fs": 2000
+    },
+    "conditions": "If one-way current sign is violated, apply DCM clamp; sample values chosen to maintain allowed sign.",
+    "chapter": "DC-DC",
+    "topology": "chopper_voltage",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-chopper_h-bipolar",
+    "signals": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "uo",
+      "io",
+      "vL",
+      "iS1",
+      "iS2",
+      "iS3",
+      "iS4",
+      "iD1",
+      "iD2",
+      "iD3",
+      "iD4",
+      "vS1",
+      "vS2",
+      "vS3",
+      "vS4",
+      "iin"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "bits": [
+        "10 for x<D",
+        "01 otherwise"
+      ],
+      "uo": "(sa-sb)*Ud",
+      "io": "periodic exponential algorithm from W-chopper_current-rle; Uon=Ud,Uoff=-Ud; permit current sign crossings",
+      "state_select": "S-chopper_h-{bits}-{pos/neg}; at zero use continuity; device currents=abs(io) when selected",
+      "vL": "uo-E-R*io"
+    },
+    "parameters": {
+      "Ud": 200,
+      "D": 0.7,
+      "E": 40,
+      "R": 4,
+      "L": 0.01,
+      "fs": 2000
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-inv_half-square",
+    "signals": [
+      "carrier",
+      "refA",
+      "sA",
+      "sA_lower",
+      "uAO",
+      "uo"
+    ],
+    "algorithm": {
+      "axis": "t in seconds; T1=1/f1; carrier x=frac(fc*t); triangle=-1+4*x if x<0.5 else 3-4*x",
+      "references": "rA=ma*sin(theta); rB=-rA",
+      "bits": "square: sA=sin(theta)>=0; each other phase similarly; PWM: sA=(rA>triangle), other references similarly; H bipolar sB=1-sA; H unipolar sB=(rB>triangle)",
+      "voltage": "uAO=(sA-.5)*Ud; H uAB=(sA-sB)*Ud; 3ph uAN=(2*sA-sB-sC)*Ud/3, others rotate; uAB=(sA-sB)*Ud; half uo=uAO",
+      "current_RL": "optional exact state stepping: i_next=u/R+(i0-u/R)*exp(-R*dt/L); solve periodic initial i by composing affine maps, not draw as arbitrary sine. For harmonic solution use F-rli. For delta solve branch currents and subtract to get line.",
+      "six_step_sequence": null,
+      "plot": "include every comparator crossing (bisection or analytic when ref frozen); no interpolation sloping between voltage steps; for square six states each 60°."
+    },
+    "parameters": {
+      "Ud": 400,
+      "ma": 0.8,
+      "f1": 50,
+      "fc": 1050,
+      "R": 10,
+      "L": 0.03
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "square",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-inv_half-spwm",
+    "signals": [
+      "carrier",
+      "refA",
+      "sA",
+      "sA_lower",
+      "uAO",
+      "uo"
+    ],
+    "algorithm": {
+      "axis": "t in seconds; T1=1/f1; carrier x=frac(fc*t); triangle=-1+4*x if x<0.5 else 3-4*x",
+      "references": "rA=ma*sin(theta); rB=-rA",
+      "bits": "square: sA=sin(theta)>=0; each other phase similarly; PWM: sA=(rA>triangle), other references similarly; H bipolar sB=1-sA; H unipolar sB=(rB>triangle)",
+      "voltage": "uAO=(sA-.5)*Ud; H uAB=(sA-sB)*Ud; 3ph uAN=(2*sA-sB-sC)*Ud/3, others rotate; uAB=(sA-sB)*Ud; half uo=uAO",
+      "current_RL": "optional exact state stepping: i_next=u/R+(i0-u/R)*exp(-R*dt/L); solve periodic initial i by composing affine maps, not draw as arbitrary sine. For harmonic solution use F-rli. For delta solve branch currents and subtract to get line.",
+      "six_step_sequence": null,
+      "plot": "include every comparator crossing (bisection or analytic when ref frozen); no interpolation sloping between voltage steps; for square six states each 60°."
+    },
+    "parameters": {
+      "Ud": 400,
+      "ma": 0.8,
+      "f1": 50,
+      "fc": 1050,
+      "R": 10,
+      "L": 0.03
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "spwm",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-inv_h-square",
+    "signals": [
+      "carrier",
+      "refA",
+      "sA",
+      "sA_lower",
+      "uAO",
+      "uAB",
+      "sB",
+      "refB"
+    ],
+    "algorithm": {
+      "axis": "t in seconds; T1=1/f1; carrier x=frac(fc*t); triangle=-1+4*x if x<0.5 else 3-4*x",
+      "references": "rA=ma*sin(theta); rB=-rA",
+      "bits": "square: sA=sin(theta)>=0; each other phase similarly; PWM: sA=(rA>triangle), other references similarly; H bipolar sB=1-sA; H unipolar sB=(rB>triangle)",
+      "voltage": "uAO=(sA-.5)*Ud; H uAB=(sA-sB)*Ud; 3ph uAN=(2*sA-sB-sC)*Ud/3, others rotate; uAB=(sA-sB)*Ud; half uo=uAO",
+      "current_RL": "optional exact state stepping: i_next=u/R+(i0-u/R)*exp(-R*dt/L); solve periodic initial i by composing affine maps, not draw as arbitrary sine. For harmonic solution use F-rli. For delta solve branch currents and subtract to get line.",
+      "six_step_sequence": null,
+      "plot": "include every comparator crossing (bisection or analytic when ref frozen); no interpolation sloping between voltage steps; for square six states each 60°."
+    },
+    "parameters": {
+      "Ud": 400,
+      "ma": 0.8,
+      "f1": 50,
+      "fc": 1050,
+      "R": 10,
+      "L": 0.03
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "square",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-inv_h-bipolar",
+    "signals": [
+      "carrier",
+      "refA",
+      "sA",
+      "sA_lower",
+      "uAO",
+      "uAB",
+      "sB",
+      "refB"
+    ],
+    "algorithm": {
+      "axis": "t in seconds; T1=1/f1; carrier x=frac(fc*t); triangle=-1+4*x if x<0.5 else 3-4*x",
+      "references": "rA=ma*sin(theta); rB=-rA",
+      "bits": "square: sA=sin(theta)>=0; each other phase similarly; PWM: sA=(rA>triangle), other references similarly; H bipolar sB=1-sA; H unipolar sB=(rB>triangle)",
+      "voltage": "uAO=(sA-.5)*Ud; H uAB=(sA-sB)*Ud; 3ph uAN=(2*sA-sB-sC)*Ud/3, others rotate; uAB=(sA-sB)*Ud; half uo=uAO",
+      "current_RL": "optional exact state stepping: i_next=u/R+(i0-u/R)*exp(-R*dt/L); solve periodic initial i by composing affine maps, not draw as arbitrary sine. For harmonic solution use F-rli. For delta solve branch currents and subtract to get line.",
+      "six_step_sequence": null,
+      "plot": "include every comparator crossing (bisection or analytic when ref frozen); no interpolation sloping between voltage steps; for square six states each 60°."
+    },
+    "parameters": {
+      "Ud": 400,
+      "ma": 0.8,
+      "f1": 50,
+      "fc": 1050,
+      "R": 10,
+      "L": 0.03
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "bipolar",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-inv_h-unipolar",
+    "signals": [
+      "carrier",
+      "refA",
+      "sA",
+      "sA_lower",
+      "uAO",
+      "uAB",
+      "sB",
+      "refB"
+    ],
+    "algorithm": {
+      "axis": "t in seconds; T1=1/f1; carrier x=frac(fc*t); triangle=-1+4*x if x<0.5 else 3-4*x",
+      "references": "rA=ma*sin(theta); rB=-rA",
+      "bits": "square: sA=sin(theta)>=0; each other phase similarly; PWM: sA=(rA>triangle), other references similarly; H bipolar sB=1-sA; H unipolar sB=(rB>triangle)",
+      "voltage": "uAO=(sA-.5)*Ud; H uAB=(sA-sB)*Ud; 3ph uAN=(2*sA-sB-sC)*Ud/3, others rotate; uAB=(sA-sB)*Ud; half uo=uAO",
+      "current_RL": "optional exact state stepping: i_next=u/R+(i0-u/R)*exp(-R*dt/L); solve periodic initial i by composing affine maps, not draw as arbitrary sine. For harmonic solution use F-rli. For delta solve branch currents and subtract to get line.",
+      "six_step_sequence": null,
+      "plot": "include every comparator crossing (bisection or analytic when ref frozen); no interpolation sloping between voltage steps; for square six states each 60°."
+    },
+    "parameters": {
+      "Ud": 400,
+      "ma": 0.8,
+      "f1": 50,
+      "fc": 1050,
+      "R": 10,
+      "L": 0.03
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "unipolar",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-inv_3y-square",
+    "signals": [
+      "carrier",
+      "refA",
+      "sA",
+      "sA_lower",
+      "uAO",
+      "refB",
+      "refC",
+      "sB",
+      "sC",
+      "uBO",
+      "uCO",
+      "uAN",
+      "uBN",
+      "uCN",
+      "uAB",
+      "uBC",
+      "uCA"
+    ],
+    "algorithm": {
+      "axis": "t in seconds; T1=1/f1; carrier x=frac(fc*t); triangle=-1+4*x if x<0.5 else 3-4*x",
+      "references": "rA=ma*sin(2*pi*f1*t); rB=ma*sin(theta-2*pi/3); rC=ma*sin(theta+2*pi/3)",
+      "bits": "square: sA=sin(theta)>=0; each other phase similarly; PWM: sA=(rA>triangle), other references similarly; H bipolar sB=1-sA; H unipolar sB=(rB>triangle)",
+      "voltage": "uAO=(sA-.5)*Ud; H uAB=(sA-sB)*Ud; 3ph uAN=(2*sA-sB-sC)*Ud/3, others rotate; uAB=(sA-sB)*Ud; half uo=uAO",
+      "current_RL": "optional exact state stepping: i_next=u/R+(i0-u/R)*exp(-R*dt/L); solve periodic initial i by composing affine maps, not draw as arbitrary sine. For harmonic solution use F-rli. For delta solve branch currents and subtract to get line.",
+      "six_step_sequence": [
+        "101",
+        "100",
+        "110",
+        "010",
+        "011",
+        "001"
+      ],
+      "plot": "include every comparator crossing (bisection or analytic when ref frozen); no interpolation sloping between voltage steps; for square six states each 60°."
+    },
+    "parameters": {
+      "Ud": 400,
+      "ma": 0.8,
+      "f1": 50,
+      "fc": 1050,
+      "R": 10,
+      "L": 0.03
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "square",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-inv_3y-spwm",
+    "signals": [
+      "carrier",
+      "refA",
+      "sA",
+      "sA_lower",
+      "uAO",
+      "refB",
+      "refC",
+      "sB",
+      "sC",
+      "uBO",
+      "uCO",
+      "uAN",
+      "uBN",
+      "uCN",
+      "uAB",
+      "uBC",
+      "uCA"
+    ],
+    "algorithm": {
+      "axis": "t in seconds; T1=1/f1; carrier x=frac(fc*t); triangle=-1+4*x if x<0.5 else 3-4*x",
+      "references": "rA=ma*sin(2*pi*f1*t); rB=ma*sin(theta-2*pi/3); rC=ma*sin(theta+2*pi/3)",
+      "bits": "square: sA=sin(theta)>=0; each other phase similarly; PWM: sA=(rA>triangle), other references similarly; H bipolar sB=1-sA; H unipolar sB=(rB>triangle)",
+      "voltage": "uAO=(sA-.5)*Ud; H uAB=(sA-sB)*Ud; 3ph uAN=(2*sA-sB-sC)*Ud/3, others rotate; uAB=(sA-sB)*Ud; half uo=uAO",
+      "current_RL": "optional exact state stepping: i_next=u/R+(i0-u/R)*exp(-R*dt/L); solve periodic initial i by composing affine maps, not draw as arbitrary sine. For harmonic solution use F-rli. For delta solve branch currents and subtract to get line.",
+      "six_step_sequence": [
+        "101",
+        "100",
+        "110",
+        "010",
+        "011",
+        "001"
+      ],
+      "plot": "include every comparator crossing (bisection or analytic when ref frozen); no interpolation sloping between voltage steps; for square six states each 60°."
+    },
+    "parameters": {
+      "Ud": 400,
+      "ma": 0.8,
+      "f1": 50,
+      "fc": 1050,
+      "R": 10,
+      "L": 0.03
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "spwm",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-inv_3delta-square",
+    "signals": [
+      "carrier",
+      "refA",
+      "sA",
+      "sA_lower",
+      "uAO",
+      "refB",
+      "refC",
+      "sB",
+      "sC",
+      "uBO",
+      "uCO",
+      "uAN",
+      "uBN",
+      "uCN",
+      "uAB",
+      "uBC",
+      "uCA"
+    ],
+    "algorithm": {
+      "axis": "t in seconds; T1=1/f1; carrier x=frac(fc*t); triangle=-1+4*x if x<0.5 else 3-4*x",
+      "references": "rA=ma*sin(2*pi*f1*t); rB=ma*sin(theta-2*pi/3); rC=ma*sin(theta+2*pi/3)",
+      "bits": "square: sA=sin(theta)>=0; each other phase similarly; PWM: sA=(rA>triangle), other references similarly; H bipolar sB=1-sA; H unipolar sB=(rB>triangle)",
+      "voltage": "uAO=(sA-.5)*Ud; H uAB=(sA-sB)*Ud; 3ph uAN=(2*sA-sB-sC)*Ud/3, others rotate; uAB=(sA-sB)*Ud; half uo=uAO",
+      "current_RL": "optional exact state stepping: i_next=u/R+(i0-u/R)*exp(-R*dt/L); solve periodic initial i by composing affine maps, not draw as arbitrary sine. For harmonic solution use F-rli. For delta solve branch currents and subtract to get line.",
+      "six_step_sequence": [
+        "101",
+        "100",
+        "110",
+        "010",
+        "011",
+        "001"
+      ],
+      "plot": "include every comparator crossing (bisection or analytic when ref frozen); no interpolation sloping between voltage steps; for square six states each 60°."
+    },
+    "parameters": {
+      "Ud": 400,
+      "ma": 0.8,
+      "f1": 50,
+      "fc": 1050,
+      "R": 10,
+      "L": 0.03
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "square",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-inv_3delta-spwm",
+    "signals": [
+      "carrier",
+      "refA",
+      "sA",
+      "sA_lower",
+      "uAO",
+      "refB",
+      "refC",
+      "sB",
+      "sC",
+      "uBO",
+      "uCO",
+      "uAN",
+      "uBN",
+      "uCN",
+      "uAB",
+      "uBC",
+      "uCA"
+    ],
+    "algorithm": {
+      "axis": "t in seconds; T1=1/f1; carrier x=frac(fc*t); triangle=-1+4*x if x<0.5 else 3-4*x",
+      "references": "rA=ma*sin(2*pi*f1*t); rB=ma*sin(theta-2*pi/3); rC=ma*sin(theta+2*pi/3)",
+      "bits": "square: sA=sin(theta)>=0; each other phase similarly; PWM: sA=(rA>triangle), other references similarly; H bipolar sB=1-sA; H unipolar sB=(rB>triangle)",
+      "voltage": "uAO=(sA-.5)*Ud; H uAB=(sA-sB)*Ud; 3ph uAN=(2*sA-sB-sC)*Ud/3, others rotate; uAB=(sA-sB)*Ud; half uo=uAO",
+      "current_RL": "optional exact state stepping: i_next=u/R+(i0-u/R)*exp(-R*dt/L); solve periodic initial i by composing affine maps, not draw as arbitrary sine. For harmonic solution use F-rli. For delta solve branch currents and subtract to get line.",
+      "six_step_sequence": [
+        "101",
+        "100",
+        "110",
+        "010",
+        "011",
+        "001"
+      ],
+      "plot": "include every comparator crossing (bisection or analytic when ref frozen); no interpolation sloping between voltage steps; for square six states each 60°."
+    },
+    "parameters": {
+      "Ud": 400,
+      "ma": 0.8,
+      "f1": 50,
+      "fc": 1050,
+      "R": 10,
+      "L": 0.03
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "spwm",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-ac_scr-R",
+    "signals": [
+      "us",
+      "gateT1",
+      "gateT2",
+      "uo",
+      "io",
+      "iT1",
+      "iT2",
+      "vT1",
+      "vT2"
+    ],
+    "algorithm": {
+      "axis": "θ=ωt",
+      "positive": "periodic modulo 2π, α≤θ≤β; uo=Um sinθ; i formula F-ac-r; R: i=uo/R",
+      "negative": "i=-i_pos(theta-π), uo=Um sinθ; account wrap past 2π",
+      "else": "uo=i=0; vT1=us, vT2=-us",
+      "on": "vT1=vT2=0 (antiparallel), iT1=max(i,0), iT2=max(-i,0)",
+      "continuous": "if α≤φ with sustained gate, use uo=us and i=Um/Z sin(theta−φ); pure L requires zero DC offset"
+    },
+    "parameters": {
+      "Us": 220,
+      "f1": 50,
+      "R": 10,
+      "L": 0.03,
+      "alpha_deg": 120
+    },
+    "conditions": "R only, β=π",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "R",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-ac_scr-L",
+    "signals": [
+      "us",
+      "gateT1",
+      "gateT2",
+      "uo",
+      "io",
+      "iT1",
+      "iT2",
+      "vT1",
+      "vT2"
+    ],
+    "algorithm": {
+      "axis": "θ=ωt",
+      "positive": "periodic modulo 2π, α≤θ≤β; uo=Um sinθ; i formula F-ac-l-i; R: i=uo/R",
+      "negative": "i=-i_pos(theta-π), uo=Um sinθ; account wrap past 2π",
+      "else": "uo=i=0; vT1=us, vT2=-us",
+      "on": "vT1=vT2=0 (antiparallel), iT1=max(i,0), iT2=max(-i,0)",
+      "continuous": "if α≤φ with sustained gate, use uo=us and i=Um/Z sin(theta−φ); pure L requires zero DC offset"
+    },
+    "parameters": {
+      "Us": 220,
+      "f1": 50,
+      "R": 10,
+      "L": 0.03,
+      "alpha_deg": 120
+    },
+    "conditions": "L only, α≥π/2, β=2π−α",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "L",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-ac_scr-RL",
+    "signals": [
+      "us",
+      "gateT1",
+      "gateT2",
+      "uo",
+      "io",
+      "iT1",
+      "iT2",
+      "vT1",
+      "vT2"
+    ],
+    "algorithm": {
+      "axis": "θ=ωt",
+      "positive": "periodic modulo 2π, α≤θ≤β; uo=Um sinθ; i formula F-ac-rl; R: i=uo/R",
+      "negative": "i=-i_pos(theta-π), uo=Um sinθ; account wrap past 2π",
+      "else": "uo=i=0; vT1=us, vT2=-us",
+      "on": "vT1=vT2=0 (antiparallel), iT1=max(i,0), iT2=max(-i,0)",
+      "continuous": "if α≤φ with sustained gate, use uo=us and i=Um/Z sin(theta−φ); pure L requires zero DC offset"
+    },
+    "parameters": {
+      "Us": 220,
+      "f1": 50,
+      "R": 10,
+      "L": 0.03,
+      "alpha_deg": 120
+    },
+    "conditions": "α>φ; β first nontrivial root of F-ac-rl",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "RL",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-ac_ssr-burst",
+    "signals": [
+      "us",
+      "gate",
+      "uo",
+      "io"
+    ],
+    "algorithm": {
+      "axis": "cycle index k=floor(t*f1); ON for first N_on cycles of N",
+      "uo": "us when ON, else 0",
+      "io": "uo/R",
+      "rms": "F-burst"
+    },
+    "parameters": {
+      "Us": 220,
+      "f1": 50,
+      "R": 10,
+      "N_on": 2,
+      "N": 5
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "AC-AC",
+    "topology": "ac_ssr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.21–24"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-iso_pushpull-rectified",
+    "signals": [
+      "gate_pair1",
+      "gate_pair2",
+      "v_primary",
+      "v_rectified",
+      "vL",
+      "iL",
+      "iD1",
+      "iD2"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "intervals": [
+        "[0,D)",
+        "[D,0.5)",
+        "[0.5,0.5+D)",
+        "[0.5+D,1)"
+      ],
+      "primary": [
+        "+Vpri",
+        "0",
+        "-Vpri",
+        "0"
+      ],
+      "Vpri": "Vs/2 for iso_half; Vs for others (per half Np pushpull)",
+      "rectified": [
+        "Vpri*Ns/Np",
+        "0",
+        "Vpri*Ns/Np",
+        "0"
+      ],
+      "vL": "v_rectified-Vo",
+      "delta": "(Vpri*Ns/Np-Vo)*D*Ts/L",
+      "iL": "triangular repeated twice per Ts; mean Vo/R; peaks ±delta/2",
+      "diodes": "D1 carries iL first pulse, D2 second; freewheel each iL/2 per ideal balanced winding"
+    },
+    "parameters": {
+      "Vs": 100,
+      "D": 0.3,
+      "Ns": 1,
+      "Np": 2,
+      "fs": 20000,
+      "L": 0.001,
+      "R": 5
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "iso_pushpull",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 104–108"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-iso_half-rectified",
+    "signals": [
+      "gate_pair1",
+      "gate_pair2",
+      "v_primary",
+      "v_rectified",
+      "vL",
+      "iL",
+      "iD1",
+      "iD2"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "intervals": [
+        "[0,D)",
+        "[D,0.5)",
+        "[0.5,0.5+D)",
+        "[0.5+D,1)"
+      ],
+      "primary": [
+        "+Vpri",
+        "0",
+        "-Vpri",
+        "0"
+      ],
+      "Vpri": "Vs/2 for iso_half; Vs for others (per half Np pushpull)",
+      "rectified": [
+        "Vpri*Ns/Np",
+        "0",
+        "Vpri*Ns/Np",
+        "0"
+      ],
+      "vL": "v_rectified-Vo",
+      "delta": "(Vpri*Ns/Np-Vo)*D*Ts/L",
+      "iL": "triangular repeated twice per Ts; mean Vo/R; peaks ±delta/2",
+      "diodes": "D1 carries iL first pulse, D2 second; freewheel each iL/2 per ideal balanced winding"
+    },
+    "parameters": {
+      "Vs": 100,
+      "D": 0.3,
+      "Ns": 1,
+      "Np": 2,
+      "fs": 20000,
+      "L": 0.001,
+      "R": 5
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "iso_half",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 109–113"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "W-iso_full-rectified",
+    "signals": [
+      "gate_pair1",
+      "gate_pair2",
+      "v_primary",
+      "v_rectified",
+      "vL",
+      "iL",
+      "iD1",
+      "iD2"
+    ],
+    "algorithm": {
+      "axis": "x=t/Ts",
+      "intervals": [
+        "[0,D)",
+        "[D,0.5)",
+        "[0.5,0.5+D)",
+        "[0.5+D,1)"
+      ],
+      "primary": [
+        "+Vpri",
+        "0",
+        "-Vpri",
+        "0"
+      ],
+      "Vpri": "Vs/2 for iso_half; Vs for others (per half Np pushpull)",
+      "rectified": [
+        "Vpri*Ns/Np",
+        "0",
+        "Vpri*Ns/Np",
+        "0"
+      ],
+      "vL": "v_rectified-Vo",
+      "delta": "(Vpri*Ns/Np-Vo)*D*Ts/L",
+      "iL": "triangular repeated twice per Ts; mean Vo/R; peaks ±delta/2",
+      "diodes": "D1 carries iL first pulse, D2 second; freewheel each iL/2 per ideal balanced winding"
+    },
+    "parameters": {
+      "Vs": 100,
+      "D": 0.3,
+      "Ns": 1,
+      "Np": 2,
+      "fs": 20000,
+      "L": 0.001,
+      "R": 5
+    },
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "iso_full",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 114–117"
+      }
+    ],
+    "mistake_ids": []
+  }
+]

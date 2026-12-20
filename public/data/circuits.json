@@ -1,0 +1,2891 @@
+[
+  {
+    "id": "C-buck",
+    "name": "Bộ nguồn giảm áp",
+    "english": "Buck converter",
+    "nodes": [
+      "0",
+      "O",
+      "P",
+      "X"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "X"
+        ]
+      },
+      {
+        "id": "D",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "X"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "X",
+          "O"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "capacitor",
+        "terminals": [
+          "O",
+          "0"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "O",
+          "0"
+        ]
+      }
+    ],
+    "outputs": {
+      "u_o": [
+        "O",
+        "0"
+      ],
+      "i_L": [
+        "X",
+        "O"
+      ],
+      "i_C": [
+        "O",
+        "0"
+      ]
+    },
+    "recognition": "S nối tiếp nguồn, D song song nhánh tải, L nối tiếp đầu ra, C song song tải",
+    "notes": "Nguồn lý tưởng; output signed O−0; Io độ lớn với buckboost. Diode voltage vAK=anode−cathode; switch vS=terminal1−terminal2.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-boost",
+    "name": "Bộ nguồn tăng áp",
+    "english": "Boost converter",
+    "nodes": [
+      "0",
+      "O",
+      "P",
+      "X"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "P",
+          "X"
+        ]
+      },
+      {
+        "id": "S",
+        "kind": "switch",
+        "terminals": [
+          "X",
+          "0"
+        ]
+      },
+      {
+        "id": "D",
+        "kind": "diode",
+        "terminals": [
+          "X",
+          "O"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "capacitor",
+        "terminals": [
+          "O",
+          "0"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "O",
+          "0"
+        ]
+      }
+    ],
+    "outputs": {
+      "u_o": [
+        "O",
+        "0"
+      ],
+      "i_L": [
+        "P",
+        "X"
+      ],
+      "i_C": [
+        "O",
+        "0"
+      ]
+    },
+    "recognition": "L trực tiếp nối nguồn, S kéo nút X xuống mass, diode từ X sang tải",
+    "notes": "Nguồn lý tưởng; output signed O−0; Io độ lớn với buckboost. Diode voltage vAK=anode−cathode; switch vS=terminal1−terminal2.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-buckboost",
+    "name": "Bộ nguồn tăng giảm áp đảo cực",
+    "english": "Inverting buck-boost converter",
+    "nodes": [
+      "0",
+      "O",
+      "P",
+      "X"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "X"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "X",
+          "0"
+        ]
+      },
+      {
+        "id": "D",
+        "kind": "diode",
+        "terminals": [
+          "O",
+          "X"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "capacitor",
+        "terminals": [
+          "0",
+          "O"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "0",
+          "O"
+        ]
+      }
+    ],
+    "outputs": {
+      "u_o": [
+        "O",
+        "0"
+      ],
+      "i_L": [
+        "X",
+        "0"
+      ],
+      "i_C": [
+        "0",
+        "O"
+      ]
+    },
+    "recognition": "L nối từ X xuống mass; diode anode ở ngõ ra âm O, cathode X; cực dương C nối 0",
+    "notes": "Nguồn lý tưởng; output signed O−0; Io độ lớn với buckboost. Diode voltage vAK=anode−cathode; switch vS=terminal1−terminal2.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-chopper_buck",
+    "name": "Chopper giảm áp một góc",
+    "english": "Step-down chopper",
+    "nodes": [
+      "0",
+      "A",
+      "P",
+      "l",
+      "r"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "A"
+        ]
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "A"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "A",
+          "r"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "r",
+          "l"
+        ]
+      },
+      {
+        "id": "E",
+        "kind": "dc_source",
+        "terminals": [
+          "l",
+          "0"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "A",
+        "0"
+      ],
+      "io": [
+        "A",
+        "r"
+      ]
+    },
+    "recognition": "Không tụ đầu ra; diode tự do qua tải RLE",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "chopper_buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-chopper_boost",
+    "name": "Chopper tăng áp tái sinh",
+    "english": "Step-up regenerative chopper",
+    "nodes": [
+      "0",
+      "A",
+      "P",
+      "l",
+      "r"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "switch",
+        "terminals": [
+          "A",
+          "0"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "A",
+          "r"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "r",
+          "l"
+        ]
+      },
+      {
+        "id": "E",
+        "kind": "dc_source",
+        "terminals": [
+          "l",
+          "0"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "A",
+        "0"
+      ],
+      "io": [
+        "A",
+        "r"
+      ]
+    },
+    "recognition": "Nguồn E động cơ cấp năng lượng về bus, S kéo A về 0; diode lên nguồn",
+    "notes": "io âm khi tái sinh. S2 duty d_on, Uo=(1−d_on)Ud; E>Uo để io<0.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "chopper_boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-chopper_current",
+    "name": "Chopper đảo dòng",
+    "english": "Two-quadrant current-reversible chopper",
+    "nodes": [
+      "0",
+      "A",
+      "P",
+      "l",
+      "r"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "A"
+        ]
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "switch",
+        "terminals": [
+          "A",
+          "0"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "A"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "A",
+          "r"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "r",
+          "l"
+        ]
+      },
+      {
+        "id": "E",
+        "kind": "dc_source",
+        "terminals": [
+          "l",
+          "0"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "A",
+        "0"
+      ],
+      "io": [
+        "A",
+        "r"
+      ]
+    },
+    "recognition": "Một nhánh 2 khóa + 2 diode; tải RLE nối mass",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-chopper_voltage",
+    "name": "Chopper đảo áp",
+    "english": "Two-quadrant voltage-reversible chopper",
+    "nodes": [
+      "0",
+      "A",
+      "B",
+      "P",
+      "l",
+      "r"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "A"
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "switch",
+        "terminals": [
+          "B",
+          "0"
+        ]
+      },
+      {
+        "id": "D4",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "A"
+        ]
+      },
+      {
+        "id": "D3",
+        "kind": "diode",
+        "terminals": [
+          "B",
+          "P"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "A",
+          "r"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "r",
+          "l"
+        ]
+      },
+      {
+        "id": "E",
+        "kind": "dc_source",
+        "terminals": [
+          "l",
+          "B"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "A",
+        "B"
+      ],
+      "io": [
+        "A",
+        "r"
+      ]
+    },
+    "recognition": "Hai khóa chéo + hai diode chéo còn lại; chỉ i≥0",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "chopper_voltage",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-chopper_h",
+    "name": "Chopper tổng quát bốn góc",
+    "english": "Four-quadrant H-bridge chopper",
+    "nodes": [
+      "0",
+      "A",
+      "B",
+      "P",
+      "l",
+      "r"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "A"
+        ]
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "S4",
+        "kind": "switch",
+        "terminals": [
+          "A",
+          "0"
+        ]
+      },
+      {
+        "id": "D4",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "A"
+        ]
+      },
+      {
+        "id": "S3",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "B"
+        ]
+      },
+      {
+        "id": "D3",
+        "kind": "diode",
+        "terminals": [
+          "B",
+          "P"
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "switch",
+        "terminals": [
+          "B",
+          "0"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "B"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "A",
+          "r"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "r",
+          "l"
+        ]
+      },
+      {
+        "id": "E",
+        "kind": "dc_source",
+        "terminals": [
+          "l",
+          "B"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "A",
+        "B"
+      ],
+      "io": [
+        "A",
+        "r"
+      ]
+    },
+    "recognition": "Cầu H đủ 4 khóa và 4 diode, RLE giữa hai trung điểm",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-inv_half",
+    "name": "Nghịch lưu áp bán cầu",
+    "english": "Half bridge VSI",
+    "nodes": [
+      "0",
+      "A",
+      "O",
+      "P",
+      "r"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "C1",
+        "kind": "capacitor",
+        "terminals": [
+          "P",
+          "O"
+        ]
+      },
+      {
+        "id": "C2",
+        "kind": "capacitor",
+        "terminals": [
+          "O",
+          "0"
+        ]
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "A"
+        ]
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "S4",
+        "kind": "switch",
+        "terminals": [
+          "A",
+          "0"
+        ]
+      },
+      {
+        "id": "D4",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "A"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "A",
+          "r"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "r",
+          "O"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "A",
+        "O"
+      ],
+      "io": [
+        "A",
+        "r"
+      ]
+    },
+    "recognition": "Hai khóa, DC bus chia đôi bởi 2 tụ; tải nối trung điểm O",
+    "notes": "Quy ước u=A−O. HK241 hình 3 lấy O−A, đảo dấu điện áp và chiều dòng so với ở đây; phải bám theo cực tính đề.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-inv_h",
+    "name": "Nghịch lưu áp cầu H",
+    "english": "Full bridge VSI",
+    "nodes": [
+      "0",
+      "A",
+      "B",
+      "P",
+      "r"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "A"
+        ]
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "S4",
+        "kind": "switch",
+        "terminals": [
+          "A",
+          "0"
+        ]
+      },
+      {
+        "id": "D4",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "A"
+        ]
+      },
+      {
+        "id": "S3",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "B"
+        ]
+      },
+      {
+        "id": "D3",
+        "kind": "diode",
+        "terminals": [
+          "B",
+          "P"
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "switch",
+        "terminals": [
+          "B",
+          "0"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "B"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "A",
+          "r"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "r",
+          "B"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "A",
+        "B"
+      ],
+      "io": [
+        "A",
+        "r"
+      ]
+    },
+    "recognition": "4 khóa + 4 diode; tải giữa A B; quy ước đánh số dùng đề HK241",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "Full Bridge"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-inv_3y",
+    "name": "Nghịch lưu ba pha tải sao",
+    "english": "Three phase VSI Y",
+    "nodes": [
+      "0",
+      "A",
+      "B",
+      "C",
+      "N",
+      "P",
+      "rA",
+      "rB",
+      "rC"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "A"
+        ]
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "S4",
+        "kind": "switch",
+        "terminals": [
+          "A",
+          "0"
+        ]
+      },
+      {
+        "id": "D4",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "A"
+        ]
+      },
+      {
+        "id": "S3",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "B"
+        ]
+      },
+      {
+        "id": "D3",
+        "kind": "diode",
+        "terminals": [
+          "B",
+          "P"
+        ]
+      },
+      {
+        "id": "S6",
+        "kind": "switch",
+        "terminals": [
+          "B",
+          "0"
+        ]
+      },
+      {
+        "id": "D6",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "B"
+        ]
+      },
+      {
+        "id": "S5",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "C"
+        ]
+      },
+      {
+        "id": "D5",
+        "kind": "diode",
+        "terminals": [
+          "C",
+          "P"
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "switch",
+        "terminals": [
+          "C",
+          "0"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "C"
+        ]
+      },
+      {
+        "id": "RA",
+        "kind": "resistor",
+        "terminals": [
+          "A",
+          "rA"
+        ]
+      },
+      {
+        "id": "LA",
+        "kind": "inductor",
+        "terminals": [
+          "rA",
+          "N"
+        ]
+      },
+      {
+        "id": "RB",
+        "kind": "resistor",
+        "terminals": [
+          "B",
+          "rB"
+        ]
+      },
+      {
+        "id": "LB",
+        "kind": "inductor",
+        "terminals": [
+          "rB",
+          "N"
+        ]
+      },
+      {
+        "id": "RC",
+        "kind": "resistor",
+        "terminals": [
+          "C",
+          "rC"
+        ]
+      },
+      {
+        "id": "LC",
+        "kind": "inductor",
+        "terminals": [
+          "rC",
+          "N"
+        ]
+      }
+    ],
+    "outputs": {
+      "uAB": [
+        "A",
+        "B"
+      ],
+      "uAN": [
+        "A",
+        "N"
+      ],
+      "iA": [
+        "A",
+        "rA"
+      ]
+    },
+    "recognition": "6 khóa, 3 nhánh bổ sung; N cô lập",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "topology"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-inv_3delta",
+    "name": "Nghịch lưu ba pha tải tam giác",
+    "english": "Three phase VSI delta",
+    "nodes": [
+      "0",
+      "A",
+      "B",
+      "C",
+      "P",
+      "rA",
+      "rB",
+      "rC"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "A"
+        ]
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "S4",
+        "kind": "switch",
+        "terminals": [
+          "A",
+          "0"
+        ]
+      },
+      {
+        "id": "D4",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "A"
+        ]
+      },
+      {
+        "id": "S3",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "B"
+        ]
+      },
+      {
+        "id": "D3",
+        "kind": "diode",
+        "terminals": [
+          "B",
+          "P"
+        ]
+      },
+      {
+        "id": "S6",
+        "kind": "switch",
+        "terminals": [
+          "B",
+          "0"
+        ]
+      },
+      {
+        "id": "D6",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "B"
+        ]
+      },
+      {
+        "id": "S5",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "C"
+        ]
+      },
+      {
+        "id": "D5",
+        "kind": "diode",
+        "terminals": [
+          "C",
+          "P"
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "switch",
+        "terminals": [
+          "C",
+          "0"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "C"
+        ]
+      },
+      {
+        "id": "RA",
+        "kind": "resistor",
+        "terminals": [
+          "A",
+          "rA"
+        ]
+      },
+      {
+        "id": "LA",
+        "kind": "inductor",
+        "terminals": [
+          "rA",
+          "B"
+        ]
+      },
+      {
+        "id": "RB",
+        "kind": "resistor",
+        "terminals": [
+          "B",
+          "rB"
+        ]
+      },
+      {
+        "id": "LB",
+        "kind": "inductor",
+        "terminals": [
+          "rB",
+          "C"
+        ]
+      },
+      {
+        "id": "RC",
+        "kind": "resistor",
+        "terminals": [
+          "C",
+          "rC"
+        ]
+      },
+      {
+        "id": "LC",
+        "kind": "inductor",
+        "terminals": [
+          "rC",
+          "A"
+        ]
+      }
+    ],
+    "outputs": {
+      "uAB": [
+        "A",
+        "B"
+      ],
+      "u_branch_A": [
+        "A",
+        "B"
+      ],
+      "i_branch_A": [
+        "A",
+        "rA"
+      ]
+    },
+    "recognition": "6 khóa, 3 nhánh bổ sung; mỗi tải nối hai dây",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "topology"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-ac_scr",
+    "name": "Điều áp xoay chiều một pha 2 SCR",
+    "english": "Single-phase AC voltage controller",
+    "nodes": [
+      "0",
+      "P",
+      "X",
+      "r"
+    ],
+    "components": [
+      {
+        "id": "AC",
+        "kind": "ac_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "T1",
+        "kind": "scr",
+        "terminals": [
+          "P",
+          "X"
+        ]
+      },
+      {
+        "id": "T2",
+        "kind": "scr",
+        "terminals": [
+          "X",
+          "P"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "X",
+          "r"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "r",
+          "0"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "X",
+        "0"
+      ],
+      "io": [
+        "X",
+        "r"
+      ]
+    },
+    "recognition": "SCR mắc song song ngược nối tiếp tải; R-only short L, L-only short R",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-ac_triac",
+    "name": "Điều áp TRIAC",
+    "english": "TRIAC AC voltage controller",
+    "nodes": [
+      "0",
+      "P",
+      "X"
+    ],
+    "components": [
+      {
+        "id": "AC",
+        "kind": "ac_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "TR",
+        "kind": "triac",
+        "terminals": [
+          "P",
+          "X"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "X",
+          "0"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "X",
+        "0"
+      ]
+    },
+    "recognition": "Triac dẫn hai chiều; kích theo góc, cùng nguyên lý tải R",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "AC-AC",
+    "topology": "ac_triac",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.16"
+      },
+      {
+        "source_id": "P08",
+        "locator": "TRIAC"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-ac_ssr",
+    "name": "Bộ đóng ngắt chu kỳ nguyên",
+    "english": "AC solid-state relay burst",
+    "nodes": [
+      "0",
+      "P",
+      "X"
+    ],
+    "components": [
+      {
+        "id": "AC",
+        "kind": "ac_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "T1",
+        "kind": "scr",
+        "terminals": [
+          "P",
+          "X"
+        ]
+      },
+      {
+        "id": "T2",
+        "kind": "scr",
+        "terminals": [
+          "X",
+          "P"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "X",
+          "0"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "X",
+        "0"
+      ]
+    },
+    "recognition": "Cùng cấu trúc 2 SCR; khác điều khiển đóng cả chu kỳ",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "AC-AC",
+    "topology": "ac_ssr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.21–24"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-cuk",
+    "name": "Bộ Ćuk đảo cực",
+    "english": "Ćuk converter",
+    "nodes": [
+      "0",
+      "O",
+      "P",
+      "X",
+      "Y"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "L1",
+        "kind": "inductor",
+        "terminals": [
+          "P",
+          "X"
+        ]
+      },
+      {
+        "id": "S",
+        "kind": "switch",
+        "terminals": [
+          "X",
+          "0"
+        ]
+      },
+      {
+        "id": "Ct",
+        "kind": "capacitor",
+        "terminals": [
+          "X",
+          "Y"
+        ]
+      },
+      {
+        "id": "D",
+        "kind": "diode",
+        "terminals": [
+          "Y",
+          "0"
+        ]
+      },
+      {
+        "id": "L2",
+        "kind": "inductor",
+        "terminals": [
+          "O",
+          "Y"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "capacitor",
+        "terminals": [
+          "0",
+          "O"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "0",
+          "O"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "O",
+        "0"
+      ],
+      "iL1": [
+        "P",
+        "X"
+      ],
+      "iL2": [
+        "O",
+        "Y"
+      ]
+    },
+    "recognition": "Tụ truyền năng lượng nối hai nút switching; L ở đầu vào và đầu ra",
+    "notes": "Mô hình lý tưởng CCM suy dẫn, không có chứng cứ công thức đầy đủ trong slide 01.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "cuk",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P01",
+        "locator": "slide 6 (topic listed)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-flyback",
+    "name": "Nguồn cách ly Flyback",
+    "english": "Flyback converter",
+    "nodes": [
+      "0",
+      "G",
+      "O",
+      "P",
+      "X",
+      "Y"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "Np",
+        "kind": "transformer_winding",
+        "terminals": [
+          "P",
+          "X"
+        ],
+        "dot": "P",
+        "coupled_to": "Ns"
+      },
+      {
+        "id": "S",
+        "kind": "switch",
+        "terminals": [
+          "X",
+          "0"
+        ]
+      },
+      {
+        "id": "Ns",
+        "kind": "transformer_winding",
+        "terminals": [
+          "G",
+          "Y"
+        ],
+        "dot": "G",
+        "coupled_to": "Np"
+      },
+      {
+        "id": "D",
+        "kind": "diode",
+        "terminals": [
+          "Y",
+          "O"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "capacitor",
+        "terminals": [
+          "O",
+          "G"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "O",
+          "G"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "O",
+        "G"
+      ]
+    },
+    "recognition": "Biến áp tích trữ năng lượng: diode thứ cấp khóa lúc S ON, dẫn OFF",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "flyback",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "printed slides 83–94"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-forward",
+    "name": "Nguồn cách ly Forward lý tưởng",
+    "english": "Forward converter",
+    "nodes": [
+      "0",
+      "G",
+      "O",
+      "P",
+      "X",
+      "Y",
+      "Z"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "Np",
+        "kind": "transformer_winding",
+        "terminals": [
+          "P",
+          "X"
+        ],
+        "dot": "P",
+        "coupled_to": "Ns"
+      },
+      {
+        "id": "S",
+        "kind": "switch",
+        "terminals": [
+          "X",
+          "0"
+        ]
+      },
+      {
+        "id": "Ns",
+        "kind": "transformer_winding",
+        "terminals": [
+          "Y",
+          "G"
+        ],
+        "dot": "Y",
+        "coupled_to": "Np"
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "Y",
+          "Z"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "G",
+          "Z"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "Z",
+          "O"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "capacitor",
+        "terminals": [
+          "O",
+          "G"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "O",
+          "G"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "O",
+        "G"
+      ]
+    },
+    "recognition": "Thứ cấp có lọc buck: diode chỉnh lưu D1, diode tự do D2; truyền năng lượng ON",
+    "notes": "Biến áp lý tưởng bỏ dòng từ hóa; mạch thật phải reset từ thông (cuộn khử từ hoặc clamp).",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "forward",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "printed slides 94–101"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-ac_3y",
+    "name": "Điều áp AC ba pha tải sao cô lập",
+    "english": "Three-phase AC controller Y floating",
+    "nodes": [
+      "A",
+      "B",
+      "C",
+      "N",
+      "O",
+      "rA",
+      "rB",
+      "rC",
+      "xA",
+      "xB",
+      "xC"
+    ],
+    "components": [
+      {
+        "id": "ACA",
+        "kind": "ac_source",
+        "terminals": [
+          "A",
+          "O"
+        ]
+      },
+      {
+        "id": "TA+",
+        "kind": "scr",
+        "terminals": [
+          "A",
+          "xA"
+        ]
+      },
+      {
+        "id": "TA-",
+        "kind": "scr",
+        "terminals": [
+          "xA",
+          "A"
+        ]
+      },
+      {
+        "id": "RA",
+        "kind": "resistor",
+        "terminals": [
+          "xA",
+          "rA"
+        ]
+      },
+      {
+        "id": "LA",
+        "kind": "inductor",
+        "terminals": [
+          "rA",
+          "N"
+        ]
+      },
+      {
+        "id": "ACB",
+        "kind": "ac_source",
+        "terminals": [
+          "B",
+          "O"
+        ]
+      },
+      {
+        "id": "TB+",
+        "kind": "scr",
+        "terminals": [
+          "B",
+          "xB"
+        ]
+      },
+      {
+        "id": "TB-",
+        "kind": "scr",
+        "terminals": [
+          "xB",
+          "B"
+        ]
+      },
+      {
+        "id": "RB",
+        "kind": "resistor",
+        "terminals": [
+          "xB",
+          "rB"
+        ]
+      },
+      {
+        "id": "LB",
+        "kind": "inductor",
+        "terminals": [
+          "rB",
+          "N"
+        ]
+      },
+      {
+        "id": "ACC",
+        "kind": "ac_source",
+        "terminals": [
+          "C",
+          "O"
+        ]
+      },
+      {
+        "id": "TC+",
+        "kind": "scr",
+        "terminals": [
+          "C",
+          "xC"
+        ]
+      },
+      {
+        "id": "TC-",
+        "kind": "scr",
+        "terminals": [
+          "xC",
+          "C"
+        ]
+      },
+      {
+        "id": "RC",
+        "kind": "resistor",
+        "terminals": [
+          "xC",
+          "rC"
+        ]
+      },
+      {
+        "id": "LC",
+        "kind": "inductor",
+        "terminals": [
+          "rC",
+          "N"
+        ]
+      }
+    ],
+    "outputs": {
+      "uAN": [
+        "xA",
+        "N"
+      ]
+    },
+    "recognition": "Mỗi dây pha có cặp SCR ngược, tải sao không nối trung tính nguồn",
+    "notes": "Không áp trực tiếp công thức một pha khi N nổi. Ít nhất hai nhánh có đường kín; xác định theo cụm SCR dẫn và KCL.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "AC-AC",
+    "topology": "ac_3y",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.17–20"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-ac_3delta",
+    "name": "Điều áp AC ba pha SCR trong nhánh tam giác",
+    "english": "Three-phase AC controller delta branch",
+    "nodes": [
+      "A",
+      "B",
+      "C",
+      "O",
+      "rA",
+      "rB",
+      "rC",
+      "xA",
+      "xB",
+      "xC"
+    ],
+    "components": [
+      {
+        "id": "ACA",
+        "kind": "ac_source",
+        "terminals": [
+          "A",
+          "O"
+        ]
+      },
+      {
+        "id": "ACB",
+        "kind": "ac_source",
+        "terminals": [
+          "B",
+          "O"
+        ]
+      },
+      {
+        "id": "ACC",
+        "kind": "ac_source",
+        "terminals": [
+          "C",
+          "O"
+        ]
+      },
+      {
+        "id": "TA+",
+        "kind": "scr",
+        "terminals": [
+          "A",
+          "xA"
+        ]
+      },
+      {
+        "id": "TA-",
+        "kind": "scr",
+        "terminals": [
+          "xA",
+          "A"
+        ]
+      },
+      {
+        "id": "RA",
+        "kind": "resistor",
+        "terminals": [
+          "xA",
+          "rA"
+        ]
+      },
+      {
+        "id": "LA",
+        "kind": "inductor",
+        "terminals": [
+          "rA",
+          "B"
+        ]
+      },
+      {
+        "id": "TB+",
+        "kind": "scr",
+        "terminals": [
+          "B",
+          "xB"
+        ]
+      },
+      {
+        "id": "TB-",
+        "kind": "scr",
+        "terminals": [
+          "xB",
+          "B"
+        ]
+      },
+      {
+        "id": "RB",
+        "kind": "resistor",
+        "terminals": [
+          "xB",
+          "rB"
+        ]
+      },
+      {
+        "id": "LB",
+        "kind": "inductor",
+        "terminals": [
+          "rB",
+          "C"
+        ]
+      },
+      {
+        "id": "TC+",
+        "kind": "scr",
+        "terminals": [
+          "C",
+          "xC"
+        ]
+      },
+      {
+        "id": "TC-",
+        "kind": "scr",
+        "terminals": [
+          "xC",
+          "C"
+        ]
+      },
+      {
+        "id": "RC",
+        "kind": "resistor",
+        "terminals": [
+          "xC",
+          "rC"
+        ]
+      },
+      {
+        "id": "LC",
+        "kind": "inductor",
+        "terminals": [
+          "rC",
+          "A"
+        ]
+      }
+    ],
+    "outputs": {
+      "u_branch_A": [
+        "xA",
+        "B"
+      ]
+    },
+    "recognition": "Mỗi nhánh delta có cặp SCR nối tiếp tải, điều khiển tương đối áp dây",
+    "notes": "Biến thể nhánh độc lập; không phải mạch 3 cặp SCR đặt trên dây cấp delta. Scope not established from supplied slides; derivative topology for reference only.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "AC-AC",
+    "topology": "ac_3delta",
+    "method": "general",
+    "priority": "P3",
+    "status": "UNVERIFIED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.17–20"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-iso_pushpull",
+    "name": "Push-pull",
+    "english": "Push-pull",
+    "nodes": [
+      "0",
+      "G",
+      "O",
+      "P",
+      "X1",
+      "X2",
+      "Y1",
+      "Y2",
+      "Z"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "Np1",
+        "kind": "transformer_winding",
+        "terminals": [
+          "P",
+          "X1"
+        ],
+        "dot": "P",
+        "coupled_to": "Ns1"
+      },
+      {
+        "id": "Np2",
+        "kind": "transformer_winding",
+        "terminals": [
+          "X2",
+          "P"
+        ],
+        "dot": "X2",
+        "coupled_to": "Ns1"
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "X1",
+          "0"
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "switch",
+        "terminals": [
+          "X2",
+          "0"
+        ]
+      },
+      {
+        "id": "Ns1",
+        "kind": "transformer_winding",
+        "terminals": [
+          "Y1",
+          "G"
+        ],
+        "dot": "Y1",
+        "coupled_to": "Np1,Np2"
+      },
+      {
+        "id": "Ns2",
+        "kind": "transformer_winding",
+        "terminals": [
+          "G",
+          "Y2"
+        ],
+        "dot": "G",
+        "coupled_to": "Np1,Np2"
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "Y1",
+          "Z"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "Y2",
+          "Z"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "Z",
+          "O"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "capacitor",
+        "terminals": [
+          "O",
+          "G"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "O",
+          "G"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "O",
+        "G"
+      ]
+    },
+    "recognition": "Biến áp với chỉnh lưu toàn kỳ center-tapped phía thứ cấp, lọc L C; Push-pull",
+    "notes": "N_s số vòng mỗi nửa thứ cấp; N_p mỗi nửa sơ cấp với push-pull, toàn sơ cấp với bridge; lý tưởng bỏ dòng từ hóa.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "iso_pushpull",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 104–108"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-iso_half",
+    "name": "Nguồn cách ly bán cầu",
+    "english": "Nguồn cách ly bán cầu",
+    "nodes": [
+      "0",
+      "A",
+      "G",
+      "M",
+      "O",
+      "P",
+      "Y1",
+      "Y2",
+      "Z"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "C1",
+        "kind": "capacitor",
+        "terminals": [
+          "P",
+          "M"
+        ]
+      },
+      {
+        "id": "C2",
+        "kind": "capacitor",
+        "terminals": [
+          "M",
+          "0"
+        ]
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "A"
+        ]
+      },
+      {
+        "id": "PD1",
+        "kind": "diode",
+        "terminals": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "switch",
+        "terminals": [
+          "A",
+          "0"
+        ]
+      },
+      {
+        "id": "PD2",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "A"
+        ]
+      },
+      {
+        "id": "Np",
+        "kind": "transformer_winding",
+        "terminals": [
+          "A",
+          "M"
+        ],
+        "dot": "A",
+        "coupled_to": "Ns1"
+      },
+      {
+        "id": "Ns1",
+        "kind": "transformer_winding",
+        "terminals": [
+          "Y1",
+          "G"
+        ],
+        "dot": "Y1",
+        "coupled_to": "Np"
+      },
+      {
+        "id": "Ns2",
+        "kind": "transformer_winding",
+        "terminals": [
+          "G",
+          "Y2"
+        ],
+        "dot": "G",
+        "coupled_to": "Np"
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "Y1",
+          "Z"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "Y2",
+          "Z"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "Z",
+          "O"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "capacitor",
+        "terminals": [
+          "O",
+          "G"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "O",
+          "G"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "O",
+        "G"
+      ]
+    },
+    "recognition": "Biến áp với chỉnh lưu toàn kỳ center-tapped phía thứ cấp, lọc L C; Nguồn cách ly bán cầu",
+    "notes": "N_s số vòng mỗi nửa thứ cấp; N_p mỗi nửa sơ cấp với push-pull, toàn sơ cấp với bridge; lý tưởng bỏ dòng từ hóa.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "iso_half",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 109–113"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-iso_full",
+    "name": "Nguồn cách ly cầu H",
+    "english": "Nguồn cách ly cầu H",
+    "nodes": [
+      "0",
+      "A",
+      "B",
+      "G",
+      "O",
+      "P",
+      "Y1",
+      "Y2",
+      "Z"
+    ],
+    "components": [
+      {
+        "id": "Vdc",
+        "kind": "dc_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "S1",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "A"
+        ]
+      },
+      {
+        "id": "PD1",
+        "kind": "diode",
+        "terminals": [
+          "A",
+          "P"
+        ]
+      },
+      {
+        "id": "S4",
+        "kind": "switch",
+        "terminals": [
+          "A",
+          "0"
+        ]
+      },
+      {
+        "id": "PD4",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "A"
+        ]
+      },
+      {
+        "id": "S3",
+        "kind": "switch",
+        "terminals": [
+          "P",
+          "B"
+        ]
+      },
+      {
+        "id": "PD3",
+        "kind": "diode",
+        "terminals": [
+          "B",
+          "P"
+        ]
+      },
+      {
+        "id": "S2",
+        "kind": "switch",
+        "terminals": [
+          "B",
+          "0"
+        ]
+      },
+      {
+        "id": "PD2",
+        "kind": "diode",
+        "terminals": [
+          "0",
+          "B"
+        ]
+      },
+      {
+        "id": "Np",
+        "kind": "transformer_winding",
+        "terminals": [
+          "A",
+          "B"
+        ],
+        "dot": "A",
+        "coupled_to": "Ns1"
+      },
+      {
+        "id": "Ns1",
+        "kind": "transformer_winding",
+        "terminals": [
+          "Y1",
+          "G"
+        ],
+        "dot": "Y1",
+        "coupled_to": "Np"
+      },
+      {
+        "id": "Ns2",
+        "kind": "transformer_winding",
+        "terminals": [
+          "G",
+          "Y2"
+        ],
+        "dot": "G",
+        "coupled_to": "Np"
+      },
+      {
+        "id": "D1",
+        "kind": "diode",
+        "terminals": [
+          "Y1",
+          "Z"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "Y2",
+          "Z"
+        ]
+      },
+      {
+        "id": "L",
+        "kind": "inductor",
+        "terminals": [
+          "Z",
+          "O"
+        ]
+      },
+      {
+        "id": "C",
+        "kind": "capacitor",
+        "terminals": [
+          "O",
+          "G"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "O",
+          "G"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "O",
+        "G"
+      ]
+    },
+    "recognition": "Biến áp với chỉnh lưu toàn kỳ center-tapped phía thứ cấp, lọc L C; Nguồn cách ly cầu H",
+    "notes": "N_s số vòng mỗi nửa thứ cấp; N_p mỗi nửa sơ cấp với push-pull, toàn sơ cấp với bridge; lý tưởng bỏ dòng từ hóa.",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "DC-DC",
+    "topology": "iso_full",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 114–117"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "C-ac_semiscr",
+    "name": "Điều áp một pha SCR + diode",
+    "english": "Asymmetric AC controller",
+    "nodes": [
+      "0",
+      "P",
+      "X"
+    ],
+    "components": [
+      {
+        "id": "AC",
+        "kind": "ac_source",
+        "terminals": [
+          "P",
+          "0"
+        ]
+      },
+      {
+        "id": "T1",
+        "kind": "scr",
+        "terminals": [
+          "P",
+          "X"
+        ]
+      },
+      {
+        "id": "D2",
+        "kind": "diode",
+        "terminals": [
+          "X",
+          "P"
+        ]
+      },
+      {
+        "id": "R",
+        "kind": "resistor",
+        "terminals": [
+          "X",
+          "0"
+        ]
+      }
+    ],
+    "outputs": {
+      "uo": [
+        "X",
+        "0"
+      ]
+    },
+    "recognition": "Một SCR và diode ngược; bán kỳ âm tự dẫn toàn phần",
+    "notes": "",
+    "rendering": "Explicit electrical netlist; each terminals pair is ordered positive/negative or anode/cathode, switch input/output. Draw rails and use same named node connections; series RL nodes separate.",
+    "chapter": "AC-AC",
+    "topology": "ac_semiscr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.31 Bài 8"
+      }
+    ],
+    "mistake_ids": []
+  }
+]

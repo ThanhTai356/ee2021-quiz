@@ -1,0 +1,3068 @@
+[
+  {
+    "id": "QT-001",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Khái niệm và phân loại] Trình bày tiêu chí phân loại bộ biến đổi DC–DC theo chiều truyền năng lượng, cực tính và số góc phần tư.",
+    "answer": "Phân loại theo dấu u và i tại tải (góc I, II, III, IV), khả năng truyền công suất một hoặc hai chiều, giảm/tăng/đảo áp và có/không cách ly. Hai chiều năng lượng không đồng nghĩa đảo được cả áp lẫn dòng.",
+    "original_number": 1,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Phân loại theo dấu u và i tại tải (góc I, II, III, IV), khả năng truyền công suất một hoặc hai chiều, giảm/tăng/đảo áp và có/không cách ly. Hai chiều năng lượng không đồng nghĩa đảo được cả áp lẫn dòng.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A001"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-002",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Ứng dụng] Nêu ba ứng dụng thực tế của bộ biến đổi DC–DC và giải thích yêu cầu điều chỉnh điện áp ở từng ứng dụng.",
+    "answer": "Buck cấp điện áp thấp cho mạch điện tử; boost nâng điện áp pin lên DC bus; chopper hai chiều điều khiển mômen và thu hồi năng lượng khi hãm.",
+    "original_number": 2,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Buck cấp điện áp thấp cho mạch điện tử; boost nâng điện áp pin lên DC bus; chopper hai chiều điều khiển mômen và thu hồi năng lượng khi hãm.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A002"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-003",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Buck] Mô tả cấu trúc và nguyên lý biến đổi của bộ giảm áp Buck trong hai trạng thái khóa.",
+    "answer": "S nối tiếp nguồn, L nối tiếp tải, diode tự do từ mass lên nút chuyển mạch và tụ song song tải. ON: vL=Vs−Vo, OFF: vL=−Vo, diode dẫn.",
+    "original_number": 3,
+    "official_answer": false,
+    "options": [],
+    "explanation": "S nối tiếp nguồn, L nối tiếp tải, diode tự do từ mass lên nút chuyển mạch và tụ song song tải. ON: vL=Vs−Vo, OFF: vL=−Vo, diode dẫn.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A003"
+      }
+    ],
+    "mistake_ids": [
+      "M-top"
+    ]
+  },
+  {
+    "id": "QT-004",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Boost] Giải thích cơ chế tăng áp của Boost khi khóa đóng và khi khóa ngắt.",
+    "answer": "ON: L tích năng lượng, S dẫn, diode khóa, C cấp tải. OFF: nguồn và L nối tiếp cấp tải qua diode; vL=Vs−Vo âm; Vo=Vs/(1−D) CCM.",
+    "original_number": 4,
+    "official_answer": false,
+    "options": [],
+    "explanation": "ON: L tích năng lượng, S dẫn, diode khóa, C cấp tải. OFF: nguồn và L nối tiếp cấp tải qua diode; vL=Vs−Vo âm; Vo=Vs/(1−D) CCM.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A004"
+      }
+    ],
+    "mistake_ids": [
+      "M-top"
+    ]
+  },
+  {
+    "id": "QT-005",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Buck–Boost] Phân tích dấu điện áp đầu ra của Buck–Boost đảo cực và ý nghĩa của quy ước cực tính.",
+    "answer": "Vo=−VsD/(1−D) với O đo so mass. Nếu chọn cực dương tải tại mass, V=|Vo| dương; Io=V/R theo chiều thụ động.",
+    "original_number": 5,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Vo=−VsD/(1−D) với O đo so mass. Nếu chọn cực dương tải tại mass, V=|Vo| dương; Io=V/R theo chiều thụ động.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A005"
+      }
+    ],
+    "mistake_ids": [
+      "M-top"
+    ]
+  },
+  {
+    "id": "QT-006",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Chế độ CCM] Định nghĩa chế độ dòng cuộn cảm liên tục (CCM) và nêu điều kiện nhận biết từ dạng sóng.",
+    "answer": "CCM: dòng cuộn cảm không chạm 0 suốt chu kỳ (mạch diode một chiều); iL,min>0. Biên iL,min=0 tức vừa chạm.",
+    "original_number": 6,
+    "official_answer": false,
+    "options": [],
+    "explanation": "CCM: dòng cuộn cảm không chạm 0 suốt chu kỳ (mạch diode một chiều); iL,min>0. Biên iL,min=0 tức vừa chạm.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A006"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-007",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Chế độ DCM] Mô tả đặc điểm dòng cuộn cảm trong DCM và phân biệt với CCM.",
+    "answer": "DCM: dòng L tăng từ 0, giảm về 0 rồi giữ 0 một khoảng; có 3 trạng thái, gain phụ thuộc tải, L, f.",
+    "original_number": 7,
+    "official_answer": false,
+    "options": [],
+    "explanation": "DCM: dòng L tăng từ 0, giảm về 0 rồi giữ 0 một khoảng; có 3 trạng thái, gain phụ thuộc tải, L, f.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A007"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-008",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Cân bằng volt–second] Giải thích nguyên lý cân bằng volt–second trên cuộn cảm ở trạng thái xác lập tuần hoàn.",
+    "answer": "vL=Ldi/dt; tích phân một chu kỳ xác lập bằng L[i(Ts)−i(0)]=0, nên điện áp trung bình L=0.",
+    "original_number": 8,
+    "official_answer": false,
+    "options": [],
+    "explanation": "vL=Ldi/dt; tích phân một chu kỳ xác lập bằng L[i(Ts)−i(0)]=0, nên điện áp trung bình L=0.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A008"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-009",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Cân bằng điện lượng] Trình bày nguyên lý cân bằng điện lượng tụ điện và cách dùng để suy ra điện áp DC.",
+    "answer": "iC=C dvC/dt; tích phân một Ts bằng 0, suy ra dòng tụ trung bình 0; kết hợp KCL và cân bằng volt-second tìm V và dòng.",
+    "original_number": 9,
+    "official_answer": false,
+    "options": [],
+    "explanation": "iC=C dvC/dt; tích phân một Ts bằng 0, suy ra dòng tụ trung bình 0; kết hợp KCL và cân bằng volt-second tìm V và dòng.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A009"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-010",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tỷ số đóng] Phân tích ảnh hưởng của tỷ số đóng D đến điện áp trung bình đầu ra của Buck.",
+    "answer": "Buck lý tưởng CCM Vo=DVs, tăng D thì Vo tăng tuyến tính, 0<D<1.",
+    "original_number": 10,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Buck lý tưởng CCM Vo=DVs, tăng D thì Vo tăng tuyến tính, 0<D<1.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A010"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-011",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tỷ số đóng Boost] Giải thích quan hệ giữa D và độ tăng áp của Boost trong mô hình lý tưởng CCM.",
+    "answer": "Boost lý tưởng CCM Vo=Vs/(1−D); tăng D làm gain tăng phi tuyến; D→1 không dùng được mô hình lý tưởng thực tế.",
+    "original_number": 11,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Boost lý tưởng CCM Vo=Vs/(1−D); tăng D làm gain tăng phi tuyến; D→1 không dùng được mô hình lý tưởng thực tế.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A011"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-012",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tần số chuyển mạch] Phân tích ảnh hưởng của tần số chuyển mạch đến độ gợn dòng, kích thước L và tổn hao chuyển mạch.",
+    "answer": "Giữ D,Vs,L cố định: ΔiL tỷ lệ nghịch fs. Có thể giảm L để giữ ripple; tổn hao switching tăng xấp xỉ fs(Eon+Eoff), phụ thuộc linh kiện và điều kiện.",
+    "original_number": 12,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Giữ D,Vs,L cố định: ΔiL tỷ lệ nghịch fs. Có thể giảm L để giữ ripple; tổn hao switching tăng xấp xỉ fs(Eon+Eoff), phụ thuộc linh kiện và điều kiện.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A012"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-013",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Cuộn cảm] Nêu vai trò của cuộn cảm trong việc truyền năng lượng và làm phẳng dòng điện.",
+    "answer": "L tích năng lượng Li²/2; dòng không thể nhảy tức thời; lúc nhận/xả năng lượng độ dốc do vL/L.",
+    "original_number": 13,
+    "official_answer": false,
+    "options": [],
+    "explanation": "L tích năng lượng Li²/2; dòng không thể nhảy tức thời; lúc nhận/xả năng lượng độ dốc do vL/L.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A013"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-014",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tụ điện] Nêu vai trò của tụ đầu ra và giải thích vì sao dòng tụ thay đổi theo từng khoảng chuyển mạch.",
+    "answer": "C tích điện, giữ Vo ít gợn. iC=i cấp vào nút ra−Io; ví dụ boost ON chỉ tụ cấp tải, OFF diode nạp hoặc hỗ trợ tụ.",
+    "original_number": 14,
+    "official_answer": false,
+    "options": [],
+    "explanation": "C tích điện, giữ Vo ít gợn. iC=i cấp vào nút ra−Io; ví dụ boost ON chỉ tụ cấp tải, OFF diode nạp hoặc hỗ trợ tụ.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A014"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-015",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Diode tự do] Giải thích chức năng diode tự do trong Buck và đường dòng tải khi khóa chính ngắt.",
+    "answer": "Khi S ngắt, iL cần đường liên tục: 0→diode→L→tải→0. Diode kẹp nút switching gần mass; không làm dòng L nhảy.",
+    "original_number": 15,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Khi S ngắt, iL cần đường liên tục: 0→diode→L→tải→0. Diode kẹp nút switching gần mass; không làm dòng L nhảy.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A015"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-016",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Khóa công suất] So sánh yêu cầu lý tưởng về điện áp, dòng điện và trạng thái dẫn/ngắt của khóa trong bộ DC–DC.",
+    "answer": "Khóa lý tưởng ON có vS=0, OFF iS=0; định mức phải chịu áp khóa lớn nhất, dòng đỉnh và nhiệt. Điều khiển phù hợp topology.",
+    "original_number": 16,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Khóa lý tưởng ON có vS=0, OFF iS=0; định mức phải chịu áp khóa lớn nhất, dòng đỉnh và nhiệt. Điều khiển phù hợp topology.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A016"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-017",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Dạng sóng Buck] Mô tả dạng sóng vL và iL của Buck trong một chu kỳ, chỉ rõ độ dốc ở hai khoảng.",
+    "answer": "ON vL=Vs−Vo; slope (Vs−Vo)/L; OFF vL=−Vo; slope −Vo/L; tam giác nếu Vo gần phẳng.",
+    "original_number": 17,
+    "official_answer": false,
+    "options": [],
+    "explanation": "ON vL=Vs−Vo; slope (Vs−Vo)/L; OFF vL=−Vo; slope −Vo/L; tam giác nếu Vo gần phẳng.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.2, A017"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-018",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Dạng sóng Boost] Mô tả trạng thái dòng diode và điện áp khóa trong hai khoảng của Boost.",
+    "answer": "ON diode reverse, iD=0, vS=0; OFF iD=iL, vS=Vo, vD≈0. Đo vAK, không gọi áp reverse dương là vAK.",
+    "original_number": 18,
+    "official_answer": false,
+    "options": [],
+    "explanation": "ON diode reverse, iD=0, vS=0; OFF iD=iL, vS=Vo, vD≈0. Đo vAK, không gọi áp reverse dương là vAK.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A018"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-019",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Dạng sóng Buck–Boost] Phân tích sự thay đổi dòng cuộn cảm và dòng tụ trong hai trạng thái của Buck–Boost.",
+    "answer": "ON iL tăng Vs/L, iC=−Io; OFF iL giảm −|Vo|/L, iC=iL−Io (cực dương C tại mass).",
+    "original_number": 19,
+    "official_answer": false,
+    "options": [],
+    "explanation": "ON iL tăng Vs/L, iC=−Io; OFF iL giảm −|Vo|/L, iC=iL−Io (cực dương C tại mass).",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A019"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-020",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Dòng tải] Giải thích mối liên hệ giữa dòng cuộn cảm trung bình và dòng tải ở Buck.",
+    "answer": "KCL iL=iC+io, trung bình iC=0 nên IL=Io ở buck.",
+    "original_number": 20,
+    "official_answer": false,
+    "options": [],
+    "explanation": "KCL iL=iC+io, trung bình iC=0 nên IL=Io ở buck.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A020"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QT-021",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Dòng nguồn] Phân tích vì sao dòng nguồn của Boost khác dạng dòng nguồn của Buck.",
+    "answer": "Boost L nối trực tiếp nguồn nên iin=iL; buck S nối giữa nguồn và L nên iin=iL trong ON, 0 OFF. Cùng CCM vẫn khác dạng dòng nguồn.",
+    "original_number": 21,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Boost L nối trực tiếp nguồn nên iin=iL; buck S nối giữa nguồn và L nên iin=iL trong ON, 0 OFF. Cùng CCM vẫn khác dạng dòng nguồn.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A021"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QT-022",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Gợn dòng] Nêu các yếu tố quyết định biên độ gợn dòng cuộn cảm của bộ biến đổi.",
+    "answer": "ΔiL=|vL|Δt/L. Phụ thuộc nguồn, tải/gain, duty, L, fs và trạng thái.",
+    "original_number": 22,
+    "official_answer": false,
+    "options": [],
+    "explanation": "ΔiL=|vL|Δt/L. Phụ thuộc nguồn, tải/gain, duty, L, fs và trạng thái.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A022"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-023",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Gợn áp] Giải thích các thành phần gây gợn điện áp đầu ra và ảnh hưởng của ESR tụ.",
+    "answer": "vout=vC+ESR·iC; gợn điện dung do tích phân iC/C, ESR do biến thiên tức thời dòng tụ. Đỉnh-đỉnh không luôn cộng đúng đại số.",
+    "original_number": 23,
+    "official_answer": false,
+    "options": [],
+    "explanation": "vout=vC+ESR·iC; gợn điện dung do tích phân iC/C, ESR do biến thiên tức thời dòng tụ. Đỉnh-đỉnh không luôn cộng đúng đại số.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A023"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-024",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Biên CCM/DCM] Mô tả cách xác định dòng tải tới hạn phân cách CCM và DCM.",
+    "answer": "Đặt iL,min=0 => IL=ΔiL/2. Quy đổi IL tới Io tùy topology: buck bằng, boost/BB Io=(1−D)IL.",
+    "original_number": 24,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Đặt iL,min=0 => IL=ΔiL/2. Quy đổi IL tới Io tùy topology: buck bằng, boost/BB Io=(1−D)IL.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A024"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QT-025",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điều khiển PWM] Trình bày cách PWM điều chỉnh điện áp trung bình thông qua thay đổi độ rộng xung.",
+    "answer": "PWM thay đổi duty, điện áp trung bình là trung bình có trọng số trạng thái; gain tùy topology.",
+    "original_number": 25,
+    "official_answer": false,
+    "options": [],
+    "explanation": "PWM thay đổi duty, điện áp trung bình là trung bình có trọng số trạng thái; gain tùy topology.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A025"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-026",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điều khiển vòng hở] Nêu ưu điểm và hạn chế của điều khiển DC–DC vòng hở khi tải hoặc nguồn thay đổi.",
+    "answer": "Vòng hở đơn giản, nhanh triển khai; sai số khi nguồn/tải và tổn hao thay đổi, không tự sửa.",
+    "original_number": 26,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Vòng hở đơn giản, nhanh triển khai; sai số khi nguồn/tải và tổn hao thay đổi, không tự sửa.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A026"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-027",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điều khiển vòng kín] Giải thích vai trò của hồi tiếp điện áp và bộ điều khiển trong ổn định đầu ra.",
+    "answer": "Đo Vo, so với reference; controller thay đổi duty để giảm sai số, cần thiết kế ổn định và giới hạn duty.",
+    "original_number": 27,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Đo Vo, so với reference; controller thay đổi duty để giảm sai số, cần thiết kế ổn định và giới hạn duty.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A027"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-028",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Đáp ứng quá độ] Phân tích các yếu tố ảnh hưởng đến thời gian xác lập khi tải thay đổi đột ngột.",
+    "answer": "L,C, tải, đặc tính bộ điều khiển, giới hạn dòng và độ ổn định quyết định đáp ứng quá độ; không thể suy thời gian chỉ từ D.",
+    "original_number": 28,
+    "official_answer": false,
+    "options": [],
+    "explanation": "L,C, tải, đặc tính bộ điều khiển, giới hạn dòng và độ ổn định quyết định đáp ứng quá độ; không thể suy thời gian chỉ từ D.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A028"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-029",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Góc phần tư] Giải thích ý nghĩa các góc phần tư trên mặt phẳng V–I đối với bộ DC–DC.",
+    "answer": "Với quy ước điện áp u trục đứng, i trục ngang: I u+,i+; II u+,i−; III u−,i−; IV u−,i+. Công suất dương nhận năng lượng, âm phát về nguồn.",
+    "original_number": 29,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Với quy ước điện áp u trục đứng, i trục ngang: I u+,i+; II u+,i−; III u−,i−; IV u−,i+. Công suất dương nhận năng lượng, âm phát về nguồn.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A029"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-030",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Buck hai chiều] Mô tả nguyên lý truyền năng lượng hai chiều trong bộ Buck/Boost hai chiều.",
+    "answer": "Một nhánh hai khóa bổ sung: u=Ud hoặc 0; dòng dương qua khóa trên/diode dưới, dòng âm qua diode trên/khóa dưới. Chế độ hãm cần tải có nguồn E.",
+    "original_number": 30,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Một nhánh hai khóa bổ sung: u=Ud hoặc 0; dòng dương qua khóa trên/diode dưới, dòng âm qua diode trên/khóa dưới. Chế độ hãm cần tải có nguồn E.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A030"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-031",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tổn hao dẫn] Nêu các nguồn tổn hao dẫn trong khóa, diode, cuộn cảm và ảnh hưởng đến hiệu suất.",
+    "answer": "Khóa MOS: I_rms²Rds; diode: Vf·Iavg cộng điện trở động; cuộn L: I_rms²Rcu và tổn hao lõi. Hiệu suất giảm.",
+    "original_number": 31,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Khóa MOS: I_rms²Rds; diode: Vf·Iavg cộng điện trở động; cuộn L: I_rms²Rcu và tổn hao lõi. Hiệu suất giảm.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A031"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-032",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tổn hao chuyển mạch] Giải thích tổn hao khi bật/tắt khóa và sự phụ thuộc vào tần số.",
+    "answer": "Trong bật/tắt có chồng lấn v-i, năng lượng chuyển mạch Eon,Eoff; Psw≈fs(Eon+Eoff), còn điện tích/điện dung và hồi phục diode.",
+    "original_number": 32,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Trong bật/tắt có chồng lấn v-i, năng lượng chuyển mạch Eon,Eoff; Psw≈fs(Eon+Eoff), còn điện tích/điện dung và hồi phục diode.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A032"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-033",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Hiệu suất] Định nghĩa hiệu suất bộ DC–DC và phân biệt công suất vào, công suất ra, tổn hao.",
+    "answer": "η=Pout/Pin, Pin=Pout+Ploss trong chiều cấp tải, đo công suất trung bình, không đồng nhất η với PF.",
+    "original_number": 33,
+    "official_answer": false,
+    "options": [],
+    "explanation": "η=Pout/Pin, Pin=Pout+Ploss trong chiều cấp tải, đo công suất trung bình, không đồng nhất η với PF.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A033"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-034",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Giới hạn linh kiện] Nêu cách chọn định mức điện áp và dòng cho khóa bán dẫn trong bộ biến đổi.",
+    "answer": "Từ trạng thái OFF xác định áp max, từ ripple tính dòng peak và RMS; kiểm tra nhiệt, vùng làm việc an toàn và dự trữ thiết kế.",
+    "original_number": 34,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Từ trạng thái OFF xác định áp max, từ ripple tính dòng peak và RMS; kiểm tra nhiệt, vùng làm việc an toàn và dự trữ thiết kế.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A034"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-035",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Lựa chọn L] Giải thích sự đánh đổi khi chọn giá trị cuộn cảm lớn hoặc nhỏ.",
+    "answer": "L lớn giảm gợn và dễ CCM, kích thước/chi phí có thể tăng, đáp ứng dòng chậm hơn. L nhỏ gợn cao, dễ DCM.",
+    "original_number": 35,
+    "official_answer": false,
+    "options": [],
+    "explanation": "L lớn giảm gợn và dễ CCM, kích thước/chi phí có thể tăng, đáp ứng dòng chậm hơn. L nhỏ gợn cao, dễ DCM.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A035"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-036",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Lựa chọn C] Giải thích sự đánh đổi khi chọn tụ đầu ra có điện dung lớn hoặc nhỏ.",
+    "answer": "C lớn giảm thành phần gợn điện dung, nhưng thể tích, dòng nạp, chi phí và đáp ứng có thể là hạn chế. Kiểm tra ESR và dòng ripple.",
+    "original_number": 36,
+    "official_answer": false,
+    "options": [],
+    "explanation": "C lớn giảm thành phần gợn điện dung, nhưng thể tích, dòng nạp, chi phí và đáp ứng có thể là hạn chế. Kiểm tra ESR và dòng ripple.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A036"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-037",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tải R] Phân tích ảnh hưởng của tải thuần trở đến dòng đầu ra và điểm làm việc DC.",
+    "answer": "Tải R: Io=Vo/R; giảm R tăng dòng khi Vo được giữ, thay đổi biên CCM/DCM.",
+    "original_number": 37,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Tải R: Io=Vo/R; giảm R tăng dòng khi Vo được giữ, thay đổi biên CCM/DCM.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A037"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-038",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tải động] Mô tả phản ứng của bộ DC–DC khi tải tăng nhanh và các đại lượng bị ảnh hưởng.",
+    "answer": "Tải tăng nhanh, tụ bù thiếu dòng nên Vo sụt trước khi IL và duty điều chỉnh; ngược lại khi giảm tải.",
+    "original_number": 38,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Tải tăng nhanh, tụ bù thiếu dòng nên Vo sụt trước khi IL và duty điều chỉnh; ngược lại khi giảm tải.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A038"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-039",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Mô hình trung bình] Nêu mục đích của mô hình trung bình theo chu kỳ trong phân tích bộ biến đổi.",
+    "answer": "Trung bình theo Ts các phương trình trạng thái để bỏ chi tiết chuyển mạch, phân tích DC/động học chậm; không thể thay thế vẽ ripple và peak.",
+    "original_number": 39,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Trung bình theo Ts các phương trình trạng thái để bỏ chi tiết chuyển mạch, phân tích DC/động học chậm; không thể thay thế vẽ ripple và peak.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A039"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-040",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Hệ số truyền đạt] Giải thích khái niệm hệ số truyền đạt điện áp và cách biểu diễn theo D.",
+    "answer": "M=Vo/Vs có dấu hoặc độ lớn theo quy ước; buck D, boost 1/(1−D), BB −D/(1−D) với CCM lý tưởng.",
+    "original_number": 40,
+    "official_answer": false,
+    "options": [],
+    "explanation": "M=Vo/Vs có dấu hoặc độ lớn theo quy ước; buck D, boost 1/(1−D), BB −D/(1−D) với CCM lý tưởng.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.3, A040"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-041",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Phân tích mạch] Nêu trình tự lập phương trình trạng thái cho mỗi trạng thái chuyển mạch.",
+    "answer": "Vẽ và đặt chiều; xét S ON/OFF, diode thực sự dẫn, KVL/KCL từng trạng thái; áp dụng cân bằng và kiểm tra CCM.",
+    "original_number": 41,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Vẽ và đặt chiều; xét S ON/OFF, diode thực sự dẫn, KVL/KCL từng trạng thái; áp dụng cân bằng và kiểm tra CCM.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A041"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-042",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[So sánh topology] So sánh Buck, Boost và Buck–Boost theo cực tính, mức điện áp và dòng nguồn.",
+    "answer": "Buck giảm áp dương, dòng nguồn gián đoạn; boost tăng áp dương, iin=iL; BB đảo cực, có thể giảm/tăng độ lớn, iin gián đoạn. Trong CCM.",
+    "original_number": 42,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Buck giảm áp dương, dòng nguồn gián đoạn; boost tăng áp dương, iin=iL; BB đảo cực, có thể giảm/tăng độ lớn, iin gián đoạn. Trong CCM.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A042"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-043",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[An toàn vận hành] Nêu các điều kiện cần tránh khi thiết kế/đóng cắt bộ DC–DC thực tế.",
+    "answer": "Tránh ngắn mạch nguồn, ngắt đường dòng L, quá áp/quá dòng, quá nhiệt, bão hòa lõi và shoot-through; thực nghiệm cần thiết bị bảo vệ.",
+    "original_number": 43,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Tránh ngắn mạch nguồn, ngắt đường dòng L, quá áp/quá dòng, quá nhiệt, bão hòa lõi và shoot-through; thực nghiệm cần thiết bị bảo vệ.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A043"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-044",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Nhiễu EMI] Giải thích vì sao cạnh chuyển mạch nhanh tạo nhiễu EMI và nêu hai biện pháp giảm nhiễu.",
+    "answer": "dv/dt và di/dt lớn tạo nhiễu điện dung/cảm ứng và phổ cao; giảm diện tích vòng dòng, bố trí lọc, shielding, snubber/điều chỉnh gate.",
+    "original_number": 44,
+    "official_answer": false,
+    "options": [],
+    "explanation": "dv/dt và di/dt lớn tạo nhiễu điện dung/cảm ứng và phổ cao; giảm diện tích vòng dòng, bố trí lọc, shielding, snubber/điều chỉnh gate.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A044"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-045",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Diode thực] Phân tích ảnh hưởng sụt áp thuận diode đến điện áp đầu ra so với mô hình lý tưởng.",
+    "answer": "Vf làm mất áp và công suất. Ví dụ buck Vo≈DVs−(1−D)Vf nếu S lý tưởng, CCM; topology khác phải viết KVL.",
+    "original_number": 45,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Vf làm mất áp và công suất. Ví dụ buck Vo≈DVs−(1−D)Vf nếu S lý tưởng, CCM; topology khác phải viết KVL.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A045"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-046",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[MOSFET thực] Nêu ảnh hưởng điện trở dẫn RDS(on) đến tổn hao và sụt áp khi khóa dẫn.",
+    "answer": "Khi dẫn vS≈iS Rds(on); Ps≈I_S,rms²Rds(on); Vo buck giảm so lý tưởng; Rds phụ thuộc nhiệt độ.",
+    "original_number": 46,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Khi dẫn vS≈iS Rds(on); Ps≈I_S,rms²Rds(on); Vo buck giảm so lý tưởng; Rds phụ thuộc nhiệt độ.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A046"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-047",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điều chế] So sánh PWM tần số cố định với điều khiển có tần số chuyển mạch thay đổi.",
+    "answer": "PWM cố định dễ thiết kế phổ/lọc; biến tần số thay đổi vị trí hài, đáp ứng và tổn hao; phụ thuộc chế độ điều khiển.",
+    "original_number": 47,
+    "official_answer": false,
+    "options": [],
+    "explanation": "PWM cố định dễ thiết kế phổ/lọc; biến tần số thay đổi vị trí hài, đáp ứng và tổn hao; phụ thuộc chế độ điều khiển.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A047"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-048",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tính ổn định] Giải thích vì sao cần xét ổn định vòng điều khiển khi thiết kế bộ DC–DC.",
+    "answer": "Vòng hồi tiếp có thể dao động nếu pha/gain không phù hợp; chọn bù, bandwidth phù hợp mô hình, tải, fs.",
+    "original_number": 48,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Vòng hồi tiếp có thể dao động nếu pha/gain không phù hợp; chọn bù, bandwidth phù hợp mô hình, tải, fs.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A048"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-049",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Ứng dụng lưu trữ] Mô tả vai trò bộ DC–DC trong kết nối pin với DC bus và yêu cầu truyền công suất.",
+    "answer": "DC/DC hai chiều ghép pin và bus khác mức áp, điều khiển dòng nạp/xả; cần giới hạn dòng và điện áp.",
+    "original_number": 49,
+    "official_answer": false,
+    "options": [],
+    "explanation": "DC/DC hai chiều ghép pin và bus khác mức áp, điều khiển dòng nạp/xả; cần giới hạn dòng và điện áp.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A049"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-050",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Đánh giá dạng sóng] Nêu các phép đo cần thực hiện để kiểm tra hoạt động của một bộ DC–DC trong phòng thí nghiệm.",
+    "answer": "Quan sát gate, vL,iL,Vo, iC, iS,vS và diode; kiểm tra duty, fs, mức áp, ripple, mode, công suất và nhiệt. Không suy ra dòng chỉ từ gate.",
+    "original_number": 50,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Quan sát gate, vL,iL,Vo, iC, iS,vS và diode; kiểm tra duty, fs, mức áp, ripple, mode, công suất và nhiệt. Không suy ra dòng chỉ từ gate.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A050"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-051",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Định nghĩa nghịch lưu] Định nghĩa bộ nghịch lưu DC–AC và nêu chức năng trong hệ thống chuyển đổi năng lượng.",
+    "answer": "Nghịch lưu biến DC thành AC với tần số/biên độ điều khiển; ứng dụng động cơ, PV, UPS.",
+    "original_number": 51,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Nghịch lưu biến DC thành AC với tần số/biên độ điều khiển; ứng dụng động cơ, PV, UPS.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A051"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-052",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Phân loại] Phân loại nghịch lưu theo nguồn áp/nguồn dòng, số pha và cấu trúc tải.",
+    "answer": "VSI nguồn áp DC cứng/tụ bus, CSI nguồn dòng DC/cuộn cảm lớn; một/ba pha, bán cầu/cầu H, tải Y/delta.",
+    "original_number": 52,
+    "official_answer": false,
+    "options": [],
+    "explanation": "VSI nguồn áp DC cứng/tụ bus, CSI nguồn dòng DC/cuộn cảm lớn; một/ba pha, bán cầu/cầu H, tải Y/delta.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A052"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-053",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Cầu một pha] Mô tả cấu trúc cầu H một pha và chức năng của bốn khóa bán dẫn.",
+    "answer": "Hai nhánh, mỗi nhánh có khóa trên/dưới bổ sung và diode ngược. Hiệu hai điện áp cực tạo uAB.",
+    "original_number": 53,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Hai nhánh, mỗi nhánh có khóa trên/dưới bổ sung và diode ngược. Hiệu hai điện áp cực tạo uAB.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A053"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-054",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Nửa cầu] Giải thích nguyên lý tạo điện áp xoay chiều của nghịch lưu nửa cầu.",
+    "answer": "2 tụ chia Ud, nhánh 2 khóa; tải giữa midpoint tụ và pole, áp ±Ud/2 với quy ước pole−midpoint.",
+    "original_number": 54,
+    "official_answer": false,
+    "options": [],
+    "explanation": "2 tụ chia Ud, nhánh 2 khóa; tải giữa midpoint tụ và pole, áp ±Ud/2 với quy ước pole−midpoint.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A054"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-055",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Trạng thái cầu H] Liệt kê các trạng thái đóng cắt tạo điện áp dương, âm và zero ở cầu H.",
+    "answer": "Với bit trên sA,sB: 10 +Ud, 01 −Ud, 00/11 zero. Không bật đồng thời hai khóa cùng nhánh.",
+    "original_number": 55,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Với bit trên sA,sB: 10 +Ud, 01 −Ud, 00/11 zero. Không bật đồng thời hai khóa cùng nhánh.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A055"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-056",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Khóa bổ sung] Giải thích quan hệ điều khiển bổ sung (đối nghịch) giữa hai khóa cùng nhánh và nguy cơ shoot-through.",
+    "answer": "Hai gate bổ sung trong mô hình lý tưởng; thực tế dead-time để tránh đồng dẫn nối tắt bus.",
+    "original_number": 56,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Hai gate bổ sung trong mô hình lý tưởng; thực tế dead-time để tránh đồng dẫn nối tắt bus.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A056"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-057",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Dead-time] Nêu mục đích chèn dead-time và ảnh hưởng của dead-time đến điện áp đầu ra.",
+    "answer": "Khoảng cả hai khóa cùng OFF, diode tùy dấu i giữ đường dòng. Dead-time lớn gây sai volt-second, méo và lỗi biên độ phụ thuộc dấu dòng.",
+    "original_number": 57,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Khoảng cả hai khóa cùng OFF, diode tùy dấu i giữ đường dòng. Dead-time lớn gây sai volt-second, méo và lỗi biên độ phụ thuộc dấu dòng.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A057"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-058",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Diode song song] Giải thích vai trò diode mắc song song ngược với khóa trong tải cảm.",
+    "answer": "Diode cho i cảm tiếp tục khi chiều dòng không phù hợp chiều dẫn khóa; có thể trả năng lượng về bus.",
+    "original_number": 58,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Diode cho i cảm tiếp tục khi chiều dòng không phù hợp chiều dẫn khóa; có thể trả năng lượng về bus.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A058"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-059",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tải RL] Mô tả quan hệ pha giữa điện áp và dòng tải RL ở thành phần cơ bản.",
+    "answer": "Dòng cơ bản trễ áp φ=atan(ωL/R), I1=U1/|Z1|. Dòng toàn phần không phải sin hoàn hảo.",
+    "original_number": 59,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Dòng cơ bản trễ áp φ=atan(ωL/R), I1=U1/|Z1|. Dòng toàn phần không phải sin hoàn hảo.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A059"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-060",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Dòng hồi tiếp] Giải thích đường dòng khi điện áp cầu đổi dấu nhưng dòng tải cảm chưa đổi chiều.",
+    "answer": "Ví dụ cầu H u âm nhưng i dương: D dưới nhánh A và D trên B dẫn, p=ui âm, năng lượng trở về bus.",
+    "original_number": 60,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Ví dụ cầu H u âm nhưng i dương: D dưới nhánh A và D trên B dẫn, p=ui âm, năng lượng trở về bus.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A060"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-061",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điều khiển square-wave] Trình bày nguyên lý điều khiển sóng vuông (điều biên) của nghịch lưu cầu một pha.",
+    "answer": "Luân phiên hai cặp chéo mỗi T1/2 tạo ±Ud; thay Ud hoặc kiểu PWM để điều chỉnh biên độ.",
+    "original_number": 61,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Luân phiên hai cặp chéo mỗi T1/2 tạo ±Ud; thay Ud hoặc kiểu PWM để điều chỉnh biên độ.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.4, A061"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-062",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Hài sóng vuông] Giải thích vì sao điện áp sóng vuông có các hài lẻ và không có hài chẵn trong điều kiện đối xứng.",
+    "answer": "Đối xứng nửa chu kỳ x(t+T/2)=−x(t) triệt hài chẵn và DC; sóng vuông đối xứng có hài lẻ 1/n.",
+    "original_number": 62,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Đối xứng nửa chu kỳ x(t+T/2)=−x(t) triệt hài chẵn và DC; sóng vuông đối xứng có hài lẻ 1/n.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A062"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-063",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[SinPWM] Mô tả nguyên lý so sánh sóng sin tham chiếu với sóng mang tam giác trong SinPWM.",
+    "answer": "So sánh r sin và carrier tam giác: s=1 nếu r>carrier. Gate dưới bổ sung (lý tưởng); bề rộng xung biến thiên theo sin.",
+    "original_number": 63,
+    "official_answer": false,
+    "options": [],
+    "explanation": "So sánh r sin và carrier tam giác: s=1 nếu r>carrier. Gate dưới bổ sung (lý tưởng); bề rộng xung biến thiên theo sin.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A063"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-064",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Chỉ số điều biên] Định nghĩa chỉ số điều biên M và giải thích ảnh hưởng của M đến hài cơ bản.",
+    "answer": "ma=biên độ sin tham chiếu/biên độ carrier. Trong vùng tuyến tính U1 tỷ lệ ma; hệ số tùy mạch và peak/RMS.",
+    "original_number": 64,
+    "official_answer": false,
+    "options": [],
+    "explanation": "ma=biên độ sin tham chiếu/biên độ carrier. Trong vùng tuyến tính U1 tỷ lệ ma; hệ số tùy mạch và peak/RMS.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A064"
+      }
+    ],
+    "mistake_ids": [
+      "M-ma",
+      "M-Z",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QT-065",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tỷ số tần số] Định nghĩa tỷ số tần số mf và nêu tác động của mf đến vị trí các nhóm hài.",
+    "answer": "mf=fc/f1; nhóm hài quanh jmf±k; tăng mf dịch nhóm đến tần số cao hơn chứ không luôn làm giảm biên độ áp hài.",
+    "original_number": 65,
+    "official_answer": false,
+    "options": [],
+    "explanation": "mf=fc/f1; nhóm hài quanh jmf±k; tăng mf dịch nhóm đến tần số cao hơn chứ không luôn làm giảm biên độ áp hài.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A065"
+      }
+    ],
+    "mistake_ids": [
+      "M-ma",
+      "M-Z",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QT-066",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Vùng tuyến tính] Nêu điều kiện vận hành vùng tuyến tính của SinPWM và ý nghĩa khi M tăng.",
+    "answer": "0≤ma≤1 trong SPWM cơ bản. ma tăng làm fundamental tăng tuyến tính; không dùng công thức này ngoài vùng.",
+    "original_number": 66,
+    "official_answer": false,
+    "options": [],
+    "explanation": "0≤ma≤1 trong SPWM cơ bản. ma tăng làm fundamental tăng tuyến tính; không dùng công thức này ngoài vùng.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A066"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-067",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Quá điều chế] Giải thích hiện tượng quá điều chế và sự chuyển tiếp từ PWM sang dạng gần sóng vuông.",
+    "answer": "ma>1 gây bão hòa so sánh, mất xung, tăng fundamental phi tuyến tới giới hạn gần sóng vuông; hài thấp có thể tăng.",
+    "original_number": 67,
+    "official_answer": false,
+    "options": [],
+    "explanation": "ma>1 gây bão hòa so sánh, mất xung, tăng fundamental phi tuyến tới giới hạn gần sóng vuông; hài thấp có thể tăng.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A067"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-068",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[PWM lưỡng cực] Mô tả cách điều khiển bipolar PWM (PWM lưỡng cực) và các mức điện áp đầu ra cầu H.",
+    "answer": "Cầu H bipolar dùng 10 và 01, áp tải ±Ud, hai nhánh bổ sung chéo.",
+    "original_number": 68,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Cầu H bipolar dùng 10 và 01, áp tải ±Ud, hai nhánh bổ sung chéo.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A068"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-069",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[PWM đơn cực] Mô tả nguyên lý unipolar PWM (PWM đơn cực) và so sánh phổ hài với bipolar PWM.",
+    "answer": "Unipolar dùng hai reference đối nhau với carrier chung; uAB∈{±Ud,0}; trong phổ line lý tưởng nhóm chuyển mạch chính quanh 2fc, khác pole.",
+    "original_number": 69,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Unipolar dùng hai reference đối nhau với carrier chung; uAB∈{±Ud,0}; trong phổ line lý tưởng nhóm chuyển mạch chính quanh 2fc, khác pole.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A069"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-070",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điện áp cơ bản] Trình bày cách xác định thành phần cơ bản điện áp đầu ra từ nguồn DC và M.",
+    "answer": "Half: U1,peak=maUd/2; H-bridge=maUd; Y 3ph pha=maUd/2, dây √3 lần. Chia √2 để RMS.",
+    "original_number": 70,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Half: U1,peak=maUd/2; H-bridge=maUd; Y 3ph pha=maUd/2, dây √3 lần. Chia √2 để RMS.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A070"
+      }
+    ],
+    "mistake_ids": [
+      "M-ma",
+      "M-Z",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QT-071",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Nghịch lưu ba pha] Mô tả cấu trúc nghịch lưu áp ba pha hai mức và cách nối tải sao.",
+    "answer": "3 nhánh, 6 khóa và diode; tải Y ba pha nối điểm N chung; N cô lập khác DC midpoint O.",
+    "original_number": 71,
+    "official_answer": false,
+    "options": [],
+    "explanation": "3 nhánh, 6 khóa và diode; tải Y ba pha nối điểm N chung; N cô lập khác DC midpoint O.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A071"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-072",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Six-step] Giải thích nguyên lý chuyển mạch six-step và trình tự trạng thái của ba nhánh.",
+    "answer": "Mỗi khóa dẫn gate 180°, lệch 60° giữa chuyển bước; bit 101,100,110,010,011,001 (gốc A sin↑, B trễ 120°), mỗi bước 60°.",
+    "original_number": 72,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Mỗi khóa dẫn gate 180°, lệch 60° giữa chuyển bước; bit 101,100,110,010,011,001 (gốc A sin↑, B trễ 120°), mỗi bước 60°.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A072"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-073",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điện áp cực] Định nghĩa điện áp cực nhánh so với thanh cái DC và các mức có thể xuất hiện.",
+    "answer": "Pole so midpoint O: ±Ud/2; so bus âm: 0/Ud. Không phải uAN nếu N nổi.",
+    "original_number": 73,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Pole so midpoint O: ±Ud/2; so bus âm: 0/Ud. Không phải uAN nếu N nổi.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A073"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral",
+      "M-line"
+    ]
+  },
+  {
+    "id": "QT-074",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điện áp dây] Giải thích cách tạo điện áp dây từ hiệu hai điện áp cực.",
+    "answer": "uAB=uAO−uBO=(sA−sB)Ud; mức ±Ud hoặc 0.",
+    "original_number": 74,
+    "official_answer": false,
+    "options": [],
+    "explanation": "uAB=uAO−uBO=(sA−sB)Ud; mức ±Ud hoặc 0.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A074"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral",
+      "M-line"
+    ]
+  },
+  {
+    "id": "QT-075",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điện áp pha] Giải thích cách xác định điện áp pha tải sao khi điểm trung tính tải không nối nguồn.",
+    "answer": "Với tải sao cân bằng N nổi: uAN=uAO−(uAO+uBO+uCO)/3=(2sA−sB−sC)Ud/3.",
+    "original_number": 75,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Với tải sao cân bằng N nổi: uAN=uAO−(uAO+uBO+uCO)/3=(2sA−sB−sC)Ud/3.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A075"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral",
+      "M-line"
+    ]
+  },
+  {
+    "id": "QT-076",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Trung tính tải] Phân tích sự dịch chuyển điện thế trung tính tải trong nghịch lưu ba pha.",
+    "answer": "N nổi trôi theo trung bình ba áp cực; 000/111 cho uAN=0 dù pole không zero. Không nối N với O ngầm định.",
+    "original_number": 76,
+    "official_answer": false,
+    "options": [],
+    "explanation": "N nổi trôi theo trung bình ba áp cực; 000/111 cho uAN=0 dù pole không zero. Không nối N với O ngầm định.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A076"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral",
+      "M-line"
+    ]
+  },
+  {
+    "id": "QT-077",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Trình tự pha] Nêu ảnh hưởng của thứ tự pha điều khiển đến chiều quay trường điện áp.",
+    "answer": "Đổi hai pha đổi thứ tự pha và chiều quay trường; tần số không đổi.",
+    "original_number": 77,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Đổi hai pha đổi thứ tự pha và chiều quay trường; tần số không đổi.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A077"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-078",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[PWM ba pha] Mô tả cách dùng ba sóng sin tham chiếu lệch nhau 120 độ để điều khiển nghịch lưu.",
+    "answer": "Ba tham chiếu sin lệch 120° dùng một tam giác; so sánh riêng từng nhánh, dưới bổ sung.",
+    "original_number": 78,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Ba tham chiếu sin lệch 120° dùng một tam giác; so sánh riêng từng nhánh, dưới bổ sung.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A078"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-079",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Hài triplen] Giải thích đặc điểm hài bội ba trong điện áp pha và điện áp dây của nghịch lưu ba pha.",
+    "answer": "Triplen (3,9,15...) trong hệ ba pha đối xứng là đồng pha zero sequence, triệt ở áp dây; tải sao cân bằng N nổi triệt khỏi áp pha tải; không phải do mất cân bằng.",
+    "original_number": 79,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Triplen (3,9,15...) trong hệ ba pha đối xứng là đồng pha zero sequence, triệt ở áp dây; tải sao cân bằng N nổi triệt khỏi áp pha tải; không phải do mất cân bằng.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A079"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral",
+      "M-line"
+    ]
+  },
+  {
+    "id": "QT-080",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Hài điện áp] Nêu cách xác định các thành phần hài của điện áp đầu ra bằng khai triển Fourier.",
+    "answer": "Tính a_n,b_n qua tích phân xcos/xsin trên chu kỳ; biên độ sqrt(a²+b²), RMS chia sqrt2; chọn đúng chuẩn bảng.",
+    "original_number": 80,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Tính a_n,b_n qua tích phân xcos/xsin trên chu kỳ; biên độ sqrt(a²+b²), RMS chia sqrt2; chọn đúng chuẩn bảng.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A080"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-081",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[THD điện áp] Định nghĩa THDu và giải thích ý nghĩa đối với chất lượng điện áp.",
+    "answer": "THDu=sqrt(sum U_h²,h≥2)/U1; không DC; phản ánh tỷ lệ RMS hài cao với fundamental.",
+    "original_number": 81,
+    "official_answer": false,
+    "options": [],
+    "explanation": "THDu=sqrt(sum U_h²,h≥2)/U1; không DC; phản ánh tỷ lệ RMS hài cao với fundamental.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A081"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-082",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[THD dòng] Định nghĩa THDi và giải thích vì sao THD dòng phụ thuộc cả điện áp hài và tải.",
+    "answer": "THDi=sqrt(sum I_h²,h≥2)/I1; mỗi hài bị tải lọc theo |Z_h| nên khác THDu.",
+    "original_number": 82,
+    "official_answer": false,
+    "options": [],
+    "explanation": "THDi=sqrt(sum I_h²,h≥2)/I1; mỗi hài bị tải lọc theo |Z_h| nên khác THDu.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.5, A082"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-083",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Bộ lọc đầu ra] Nêu chức năng bộ lọc LC/LCL ở đầu ra nghịch lưu và các yếu tố cần cân nhắc.",
+    "answer": "LC/LCL làm suy hao hài switching; chọn cutoff, cộng hưởng, damping và tải; tránh ảnh hưởng fundamental.",
+    "original_number": 83,
+    "official_answer": false,
+    "options": [],
+    "explanation": "LC/LCL làm suy hao hài switching; chọn cutoff, cộng hưởng, damping và tải; tránh ảnh hưởng fundamental.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A083"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-084",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tần số cơ bản] Phân biệt tần số cơ bản của điện áp đầu ra và tần số chuyển mạch.",
+    "answer": "f1 là tần số sin ra/điều khiển; fc là sóng mang, mf=fc/f1; unipolar line có nhóm chính 2fc.",
+    "original_number": 84,
+    "official_answer": false,
+    "options": [],
+    "explanation": "f1 là tần số sin ra/điều khiển; fc là sóng mang, mf=fc/f1; unipolar line có nhóm chính 2fc.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A084"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-085",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tải cảm và hài] Phân tích ảnh hưởng cảm kháng tải đến biên độ dòng ở các tần số hài.",
+    "answer": "X_L,h=hωL tăng theo h; dòng hài I_h=U_h/sqrt(R²+(hωL)²), giảm theo h nếu các yếu tố khác tương đương.",
+    "original_number": 85,
+    "official_answer": false,
+    "options": [],
+    "explanation": "X_L,h=hωL tăng theo h; dòng hài I_h=U_h/sqrt(R²+(hωL)²), giảm theo h nếu các yếu tố khác tương đương.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A085"
+      }
+    ],
+    "mistake_ids": [
+      "M-ma",
+      "M-Z",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QT-086",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Công suất tải] Giải thích cách xác định công suất tác dụng của tải RL từ thành phần cơ bản.",
+    "answer": "P1=kR I1²=kU1I1cosφ1, k=1 hoặc 3 dùng pha. P toàn phần còn R∑I_h².",
+    "original_number": 86,
+    "official_answer": false,
+    "options": [],
+    "explanation": "P1=kR I1²=kU1I1cosφ1, k=1 hoặc 3 dùng pha. P toàn phần còn R∑I_h².",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A086"
+      }
+    ],
+    "mistake_ids": [
+      "M-ma",
+      "M-Z",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QT-087",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Hệ số công suất] Phân biệt cosφ của thành phần cơ bản với hệ số công suất tổng khi dòng méo.",
+    "answer": "cosφ1=P1/(U1I1) theo pha cơ bản; PF=P/(U_rmsI_rms) (k=3 nếu ba pha cân bằng); méo cả áp và dòng cần dùng tổng công suất.",
+    "original_number": 87,
+    "official_answer": false,
+    "options": [],
+    "explanation": "cosφ1=P1/(U1I1) theo pha cơ bản; PF=P/(U_rmsI_rms) (k=3 nếu ba pha cân bằng); méo cả áp và dòng cần dùng tổng công suất.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A087"
+      }
+    ],
+    "mistake_ids": [
+      "M-ma",
+      "M-Z",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QT-088",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Chuyển mạch] Nêu các điều kiện chuyển mạch an toàn của nhánh nghịch lưu.",
+    "answer": "Không đồng dẫn hai khóa cùng nhánh; cần đường dòng cảm qua diode, dead-time và định mức thiết bị.",
+    "original_number": 88,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Không đồng dẫn hai khóa cùng nhánh; cần đường dòng cảm qua diode, dead-time và định mức thiết bị.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A088"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-089",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Tổn hao nghịch lưu] Liệt kê các thành phần tổn hao chính và cách chúng thay đổi theo tải/tần số.",
+    "answer": "Tổn hao dẫn khóa/diode, chuyển mạch v-i overlap, hồi phục diode, tổn hao thụ động; phụ thuộc dòng, fs, áp, nhiệt độ.",
+    "original_number": 89,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Tổn hao dẫn khóa/diode, chuyển mạch v-i overlap, hồi phục diode, tổn hao thụ động; phụ thuộc dòng, fs, áp, nhiệt độ.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A089"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-090",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Hiệu suất] Định nghĩa hiệu suất nghịch lưu và nêu các phép đo cần thiết để đánh giá.",
+    "answer": "η=P_AC/P_DC khi chạy nghịch lưu; đo trung bình DC input và công suất tác dụng AC thực, không lấy S.",
+    "original_number": 90,
+    "official_answer": false,
+    "options": [],
+    "explanation": "η=P_AC/P_DC khi chạy nghịch lưu; đo საშუალ bình DC input và công suất tác dụng AC thực, không lấy S.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A090"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-091",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Nghịch lưu nguồn dòng] Phân biệt đặc điểm nguồn DC và phần tử tích trữ năng lượng của CSI so với VSI.",
+    "answer": "CSI có DC link L lớn giữ dòng; VSI có C giữ áp. VSI tránh short DC bus; CSI tránh hở đường dòng nguồn.",
+    "original_number": 91,
+    "official_answer": false,
+    "options": [],
+    "explanation": "CSI có DC link L lớn giữ dòng; VSI có C giữ áp. VSI tránh short DC bus; CSI tránh hở đường dòng nguồn.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A091"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-092",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Nghịch lưu một pha và ba pha] So sánh dạng điện áp và ứng dụng điển hình của nghịch lưu một pha và ba pha.",
+    "answer": "Một pha phục vụ tải 1 pha; ba pha tạo hệ lệch 120°, dòng công suất tổng có thể phẳng hơn với tải cân bằng; topology và hệ số điện áp khác.",
+    "original_number": 92,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Một pha phục vụ tải 1 pha; ba pha tạo hệ lệch 120°, dòng công suất tổng có thể phẳng hơn với tải cân bằng; topology và hệ số điện áp khác.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A092"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-093",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Ứng dụng PV] Giải thích vai trò nghịch lưu trong hệ thống PV nối lưới và yêu cầu đồng bộ cơ bản.",
+    "answer": "PV chuyển công suất DC sang AC, điều khiển dòng/áp đồng bộ pha/tần số lưới, phối hợp MPPT và bảo vệ; không chỉ tạo sin tự do.",
+    "original_number": 93,
+    "official_answer": false,
+    "options": [],
+    "explanation": "PV chuyển công suất DC sang AC, điều khiển dòng/áp đồng bộ pha/tần số lưới, phối hợp MPPT và bảo vệ; không chỉ tạo sin tự do.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A093"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-094",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Ứng dụng truyền động] Nêu cách thay đổi tần số điện áp nghịch lưu để điều chỉnh tốc độ động cơ AC.",
+    "answer": "Điều chỉnh f1 để đổi tốc độ đồng bộ n_s=120f1/p với p số cực; tốc độ thật phụ thuộc slip và tải, phối hợp điện áp/từ thông.",
+    "original_number": 94,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Điều chỉnh f1 để đổi tốc độ đồng bộ n_s=120f1/p với p số cực; tốc độ thật phụ thuộc slip và tải, phối hợp điện áp/từ thông.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A094"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-095",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điều khiển điện áp] So sánh điều chỉnh điện áp đầu ra bằng thay đổi M và bằng thay đổi điện áp DC-link.",
+    "answer": "Thay ma điều khiển được biên độ cơ bản trong giới hạn bus, thay Ud đổi cả mức áp xung và biên độ; ma bị giới hạn vùng tuyến tính.",
+    "original_number": 95,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Thay ma điều khiển được biên độ cơ bản trong giới hạn bus, thay Ud đổi cả mức áp xung và biên độ; ma bị giới hạn vùng tuyến tính.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A095"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-096",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Phân tích xung] Nêu cách xác định khoảng dẫn của từng khóa từ giao điểm sóng mang và sóng tham chiếu.",
+    "answer": "Tìm giao điểm r=carrier, trên khoảng r>carrier bit trên 1; các cạnh có đúng mốc, dưới bổ sung. Phân biệt gate và dòng dẫn thực.",
+    "original_number": 96,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Tìm giao điểm r=carrier, trên khoảng r>carrier bit trên 1; các cạnh có đúng mốc, dưới bổ sung. Phân biệt gate và dòng dẫn thực.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A096"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-097",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Đo kiểm] Mô tả cách quan sát tín hiệu PWM và điện áp tải bằng oscilloscope một cách an toàn.",
+    "answer": "Sử dụng thiết bị đo vi sai/cách ly có định mức phù hợp và quy trình lab; không nối mass oscilloscope tùy tiện vào nút switching.",
+    "original_number": 97,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Sử dụng thiết bị đo vi sai/cách ly có định mức phù hợp và quy trình lab; không nối mass oscilloscope tùy tiện vào nút switching.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A097"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-098",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Mạch cầu và tải] Giải thích vì sao không thể nối đồng thời hai khóa trên cùng nhánh cầu H.",
+    "answer": "Hai khóa cùng nhánh ON nối P trực tiếp đến bus âm gây shoot-through, dòng rất lớn.",
+    "original_number": 98,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Hai khóa cùng nhánh ON nối P trực tiếp đến bus âm gây shoot-through, dòng rất lớn.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A098"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-099",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Chất lượng điện năng] Phân tích hệ quả của hài điện áp/dòng đối với tổn hao, nhiệt và nhiễu trong tải.",
+    "answer": "Hài gây tăng I_rms²R, nhiệt, mômen gợn và EMI; lọc, PWM và tải cảm giảm dòng hài.",
+    "original_number": 99,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Hài gây tăng I_rms²R, nhiệt, mômen gợn và EMI; lọc, PWM và tải cảm giảm dòng hài.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A099"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-100",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "[Điều khiển thực tế] Nêu các nguyên nhân sai khác giữa dạng sóng nghịch lưu lý tưởng và dạng sóng đo được trên mạch thực.",
+    "answer": "Dead-time, Vf, Rds, trễ gate, parasitic, phục hồi diode, ripple DC bus, đo và tải không lý tưởng làm sai khác.",
+    "original_number": 100,
+    "official_answer": false,
+    "options": [],
+    "explanation": "Dead-time, Vf, Rds, trễ gate, parasitic, phục hồi diode, ripple DC bus, đo và tải không lý tưởng làm sai khác.",
+    "conditions": "Theo giả thiết nêu trong câu; mô hình lý tưởng trừ câu linh kiện thực.",
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "p.6, A100"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC01",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "Điều kiện SCR bắt đầu dẫn?",
+    "answer": "Phân cực thuận và có xung kích đủ, dòng vượt latching; sau đó duy trì nếu dòng > holding.",
+    "explanation": "Phân cực thuận và có xung kích đủ, dòng vượt latching; sau đó duy trì nếu dòng > holding.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P08",
+        "locator": "SCR"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC02",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "Điều kiện SCR tự tắt?",
+    "answer": "Dòng anode giảm dưới holding và có thời gian hồi phục đủ; xung gate âm thông thường không tắt SCR.",
+    "explanation": "Dòng anode giảm dưới holding và có thời gian hồi phục đủ; xung gate âm thông thường không tắt SCR.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P08",
+        "locator": "SCR"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC03",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "Vì sao α<φ ở tải RL không điều áp khi xung đủ dài?",
+    "answer": "SCR trước dẫn tới sau mốc kích SCR sau; khi dòng về 0, SCR sau đã có gate và tiếp tục tự dẫn; uo≈us ở xác lập.",
+    "explanation": "SCR trước dẫn tới sau mốc kích SCR sau; khi dòng về 0, SCR sau đã có gate và tiếp tục tự dẫn; uo≈us ở xác lập.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.6–7"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC04",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "Tải L với α>90°, β là bao nhiêu?",
+    "answer": "β=2π−α; i=Um/(ωL)(cosα−cosθ); dòng cực đại tại π.",
+    "explanation": "β=2π−α; i=Um/(ωL)(cosα−cosθ); dòng cực đại tại π.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.3–5"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC05",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "Tải R: góc dẫn của mỗi SCR?",
+    "answer": "π−α; dẫn α→π và π+α→2π.",
+    "explanation": "π−α; dẫn α→π và π+α→2π.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC06",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "Tải RL: tìm β bằng cách nào?",
+    "answer": "Giải i(β)=0, lấy nghiệm tiếp theo sau α, không dùng β=π nói chung.",
+    "explanation": "Giải i(β)=0, lấy nghiệm tiếp theo sau α, không dùng β=π nói chung.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.6–7"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC07",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "Tại sao PF AC–AC tải R nhỏ hơn 1?",
+    "answer": "Áp nguồn sin nhưng dòng bị cắt pha. PF=Uo/Us, dù tải thuần trở.",
+    "explanation": "Áp nguồn sin nhưng dòng bị cắt pha. PF=Uo/Us, dù tải thuần trở.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "EX241",
+        "locator": "Q5"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC08",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "Điều khiển chu kỳ nguyên khác cắt pha thế nào?",
+    "answer": "Đóng/ngắt cả chu kỳ nguồn (thường tải nhiệt), khác điều chỉnh thời điểm kích trong bán kỳ.",
+    "explanation": "Đóng/ngắt cả chu kỳ nguồn (thường tải nhiệt), khác điều chỉnh thời điểm kích trong bán kỳ.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.21–24"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC09",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "Tải 3 pha Y không dây N, chỉ một SCR được kích thì sao?",
+    "answer": "Không có đường dòng kín qua tải; cần ít nhất hai nhánh dẫn. Trạng thái dẫn quyết định điện thế N.",
+    "explanation": "Không có đường dòng kín qua tải; cần ít nhất hai nhánh dẫn. Trạng thái dẫn quyết định điện thế N.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.17–20"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC10",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "Ở TCR, α tăng từ π/2 lên π thì dòng cơ bản thay đổi?",
+    "answer": "Giảm từ Us/(ωL) về 0, thành phần cảm kháng bù phản kháng điều khiển được.",
+    "explanation": "Giảm từ Us/(ωL) về 0, thành phần cảm kháng bù phản kháng điều khiển được.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.3–5"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC11",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "TRIAC khác cặp SCR?",
+    "answer": "TRIAC dẫn hai chiều qua một linh kiện, dùng gate kích phù hợp; cặp SCR song song ngược điều khiển từng chiều riêng.",
+    "explanation": "TRIAC dẫn hai chiều qua một linh kiện, dùng gate kích phù hợp; cặp SCR song song ngược điều khiển từng chiều riêng.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P08",
+        "locator": "TRIAC"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QT-AC12",
+    "type": "theory",
+    "modes": [
+      "theory"
+    ],
+    "prompt": "SCR ở α=0 với tải R có dạng áp nào?",
+    "answer": "u tải trùng nguồn, dẫn cả hai bán kỳ; RMS=Us, PF=1.",
+    "explanation": "u tải trùng nguồn, dẫn cả hai bán kỳ; RMS=Us, PF=1.",
+    "official_answer": false,
+    "conditions": "lý tưởng, nếu không ghi khác",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2"
+      }
+    ],
+    "mistake_ids": []
+  }
+]

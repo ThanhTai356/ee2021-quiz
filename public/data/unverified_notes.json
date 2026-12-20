@@ -1,0 +1,32 @@
+[
+  {
+    "id": "U-AC3D",
+    "status": "UNVERIFIED",
+    "topic": "AC–AC 3 pha delta",
+    "reason": "Slide CH5 text xác nhận Y; không xác nhận cấu hình delta nhánh độc lập trong chương trình. C-ac_3delta chỉ tham khảo."
+  },
+  {
+    "id": "U-PWM-FULL",
+    "status": "UNVERIFIED",
+    "topic": "RMS toàn phần unipolar chính xác với mf hữu hạn bất kỳ",
+    "reason": "Không có công thức tổng quát đã xác nhận từ slide; F-unip-global là xấp xỉ mf lớn P3, không dùng mặc định."
+  },
+  {
+    "id": "U-EXTRA-TABLE",
+    "status": "UNVERIFIED",
+    "topic": "Các ô bảng half PWM 2mf±3, 3mf/4mf và chuẩn bảng khác",
+    "reason": "Drive text mất căn cột; cần nhìn bản gốc; không tự điền."
+  },
+  {
+    "id": "U-OLD-Q",
+    "status": "UNVERIFIED",
+    "topic": "Các đề CK khác ngoài HK241 và lời giải HK221; phần đầu transcript",
+    "reason": "Chưa đọc được đầy đủ. Không suy tần suất hay đề năm nay."
+  },
+  {
+    "id": "U-DCM-RLE",
+    "status": "UNVERIFIED",
+    "topic": "Tất cả trường hợp DCM/zero crossing chopper RLE, dual đặc biệt",
+    "reason": "Đặc tả chính áp dụng xác lập hai mức và clamp; chưa tạo mọi state/event cho mọi topology."
+  }
+]

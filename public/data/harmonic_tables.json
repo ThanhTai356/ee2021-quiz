@@ -1,0 +1,189 @@
+[
+  {
+    "id": "HT-half241",
+    "source_id": "EX241",
+    "locator": "p.2 bảng 1",
+    "topology": "inv_half",
+    "normalization": "peak / (Ud/2)",
+    "ma": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "rows": {
+      "1": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "mf": [
+        1.242,
+        1.15,
+        1.006,
+        0.818,
+        0.601
+      ],
+      "mf±2": [
+        0.016,
+        0.061,
+        0.131,
+        0.22,
+        0.318
+      ],
+      "mf±4": [
+        null,
+        null,
+        null,
+        null,
+        0.018
+      ]
+    },
+    "status": "VERIFIED",
+    "conditions": "the exact table in HK241; use only displayed coefficients; no interpolation by default"
+  },
+  {
+    "id": "HT-three68",
+    "source_id": "TABLE3",
+    "locator": "slide 68 Bảng 4.3",
+    "topology": "inv_3y",
+    "normalization": "line RMS / Ud",
+    "ma": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "rows": {
+      "1": [
+        0.122,
+        0.245,
+        0.367,
+        0.49,
+        0.612
+      ],
+      "mf±2": [
+        0.01,
+        0.037,
+        0.08,
+        0.135,
+        0.195
+      ],
+      "mf±4": [
+        null,
+        null,
+        null,
+        0.005,
+        0.011
+      ],
+      "2mf±1": [
+        0.116,
+        0.2,
+        0.227,
+        0.192,
+        0.111
+      ],
+      "2mf±5": [
+        null,
+        null,
+        null,
+        0.008,
+        0.02
+      ],
+      "3mf±2": [
+        0.027,
+        0.085,
+        0.124,
+        0.108,
+        0.038
+      ],
+      "3mf±4": [
+        null,
+        0.007,
+        0.029,
+        0.064,
+        0.096
+      ],
+      "4mf±1": [
+        0.1,
+        0.096,
+        0.005,
+        0.064,
+        0.042
+      ],
+      "4mf±5": [
+        null,
+        null,
+        0.021,
+        0.051,
+        0.073
+      ],
+      "4mf±7": [
+        null,
+        null,
+        null,
+        0.01,
+        0.03
+      ]
+    },
+    "status": "VERIFIED",
+    "conditions": "mf large multiple of 3; blank means not listed. Each ± sideband individual coefficient. Screenshot 4mf±1 ma=.6 is 0.005 as printed; transcribed exactly; do not silently alter."
+  },
+  {
+    "id": "HT-half-slide",
+    "source_id": "INV1",
+    "locator": "Sóng hài: Biên độ một số giá trị sóng hài (mf≥9)",
+    "topology": "inv_half",
+    "normalization": "pole peak / (Ud/2)",
+    "ma": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "rows": {
+      "1": [
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "mf": [
+        1.242,
+        1.15,
+        1.006,
+        0.818,
+        0.601
+      ],
+      "mf±2": [
+        0.016,
+        0.061,
+        0.131,
+        0.22,
+        0.318
+      ],
+      "mf±4": [
+        null,
+        null,
+        null,
+        null,
+        0.018
+      ],
+      "2mf±1": [
+        0.19,
+        0.326,
+        0.37,
+        0.314,
+        0.181
+      ]
+    },
+    "status": "VERIFIED",
+    "conditions": "Only unambiguous rows included; other cells in flattened Drive extraction need visual review; do not infer blanks or interpolate."
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "name": "ee2021-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Công cụ ôn thi EE2021 – Cơ sở Điện tử Công suất (HCMUT)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "katex": "^0.16.21"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "vitest": "^3.0.9"
+  }
+}

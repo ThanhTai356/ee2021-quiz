@@ -1,0 +1,854 @@
+[
+  {
+    "id": "QW-buck-ccm",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-buck-ccm",
+    "signal": "iL",
+    "answer": "iL",
+    "options": [
+      "iL",
+      "vL",
+      "iS",
+      "iC"
+    ],
+    "explanation": "iL liên tục và tăng/giảm theo vL/L; DCM có đoạn 0.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-buck-dcm",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-buck-dcm",
+    "signal": "iL",
+    "answer": "iL",
+    "options": [
+      "iL",
+      "vL",
+      "iS",
+      "iC"
+    ],
+    "explanation": "iL liên tục và tăng/giảm theo vL/L; DCM có đoạn 0.",
+    "conditions": "DCM, capacitor voltage nearly flat",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-boost-ccm",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-boost-ccm",
+    "signal": "iL",
+    "answer": "iL",
+    "options": [
+      "iL",
+      "vL",
+      "iS",
+      "iC"
+    ],
+    "explanation": "iL liên tục và tăng/giảm theo vL/L; DCM có đoạn 0.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-boost-dcm",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-boost-dcm",
+    "signal": "iL",
+    "answer": "iL",
+    "options": [
+      "iL",
+      "vL",
+      "iS",
+      "iC"
+    ],
+    "explanation": "iL liên tục và tăng/giảm theo vL/L; DCM có đoạn 0.",
+    "conditions": "DCM, capacitor voltage nearly flat",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-buckboost-ccm",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-buckboost-ccm",
+    "signal": "iL",
+    "answer": "iL",
+    "options": [
+      "iL",
+      "vL",
+      "iS",
+      "iC"
+    ],
+    "explanation": "iL liên tục và tăng/giảm theo vL/L; DCM có đoạn 0.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-buckboost-dcm",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-buckboost-dcm",
+    "signal": "iL",
+    "answer": "iL",
+    "options": [
+      "iL",
+      "vL",
+      "iS",
+      "iC"
+    ],
+    "explanation": "iL liên tục và tăng/giảm theo vL/L; DCM có đoạn 0.",
+    "conditions": "DCM, capacitor voltage nearly flat",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-chopper_buck-rle",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-chopper_buck-rle",
+    "signal": "io",
+    "answer": "io",
+    "options": [
+      "io",
+      "uo",
+      "vL",
+      "i_source"
+    ],
+    "explanation": "Dòng tải RL/RLE là nghiệm liên tục theo từng trạng thái.",
+    "conditions": "If one-way current sign is violated, apply DCM clamp; sample values chosen to maintain allowed sign.",
+    "chapter": "DC-DC",
+    "topology": "chopper_buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-chopper_boost-rle",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-chopper_boost-rle",
+    "signal": "io",
+    "answer": "io",
+    "options": [
+      "io",
+      "uo",
+      "vL",
+      "i_source"
+    ],
+    "explanation": "Dòng tải RL/RLE là nghiệm liên tục theo từng trạng thái.",
+    "conditions": "If one-way current sign is violated, apply DCM clamp; sample values chosen to maintain allowed sign.",
+    "chapter": "DC-DC",
+    "topology": "chopper_boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-chopper_current-rle",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-chopper_current-rle",
+    "signal": "io",
+    "answer": "io",
+    "options": [
+      "io",
+      "uo",
+      "vL",
+      "i_source"
+    ],
+    "explanation": "Dòng tải RL/RLE là nghiệm liên tục theo từng trạng thái.",
+    "conditions": "If one-way current sign is violated, apply DCM clamp; sample values chosen to maintain allowed sign.",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-chopper_voltage-rle",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-chopper_voltage-rle",
+    "signal": "io",
+    "answer": "io",
+    "options": [
+      "io",
+      "uo",
+      "vL",
+      "i_source"
+    ],
+    "explanation": "Dòng tải RL/RLE là nghiệm liên tục theo từng trạng thái.",
+    "conditions": "If one-way current sign is violated, apply DCM clamp; sample values chosen to maintain allowed sign.",
+    "chapter": "DC-DC",
+    "topology": "chopper_voltage",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-chopper_h-bipolar",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-chopper_h-bipolar",
+    "signal": "io",
+    "answer": "io",
+    "options": [
+      "io",
+      "uo",
+      "vL",
+      "i_source"
+    ],
+    "explanation": "Dòng tải RL/RLE là nghiệm liên tục theo từng trạng thái.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-inv_half-square",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-inv_half-square",
+    "signal": "uo",
+    "answer": "uo",
+    "options": [
+      "uo",
+      "carrier",
+      "refA",
+      "sA"
+    ],
+    "explanation": "Tải bán cầu có hai mức ±Ud/2 theo A−O.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "square",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-inv_half-spwm",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-inv_half-spwm",
+    "signal": "uo",
+    "answer": "uo",
+    "options": [
+      "uo",
+      "carrier",
+      "refA",
+      "sA"
+    ],
+    "explanation": "Tải bán cầu có hai mức ±Ud/2 theo A−O.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "spwm",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-inv_h-square",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-inv_h-square",
+    "signal": "uAB",
+    "answer": "uAB",
+    "options": [
+      "uAB",
+      "uAO",
+      "carrier",
+      "refA"
+    ],
+    "explanation": "Hiệu hai pole; bipolar ±Ud, unipolar thêm zero.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "square",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-inv_h-bipolar",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-inv_h-bipolar",
+    "signal": "uAB",
+    "answer": "uAB",
+    "options": [
+      "uAB",
+      "uAO",
+      "carrier",
+      "refA"
+    ],
+    "explanation": "Hiệu hai pole; bipolar ±Ud, unipolar thêm zero.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "bipolar",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-inv_h-unipolar",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-inv_h-unipolar",
+    "signal": "uAB",
+    "answer": "uAB",
+    "options": [
+      "uAB",
+      "uAO",
+      "carrier",
+      "refA"
+    ],
+    "explanation": "Hiệu hai pole; bipolar ±Ud, unipolar thêm zero.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "unipolar",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-inv_3y-square",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-inv_3y-square",
+    "signal": "uAB",
+    "answer": "uAB",
+    "options": [
+      "uAB",
+      "uAO",
+      "uAN",
+      "refA"
+    ],
+    "explanation": "Điện áp dây hiệu hai pole (0,±Ud); không nhầm pha có 5 mức.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "square",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-inv_3y-spwm",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-inv_3y-spwm",
+    "signal": "uAB",
+    "answer": "uAB",
+    "options": [
+      "uAB",
+      "uAO",
+      "uAN",
+      "refA"
+    ],
+    "explanation": "Điện áp dây hiệu hai pole (0,±Ud); không nhầm pha có 5 mức.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "spwm",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-inv_3delta-square",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-inv_3delta-square",
+    "signal": "uAB",
+    "answer": "uAB",
+    "options": [
+      "uAB",
+      "uAO",
+      "uAN",
+      "refA"
+    ],
+    "explanation": "Điện áp dây hiệu hai pole (0,±Ud); không nhầm pha có 5 mức.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "square",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-inv_3delta-spwm",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-inv_3delta-spwm",
+    "signal": "uAB",
+    "answer": "uAB",
+    "options": [
+      "uAB",
+      "uAO",
+      "uAN",
+      "refA"
+    ],
+    "explanation": "Điện áp dây hiệu hai pole (0,±Ud); không nhầm pha có 5 mức.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "spwm",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "carrier PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-ac_scr-R",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Đồ thị áp tải điều áp R: xác định khoảng dẫn SCR dương trong một chu kỳ.",
+    "waveform_id": "W-ac_scr-R",
+    "signal": "uo",
+    "answer": "α đến π",
+    "options": [
+      "α đến π",
+      "0 đến α",
+      "π đến 2π",
+      "α đến 2π−α"
+    ],
+    "explanation": "Dòng và áp đồng pha với tải R, SCR tự tắt tại zero.",
+    "conditions": "R only, β=π",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "R",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-ac_scr-L",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-ac_scr-L",
+    "signal": "io",
+    "answer": "io",
+    "options": [
+      "io",
+      "us",
+      "uo",
+      "vT1"
+    ],
+    "explanation": "Dòng tải được cắt theo α,β và dạng hàm tùy R/L.",
+    "conditions": "L only, α≥π/2, β=2π−α",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "L",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-ac_scr-RL",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-ac_scr-RL",
+    "signal": "io",
+    "answer": "io",
+    "options": [
+      "io",
+      "us",
+      "uo",
+      "vT1"
+    ],
+    "explanation": "Dòng tải được cắt theo α,β và dạng hàm tùy R/L.",
+    "conditions": "α>φ; β first nontrivial root of F-ac-rl",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "RL",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QW-ac_ssr-burst",
+    "type": "waveform",
+    "modes": [
+      "waveform"
+    ],
+    "prompt": "Nhận diện đại lượng của đồ thị, dựa trên đơn vị, mức giá trị và mốc gate; tín hiệu được hiển thị ẩn tên.",
+    "waveform_id": "W-ac_ssr-burst",
+    "signal": "uo",
+    "answer": "uo",
+    "options": [
+      "uo",
+      "us",
+      "gate",
+      "io"
+    ],
+    "explanation": "Áp tải theo toàn chu kỳ ON, bằng 0 khi OFF.",
+    "conditions": "lý tưởng xác lập",
+    "chapter": "AC-AC",
+    "topology": "ac_ssr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.21–24"
+      }
+    ],
+    "mistake_ids": []
+  }
+]

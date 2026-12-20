@@ -1,0 +1,736 @@
+[
+  {
+    "id": "QI-buck",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-buck",
+    "answer": "Bộ nguồn giảm áp",
+    "options": [
+      "Bộ nguồn giảm áp",
+      "Bộ nguồn tăng áp",
+      "Chopper đảo dòng",
+      "Chopper đảo áp"
+    ],
+    "explanation": "S nối tiếp nguồn, D song song nhánh tải, L nối tiếp đầu ra, C song song tải",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-boost",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-boost",
+    "answer": "Bộ nguồn tăng áp",
+    "options": [
+      "Bộ nguồn tăng áp",
+      "Bộ nguồn giảm áp",
+      "Chopper đảo dòng",
+      "Chopper đảo áp"
+    ],
+    "explanation": "L trực tiếp nối nguồn, S kéo nút X xuống mass, diode từ X sang tải",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-buckboost",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-buckboost",
+    "answer": "Bộ nguồn tăng giảm áp đảo cực",
+    "options": [
+      "Bộ nguồn tăng giảm áp đảo cực",
+      "Nguồn cách ly Forward lý tưởng",
+      "Chopper tổng quát bốn góc",
+      "Chopper tăng áp tái sinh"
+    ],
+    "explanation": "L nối từ X xuống mass; diode anode ở ngõ ra âm O, cathode X; cực dương C nối 0",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-chopper_buck",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-chopper_buck",
+    "answer": "Chopper giảm áp một góc",
+    "options": [
+      "Chopper giảm áp một góc",
+      "Chopper tăng áp tái sinh",
+      "Chopper tổng quát bốn góc",
+      "Nguồn cách ly Flyback"
+    ],
+    "explanation": "Không tụ đầu ra; diode tự do qua tải RLE",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "chopper_buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-chopper_boost",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-chopper_boost",
+    "answer": "Chopper tăng áp tái sinh",
+    "options": [
+      "Chopper tăng áp tái sinh",
+      "Chopper giảm áp một góc",
+      "Chopper tổng quát bốn góc",
+      "Nguồn cách ly Flyback"
+    ],
+    "explanation": "Nguồn E động cơ cấp năng lượng về bus, S kéo A về 0; diode lên nguồn",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "chopper_boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-chopper_current",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-chopper_current",
+    "answer": "Chopper đảo dòng",
+    "options": [
+      "Chopper đảo dòng",
+      "Bộ nguồn giảm áp",
+      "Bộ nguồn tăng áp",
+      "Chopper đảo áp"
+    ],
+    "explanation": "Một nhánh 2 khóa + 2 diode; tải RLE nối mass",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-chopper_voltage",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-chopper_voltage",
+    "answer": "Chopper đảo áp",
+    "options": [
+      "Chopper đảo áp",
+      "Bộ Ćuk đảo cực",
+      "Bộ nguồn giảm áp",
+      "Bộ nguồn tăng áp"
+    ],
+    "explanation": "Hai khóa chéo + hai diode chéo còn lại; chỉ i≥0",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "chopper_voltage",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-chopper_h",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-chopper_h",
+    "answer": "Chopper tổng quát bốn góc",
+    "options": [
+      "Chopper tổng quát bốn góc",
+      "Chopper tăng áp tái sinh",
+      "Chopper giảm áp một góc",
+      "Bộ nguồn tăng giảm áp đảo cực"
+    ],
+    "explanation": "Cầu H đủ 4 khóa và 4 diode, RLE giữa hai trung điểm",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-inv_half",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-inv_half",
+    "answer": "Nghịch lưu áp bán cầu",
+    "options": [
+      "Nghịch lưu áp bán cầu",
+      "Nghịch lưu áp cầu H",
+      "Nghịch lưu ba pha tải sao",
+      "Nghịch lưu ba pha tải tam giác"
+    ],
+    "explanation": "Hai khóa, DC bus chia đôi bởi 2 tụ; tải nối trung điểm O",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-inv_h",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-inv_h",
+    "answer": "Nghịch lưu áp cầu H",
+    "options": [
+      "Nghịch lưu áp cầu H",
+      "Nghịch lưu áp bán cầu",
+      "Nghịch lưu ba pha tải sao",
+      "Nghịch lưu ba pha tải tam giác"
+    ],
+    "explanation": "4 khóa + 4 diode; tải giữa A B; quy ước đánh số dùng đề HK241",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV1",
+        "locator": "Full Bridge"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-inv_3y",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-inv_3y",
+    "answer": "Nghịch lưu ba pha tải sao",
+    "options": [
+      "Nghịch lưu ba pha tải sao",
+      "Nghịch lưu áp bán cầu",
+      "Nghịch lưu áp cầu H",
+      "Nghịch lưu ba pha tải tam giác"
+    ],
+    "explanation": "6 khóa, 3 nhánh bổ sung; N cô lập",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "topology"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-inv_3delta",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-inv_3delta",
+    "answer": "Nghịch lưu ba pha tải tam giác",
+    "options": [
+      "Nghịch lưu ba pha tải tam giác",
+      "Nghịch lưu áp bán cầu",
+      "Nghịch lưu áp cầu H",
+      "Nghịch lưu ba pha tải sao"
+    ],
+    "explanation": "6 khóa, 3 nhánh bổ sung; mỗi tải nối hai dây",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "INV3",
+        "locator": "topology"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-ac_scr",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-ac_scr",
+    "answer": "Điều áp xoay chiều một pha 2 SCR",
+    "options": [
+      "Điều áp xoay chiều một pha 2 SCR",
+      "Điều áp AC ba pha tải sao cô lập",
+      "Điều áp một pha SCR + diode",
+      "Điều áp AC ba pha SCR trong nhánh tam giác"
+    ],
+    "explanation": "SCR mắc song song ngược nối tiếp tải; R-only short L, L-only short R",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-ac_triac",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-ac_triac",
+    "answer": "Điều áp TRIAC",
+    "options": [
+      "Điều áp TRIAC",
+      "Điều áp một pha SCR + diode",
+      "Điều áp xoay chiều một pha 2 SCR",
+      "Điều áp AC ba pha tải sao cô lập"
+    ],
+    "explanation": "Triac dẫn hai chiều; kích theo góc, cùng nguyên lý tải R",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "AC-AC",
+    "topology": "ac_triac",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.16"
+      },
+      {
+        "source_id": "P08",
+        "locator": "TRIAC"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-cuk",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-cuk",
+    "answer": "Bộ Ćuk đảo cực",
+    "options": [
+      "Bộ Ćuk đảo cực",
+      "Chopper đảo áp",
+      "Bộ nguồn giảm áp",
+      "Bộ nguồn tăng áp"
+    ],
+    "explanation": "Tụ truyền năng lượng nối hai nút switching; L ở đầu vào và đầu ra",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "cuk",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P01",
+        "locator": "slide 6 (topic listed)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-flyback",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-flyback",
+    "answer": "Nguồn cách ly Flyback",
+    "options": [
+      "Nguồn cách ly Flyback",
+      "Nguồn cách ly bán cầu",
+      "Chopper giảm áp một góc",
+      "Nguồn cách ly cầu H"
+    ],
+    "explanation": "Biến áp tích trữ năng lượng: diode thứ cấp khóa lúc S ON, dẫn OFF",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "flyback",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "printed slides 83–94"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-forward",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-forward",
+    "answer": "Nguồn cách ly Forward lý tưởng",
+    "options": [
+      "Nguồn cách ly Forward lý tưởng",
+      "Bộ nguồn tăng giảm áp đảo cực",
+      "Chopper tổng quát bốn góc",
+      "Chopper tăng áp tái sinh"
+    ],
+    "explanation": "Thứ cấp có lọc buck: diode chỉnh lưu D1, diode tự do D2; truyền năng lượng ON",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "forward",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "printed slides 94–101"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-ac_3y",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-ac_3y",
+    "answer": "Điều áp AC ba pha tải sao cô lập",
+    "options": [
+      "Điều áp AC ba pha tải sao cô lập",
+      "Điều áp xoay chiều một pha 2 SCR",
+      "Điều áp một pha SCR + diode",
+      "Điều áp AC ba pha SCR trong nhánh tam giác"
+    ],
+    "explanation": "Mỗi dây pha có cặp SCR ngược, tải sao không nối trung tính nguồn",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "AC-AC",
+    "topology": "ac_3y",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.17–20"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-iso_pushpull",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-iso_pushpull",
+    "answer": "Push-pull",
+    "options": [
+      "Push-pull",
+      "Chopper đảo áp",
+      "Bộ Ćuk đảo cực",
+      "Bộ nguồn giảm áp"
+    ],
+    "explanation": "Biến áp với chỉnh lưu toàn kỳ center-tapped phía thứ cấp, lọc L C; Push-pull",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "iso_pushpull",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 104–108"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-iso_half",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-iso_half",
+    "answer": "Nguồn cách ly bán cầu",
+    "options": [
+      "Nguồn cách ly bán cầu",
+      "Nguồn cách ly Flyback",
+      "Chopper giảm áp một góc",
+      "Nguồn cách ly cầu H"
+    ],
+    "explanation": "Biến áp với chỉnh lưu toàn kỳ center-tapped phía thứ cấp, lọc L C; Nguồn cách ly bán cầu",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "iso_half",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 109–113"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-iso_full",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-iso_full",
+    "answer": "Nguồn cách ly cầu H",
+    "options": [
+      "Nguồn cách ly cầu H",
+      "Nguồn cách ly Flyback",
+      "Nguồn cách ly bán cầu",
+      "Bộ nguồn giảm áp"
+    ],
+    "explanation": "Biến áp với chỉnh lưu toàn kỳ center-tapped phía thứ cấp, lọc L C; Nguồn cách ly cầu H",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "DC-DC",
+    "topology": "iso_full",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 114–117"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QI-ac_semiscr",
+    "type": "circuit_identification",
+    "modes": [
+      "circuit_identification"
+    ],
+    "prompt": "Nhận diện mạch trong sơ đồ (nhãn topology ẩn).",
+    "circuit_id": "C-ac_semiscr",
+    "answer": "Điều áp một pha SCR + diode",
+    "options": [
+      "Điều áp một pha SCR + diode",
+      "Điều áp xoay chiều một pha 2 SCR",
+      "Điều áp AC ba pha tải sao cô lập",
+      "Điều áp TRIAC"
+    ],
+    "explanation": "Một SCR và diode ngược; bán kỳ âm tự dẫn toàn phần",
+    "conditions": "Render the netlist; do not show recognition or name until reveal. Cùng netlist có thể dùng nhiều PWM, không suy phương pháp chỉ từ sơ đồ.",
+    "chapter": "AC-AC",
+    "topology": "ac_semiscr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.31 Bài 8"
+      }
+    ],
+    "mistake_ids": []
+  }
+]

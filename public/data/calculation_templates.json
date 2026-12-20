@@ -1,0 +1,4483 @@
+[
+  {
+    "id": "QC-buck-V",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính V của buck (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io"
+      ],
+      [
+        "delta",
+        "(Vs-V)*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(1-D)"
+      ],
+      [
+        "rippleV",
+        "delta/(8*C*fs)"
+      ]
+    ],
+    "target": "V",
+    "answer": {
+      "expression": "V",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buck-IL",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính IL của buck (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io"
+      ],
+      [
+        "delta",
+        "(Vs-V)*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(1-D)"
+      ],
+      [
+        "rippleV",
+        "delta/(8*C*fs)"
+      ]
+    ],
+    "target": "IL",
+    "answer": {
+      "expression": "IL",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buck-delta",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính delta của buck (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io"
+      ],
+      [
+        "delta",
+        "(Vs-V)*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(1-D)"
+      ],
+      [
+        "rippleV",
+        "delta/(8*C*fs)"
+      ]
+    ],
+    "target": "delta",
+    "answer": {
+      "expression": "delta",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buck-imin",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính imin của buck (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io"
+      ],
+      [
+        "delta",
+        "(Vs-V)*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(1-D)"
+      ],
+      [
+        "rippleV",
+        "delta/(8*C*fs)"
+      ]
+    ],
+    "target": "imin",
+    "answer": {
+      "expression": "imin",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buck-I_S_rms",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính I_S_rms của buck (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io"
+      ],
+      [
+        "delta",
+        "(Vs-V)*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(1-D)"
+      ],
+      [
+        "rippleV",
+        "delta/(8*C*fs)"
+      ]
+    ],
+    "target": "I_S_rms",
+    "answer": {
+      "expression": "I_S_rms",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buck-I_D_rms",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính I_D_rms của buck (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io"
+      ],
+      [
+        "delta",
+        "(Vs-V)*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(1-D)"
+      ],
+      [
+        "rippleV",
+        "delta/(8*C*fs)"
+      ]
+    ],
+    "target": "I_D_rms",
+    "answer": {
+      "expression": "I_D_rms",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buck-Rcrit",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính Rcrit của buck (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io"
+      ],
+      [
+        "delta",
+        "(Vs-V)*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(1-D)"
+      ],
+      [
+        "rippleV",
+        "delta/(8*C*fs)"
+      ]
+    ],
+    "target": "Rcrit",
+    "answer": {
+      "expression": "Rcrit",
+      "unit": "Ω"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buck-rippleV",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính rippleV của buck (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io"
+      ],
+      [
+        "delta",
+        "(Vs-V)*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(1-D)"
+      ],
+      [
+        "rippleV",
+        "delta/(8*C*fs)"
+      ]
+    ],
+    "target": "rippleV",
+    "answer": {
+      "expression": "rippleV",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-boost-V",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính V của boost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(D*(1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "V",
+    "answer": {
+      "expression": "V",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-boost-IL",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính IL của boost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(D*(1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "IL",
+    "answer": {
+      "expression": "IL",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-boost-delta",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính delta của boost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(D*(1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "delta",
+    "answer": {
+      "expression": "delta",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-boost-imin",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính imin của boost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(D*(1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "imin",
+    "answer": {
+      "expression": "imin",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-boost-I_S_rms",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính I_S_rms của boost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(D*(1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "I_S_rms",
+    "answer": {
+      "expression": "I_S_rms",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-boost-I_D_rms",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính I_D_rms của boost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(D*(1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "I_D_rms",
+    "answer": {
+      "expression": "I_D_rms",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-boost-Rcrit",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính Rcrit của boost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(D*(1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "Rcrit",
+    "answer": {
+      "expression": "Rcrit",
+      "unit": "Ω"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-boost-rippleV",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính rippleV của boost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/(D*(1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "rippleV",
+    "answer": {
+      "expression": "rippleV",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buckboost-V",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính V của buckboost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/((1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "V",
+    "answer": {
+      "expression": "V",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buckboost-IL",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính IL của buckboost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/((1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "IL",
+    "answer": {
+      "expression": "IL",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buckboost-delta",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính delta của buckboost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/((1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "delta",
+    "answer": {
+      "expression": "delta",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buckboost-imin",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính imin của buckboost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/((1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "imin",
+    "answer": {
+      "expression": "imin",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buckboost-I_S_rms",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính I_S_rms của buckboost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/((1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "I_S_rms",
+    "answer": {
+      "expression": "I_S_rms",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buckboost-I_D_rms",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính I_D_rms của buckboost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/((1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "I_D_rms",
+    "answer": {
+      "expression": "I_D_rms",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buckboost-Rcrit",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính Rcrit của buckboost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/((1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "Rcrit",
+    "answer": {
+      "expression": "Rcrit",
+      "unit": "Ω"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-buckboost-rippleV",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Tính rippleV của buckboost (V=|Vo|).",
+    "variables": {
+      "Vs": [
+        12,
+        24,
+        36,
+        48,
+        60,
+        80
+      ],
+      "D": [
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "L": [
+        0.0005,
+        0.001,
+        0.002
+      ],
+      "C": [
+        0.0001,
+        0.00022,
+        0.00047
+      ],
+      "fs": [
+        10000,
+        20000,
+        40000
+      ],
+      "R": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    "preconditions": [
+      "imin>0",
+      "rippleV/V<0.1"
+    ],
+    "expressions": [
+      [
+        "V",
+        "Vs*D/(1-D)"
+      ],
+      [
+        "Io",
+        "V/R"
+      ],
+      [
+        "IL",
+        "Io/(1-D)"
+      ],
+      [
+        "delta",
+        "Vs*D/(L*fs)"
+      ],
+      [
+        "imin",
+        "IL-delta/2"
+      ],
+      [
+        "imax",
+        "IL+delta/2"
+      ],
+      [
+        "I_S_rms",
+        "sqrt(D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "I_D_rms",
+        "sqrt(1-D)*sqrt(IL**2+delta**2/12)"
+      ],
+      [
+        "Rcrit",
+        "2*L*fs/((1-D)**2)"
+      ],
+      [
+        "rippleV",
+        "Io*D/(C*fs)"
+      ]
+    ],
+    "target": "rippleV",
+    "answer": {
+      "expression": "rippleV",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty",
+      "M-ripple",
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QC-inv_half-U1",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính U1 (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/(2*sqrt(2))"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "U1",
+    "answer": {
+      "expression": "U1",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_half-I1",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính I1 (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/(2*sqrt(2))"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "I1",
+    "answer": {
+      "expression": "I1",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_half-P1",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính P1 (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/(2*sqrt(2))"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "P1",
+    "answer": {
+      "expression": "P1",
+      "unit": "W"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_half-phi_deg",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính phi_deg (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/(2*sqrt(2))"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "phi_deg",
+    "answer": {
+      "expression": "phi_deg",
+      "unit": "°"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_h-U1",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính U1 (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/sqrt(2)"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "U1",
+    "answer": {
+      "expression": "U1",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_h-I1",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính I1 (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/sqrt(2)"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "I1",
+    "answer": {
+      "expression": "I1",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_h-P1",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính P1 (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/sqrt(2)"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "P1",
+    "answer": {
+      "expression": "P1",
+      "unit": "W"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_h-phi_deg",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính phi_deg (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/sqrt(2)"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "phi_deg",
+    "answer": {
+      "expression": "phi_deg",
+      "unit": "°"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_3y-U1",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính U1 (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/(2*sqrt(2))"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "3*R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "U1",
+    "answer": {
+      "expression": "U1",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_3y-I1",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính I1 (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/(2*sqrt(2))"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "3*R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "I1",
+    "answer": {
+      "expression": "I1",
+      "unit": "A"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_3y-P1",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính P1 (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/(2*sqrt(2))"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "3*R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "P1",
+    "answer": {
+      "expression": "P1",
+      "unit": "W"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_3y-phi_deg",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính phi_deg (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/(2*sqrt(2))"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "3*R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "phi_deg",
+    "answer": {
+      "expression": "phi_deg",
+      "unit": "°"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-inv_3y-Uline",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "SinPWM tuyến tính: tính Uline (U1 là RMS pha/tải).",
+    "variables": {
+      "Ud": [
+        200,
+        300,
+        400,
+        600
+      ],
+      "ma": [
+        0.4,
+        0.6,
+        0.8,
+        1
+      ],
+      "R": [
+        5,
+        10,
+        15
+      ],
+      "L": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "f1": [
+        50,
+        60
+      ]
+    },
+    "preconditions": [
+      "ma<=1"
+    ],
+    "expressions": [
+      [
+        "U1",
+        "ma*Ud/(2*sqrt(2))"
+      ],
+      [
+        "Z1",
+        "sqrt(R**2+(2*pi*f1*L)**2)"
+      ],
+      [
+        "I1",
+        "U1/Z1"
+      ],
+      [
+        "P1",
+        "3*R*I1**2"
+      ],
+      [
+        "phi_deg",
+        "atan(2*pi*f1*L/R)*180/pi"
+      ],
+      [
+        "Uline",
+        "sqrt(3)*U1"
+      ]
+    ],
+    "target": "Uline",
+    "answer": {
+      "expression": "Uline",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-line",
+      "M-rms",
+      "M-power"
+    ]
+  },
+  {
+    "id": "QC-ac-r-Uo",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Điều áp AC hai SCR tải R, góc alpha_deg: tính Uo",
+    "variables": {
+      "Us": [
+        110,
+        220,
+        230
+      ],
+      "R": [
+        5,
+        10,
+        20
+      ],
+      "alpha_deg": [
+        30,
+        45,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    "preconditions": [
+      "alpha_deg>=0",
+      "alpha_deg<180"
+    ],
+    "expressions": [
+      [
+        "alpha",
+        "alpha_deg*pi/180"
+      ],
+      [
+        "Uo",
+        "Us*sqrt(1-alpha/pi+sin(2*alpha)/(2*pi))"
+      ],
+      [
+        "P",
+        "Uo**2/R"
+      ],
+      [
+        "PF",
+        "Uo/Us"
+      ]
+    ],
+    "target": "Uo",
+    "answer": {
+      "expression": "Uo",
+      "unit": "V"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QC-ac-r-P",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Điều áp AC hai SCR tải R, góc alpha_deg: tính P",
+    "variables": {
+      "Us": [
+        110,
+        220,
+        230
+      ],
+      "R": [
+        5,
+        10,
+        20
+      ],
+      "alpha_deg": [
+        30,
+        45,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    "preconditions": [
+      "alpha_deg>=0",
+      "alpha_deg<180"
+    ],
+    "expressions": [
+      [
+        "alpha",
+        "alpha_deg*pi/180"
+      ],
+      [
+        "Uo",
+        "Us*sqrt(1-alpha/pi+sin(2*alpha)/(2*pi))"
+      ],
+      [
+        "P",
+        "Uo**2/R"
+      ],
+      [
+        "PF",
+        "Uo/Us"
+      ]
+    ],
+    "target": "P",
+    "answer": {
+      "expression": "P",
+      "unit": "W"
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QC-ac-r-PF",
+    "type": "calculation_template",
+    "modes": [
+      "quick_calculation"
+    ],
+    "prompt": "Điều áp AC hai SCR tải R, góc alpha_deg: tính PF",
+    "variables": {
+      "Us": [
+        110,
+        220,
+        230
+      ],
+      "R": [
+        5,
+        10,
+        20
+      ],
+      "alpha_deg": [
+        30,
+        45,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    "preconditions": [
+      "alpha_deg>=0",
+      "alpha_deg<180"
+    ],
+    "expressions": [
+      [
+        "alpha",
+        "alpha_deg*pi/180"
+      ],
+      [
+        "Uo",
+        "Us*sqrt(1-alpha/pi+sin(2*alpha)/(2*pi))"
+      ],
+      [
+        "P",
+        "Uo**2/R"
+      ],
+      [
+        "PF",
+        "Uo/Us"
+      ]
+    ],
+    "target": "PF",
+    "answer": {
+      "expression": "PF",
+      "unit": ""
+    },
+    "tolerance": {
+      "relative": 0.01,
+      "absolute": 0.0001
+    },
+    "explanation": "Evaluate expressions in listed order using SI and check preconditions; show substituted values and formula after answer.",
+    "conditions": "SI; ideal unless stated; random samples rejected if constraints false.",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha",
+      "M-rms"
+    ]
+  }
+]

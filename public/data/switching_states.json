@@ -1,0 +1,2271 @@
+[
+  {
+    "id": "S-buck-on",
+    "interval": "0≤x<D",
+    "gate": {
+      "S": 1
+    },
+    "conducting": [
+      "S",
+      "L"
+    ],
+    "current_path": "P→S→X→L→O→R→0→source→P",
+    "values": {
+      "vL": "Vs-V",
+      "vS": "0",
+      "vD_AK": "-(Vs)",
+      "iS": "iL",
+      "iD": "0",
+      "iC": "iL-Io",
+      "iin": "iL"
+    },
+    "conditions": "ideal, CCM",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-buck-off",
+    "interval": "D≤x<1",
+    "gate": {
+      "S": 0
+    },
+    "conducting": [
+      "D",
+      "L"
+    ],
+    "current_path": "0→D→X→L→O→R→0",
+    "values": {
+      "vL": "-V",
+      "vS": "Vs",
+      "vD_AK": "0",
+      "iS": "0",
+      "iD": "iL",
+      "iC": "iL-Io",
+      "iin": "0"
+    },
+    "conditions": "ideal, CCM",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-buck-zero",
+    "interval": "D+d2≤x<1",
+    "gate": {
+      "S": 0
+    },
+    "conducting": [],
+    "current_path": "iL=0; capacitor supplies R",
+    "values": {
+      "iL": "0",
+      "vL": "0",
+      "iS": "0",
+      "iD": "0",
+      "iC": "-Io",
+      "iin": "0",
+      "vS": "Vs-V",
+      "vD_AK": "-V"
+    },
+    "conditions": "DCM; V=|Vo| nearly constant; no parasitic ringing",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-boost-on",
+    "interval": "0≤x<D",
+    "gate": {
+      "S": 1
+    },
+    "conducting": [
+      "S",
+      "L"
+    ],
+    "current_path": "P→L→X→S→0→source→P",
+    "values": {
+      "vL": "Vs",
+      "vS": "0",
+      "vD_AK": "-(V)",
+      "iS": "iL",
+      "iD": "0",
+      "iC": "-Io",
+      "iin": "iL"
+    },
+    "conditions": "ideal, CCM",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-boost-off",
+    "interval": "D≤x<1",
+    "gate": {
+      "S": 0
+    },
+    "conducting": [
+      "D",
+      "L"
+    ],
+    "current_path": "P→L→X→D→O→R→0→source→P",
+    "values": {
+      "vL": "Vs-V",
+      "vS": "V",
+      "vD_AK": "0",
+      "iS": "0",
+      "iD": "iL",
+      "iC": "iL-Io",
+      "iin": "iL"
+    },
+    "conditions": "ideal, CCM",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-boost-zero",
+    "interval": "D+d2≤x<1",
+    "gate": {
+      "S": 0
+    },
+    "conducting": [],
+    "current_path": "iL=0; capacitor supplies R",
+    "values": {
+      "iL": "0",
+      "vL": "0",
+      "iS": "0",
+      "iD": "0",
+      "iC": "-Io",
+      "iin": "0",
+      "vS": "Vs",
+      "vD_AK": "Vs-V"
+    },
+    "conditions": "DCM; V=|Vo| nearly constant; no parasitic ringing",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-buckboost-on",
+    "interval": "0≤x<D",
+    "gate": {
+      "S": 1
+    },
+    "conducting": [
+      "S",
+      "L"
+    ],
+    "current_path": "P→S→X→L→0→source→P",
+    "values": {
+      "vL": "Vs",
+      "vS": "0",
+      "vD_AK": "-(Vs+V)",
+      "iS": "iL",
+      "iD": "0",
+      "iC": "-Io",
+      "iin": "iL"
+    },
+    "conditions": "ideal, CCM",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-buckboost-off",
+    "interval": "D≤x<1",
+    "gate": {
+      "S": 0
+    },
+    "conducting": [
+      "D",
+      "L"
+    ],
+    "current_path": "X→L→0→R→O→D→X",
+    "values": {
+      "vL": "-V",
+      "vS": "Vs+V",
+      "vD_AK": "0",
+      "iS": "0",
+      "iD": "iL",
+      "iC": "iL-Io",
+      "iin": "0"
+    },
+    "conditions": "ideal, CCM",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-buckboost-zero",
+    "interval": "D+d2≤x<1",
+    "gate": {
+      "S": 0
+    },
+    "conducting": [],
+    "current_path": "iL=0; capacitor supplies R",
+    "values": {
+      "iL": "0",
+      "vL": "0",
+      "iS": "0",
+      "iD": "0",
+      "iC": "-Io",
+      "iin": "0",
+      "vS": "Vs",
+      "vD_AK": "-V"
+    },
+    "conditions": "DCM; V=|Vo| nearly constant; no parasitic ringing",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_buck-on",
+    "interval": "command state",
+    "gate": "S1",
+    "conducting": [
+      "S1"
+    ],
+    "current_path": "P→S1→A→RLE→0",
+    "values": {
+      "uo": "Ud",
+      "vL": "Ud-E-R*i",
+      "i_source": "i"
+    },
+    "conditions": "i>0; no dead-time",
+    "chapter": "DC-DC",
+    "topology": "chopper_buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_buck-off",
+    "interval": "command state",
+    "gate": "none",
+    "conducting": [
+      "D1"
+    ],
+    "current_path": "0→D1→A→RLE→0",
+    "values": {
+      "uo": "0",
+      "vL": "0-E-R*i",
+      "i_source": "0"
+    },
+    "conditions": "i>0; no dead-time",
+    "chapter": "DC-DC",
+    "topology": "chopper_buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_boost-on",
+    "interval": "command state",
+    "gate": "S2",
+    "conducting": [
+      "S2"
+    ],
+    "current_path": "0→RLE (reverse)→A→S2→0",
+    "values": {
+      "uo": "0",
+      "vL": "0-E-R*i",
+      "i_source": "0"
+    },
+    "conditions": "i<0; no dead-time",
+    "chapter": "DC-DC",
+    "topology": "chopper_boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_boost-off",
+    "interval": "command state",
+    "gate": "none",
+    "conducting": [
+      "D2"
+    ],
+    "current_path": "0→RLE (reverse)→A→D2→P→source→0",
+    "values": {
+      "uo": "Ud",
+      "vL": "Ud-E-R*i",
+      "i_source": "i"
+    },
+    "conditions": "i<0; no dead-time",
+    "chapter": "DC-DC",
+    "topology": "chopper_boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_current-high_pos",
+    "interval": "command state",
+    "gate": "S1",
+    "conducting": [
+      "S1"
+    ],
+    "current_path": "P→S1→A→RLE→0",
+    "values": {
+      "uo": "Ud",
+      "vL": "Ud-E-R*i",
+      "i_source": "i"
+    },
+    "conditions": "i>0; no dead-time",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_current-low_pos",
+    "interval": "command state",
+    "gate": "S2",
+    "conducting": [
+      "D2"
+    ],
+    "current_path": "0→D2→A→RLE→0",
+    "values": {
+      "uo": "0",
+      "vL": "0-E-R*i",
+      "i_source": "0"
+    },
+    "conditions": "i>0; no dead-time",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_current-high_neg",
+    "interval": "command state",
+    "gate": "S1",
+    "conducting": [
+      "D1"
+    ],
+    "current_path": "0→RLE reverse→A→D1→P→source→0",
+    "values": {
+      "uo": "Ud",
+      "vL": "Ud-E-R*i",
+      "i_source": "i"
+    },
+    "conditions": "i<0; no dead-time",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_current-low_neg",
+    "interval": "command state",
+    "gate": "S2",
+    "conducting": [
+      "S2"
+    ],
+    "current_path": "0→RLE reverse→A→S2→0",
+    "values": {
+      "uo": "0",
+      "vL": "0-E-R*i",
+      "i_source": "0"
+    },
+    "conditions": "i<0; no dead-time",
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_voltage-on",
+    "interval": "command state",
+    "gate": "S1,S2",
+    "conducting": [
+      "S1",
+      "S2"
+    ],
+    "current_path": "P→S1→A→RLE→B→S2→0",
+    "values": {
+      "uo": "Ud",
+      "vL": "Ud-E-R*i",
+      "i_source": "i"
+    },
+    "conditions": "i>0; no dead-time",
+    "chapter": "DC-DC",
+    "topology": "chopper_voltage",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_voltage-off",
+    "interval": "command state",
+    "gate": "none",
+    "conducting": [
+      "D3",
+      "D4"
+    ],
+    "current_path": "0→D4→A→RLE→B→D3→P→source→0",
+    "values": {
+      "uo": "-Ud",
+      "vL": "-Ud-E-R*i",
+      "i_source": "-i"
+    },
+    "conditions": "i>0; no dead-time",
+    "chapter": "DC-DC",
+    "topology": "chopper_voltage",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_h-10-pos",
+    "interval": "gate state",
+    "gate": {
+      "S1": 1,
+      "S4": 0,
+      "S3": 0,
+      "S2": 1
+    },
+    "conducting": [
+      "S1",
+      "S2"
+    ],
+    "current_path": "S1—A—tải—B—S2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "1*Ud",
+      "iin": "1*io",
+      "vS1": "0*Ud",
+      "vS4": "1*Ud",
+      "vS3": "1*Ud",
+      "vS2": "0*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io>0",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_h-10-neg",
+    "interval": "gate state",
+    "gate": {
+      "S1": 1,
+      "S4": 0,
+      "S3": 0,
+      "S2": 1
+    },
+    "conducting": [
+      "D1",
+      "D2"
+    ],
+    "current_path": "D1—A—tải—B—D2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "1*Ud",
+      "iin": "1*io",
+      "vS1": "0*Ud",
+      "vS4": "1*Ud",
+      "vS3": "1*Ud",
+      "vS2": "0*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io<0",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_h-01-pos",
+    "interval": "gate state",
+    "gate": {
+      "S1": 0,
+      "S4": 1,
+      "S3": 1,
+      "S2": 0
+    },
+    "conducting": [
+      "D4",
+      "D3"
+    ],
+    "current_path": "D4—A—tải—B—D3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "-1*Ud",
+      "iin": "-1*io",
+      "vS1": "1*Ud",
+      "vS4": "0*Ud",
+      "vS3": "0*Ud",
+      "vS2": "1*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io>0",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_h-01-neg",
+    "interval": "gate state",
+    "gate": {
+      "S1": 0,
+      "S4": 1,
+      "S3": 1,
+      "S2": 0
+    },
+    "conducting": [
+      "S4",
+      "S3"
+    ],
+    "current_path": "S4—A—tải—B—S3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "-1*Ud",
+      "iin": "-1*io",
+      "vS1": "1*Ud",
+      "vS4": "0*Ud",
+      "vS3": "0*Ud",
+      "vS2": "1*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io<0",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_h-00-pos",
+    "interval": "gate state",
+    "gate": {
+      "S1": 0,
+      "S4": 1,
+      "S3": 0,
+      "S2": 1
+    },
+    "conducting": [
+      "D4",
+      "S2"
+    ],
+    "current_path": "D4—A—tải—B—S2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "0*Ud",
+      "iin": "0*io",
+      "vS1": "1*Ud",
+      "vS4": "0*Ud",
+      "vS3": "1*Ud",
+      "vS2": "0*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io>0",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_h-00-neg",
+    "interval": "gate state",
+    "gate": {
+      "S1": 0,
+      "S4": 1,
+      "S3": 0,
+      "S2": 1
+    },
+    "conducting": [
+      "S4",
+      "D2"
+    ],
+    "current_path": "S4—A—tải—B—D2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "0*Ud",
+      "iin": "0*io",
+      "vS1": "1*Ud",
+      "vS4": "0*Ud",
+      "vS3": "1*Ud",
+      "vS2": "0*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io<0",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_h-11-pos",
+    "interval": "gate state",
+    "gate": {
+      "S1": 1,
+      "S4": 0,
+      "S3": 1,
+      "S2": 0
+    },
+    "conducting": [
+      "S1",
+      "D3"
+    ],
+    "current_path": "S1—A—tải—B—D3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "0*Ud",
+      "iin": "0*io",
+      "vS1": "0*Ud",
+      "vS4": "1*Ud",
+      "vS3": "0*Ud",
+      "vS2": "1*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io>0",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-chopper_h-11-neg",
+    "interval": "gate state",
+    "gate": {
+      "S1": 1,
+      "S4": 0,
+      "S3": 1,
+      "S2": 0
+    },
+    "conducting": [
+      "D1",
+      "S3"
+    ],
+    "current_path": "D1—A—tải—B—S3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "0*Ud",
+      "iin": "0*io",
+      "vS1": "0*Ud",
+      "vS4": "1*Ud",
+      "vS3": "0*Ud",
+      "vS2": "1*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io<0",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_h-10-pos",
+    "interval": "gate state",
+    "gate": {
+      "S1": 1,
+      "S4": 0,
+      "S3": 0,
+      "S2": 1
+    },
+    "conducting": [
+      "S1",
+      "S2"
+    ],
+    "current_path": "S1—A—tải—B—S2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "1*Ud",
+      "iin": "1*io",
+      "vS1": "0*Ud",
+      "vS4": "1*Ud",
+      "vS3": "1*Ud",
+      "vS2": "0*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io>0",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_h-10-neg",
+    "interval": "gate state",
+    "gate": {
+      "S1": 1,
+      "S4": 0,
+      "S3": 0,
+      "S2": 1
+    },
+    "conducting": [
+      "D1",
+      "D2"
+    ],
+    "current_path": "D1—A—tải—B—D2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "1*Ud",
+      "iin": "1*io",
+      "vS1": "0*Ud",
+      "vS4": "1*Ud",
+      "vS3": "1*Ud",
+      "vS2": "0*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io<0",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_h-01-pos",
+    "interval": "gate state",
+    "gate": {
+      "S1": 0,
+      "S4": 1,
+      "S3": 1,
+      "S2": 0
+    },
+    "conducting": [
+      "D4",
+      "D3"
+    ],
+    "current_path": "D4—A—tải—B—D3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "-1*Ud",
+      "iin": "-1*io",
+      "vS1": "1*Ud",
+      "vS4": "0*Ud",
+      "vS3": "0*Ud",
+      "vS2": "1*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io>0",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_h-01-neg",
+    "interval": "gate state",
+    "gate": {
+      "S1": 0,
+      "S4": 1,
+      "S3": 1,
+      "S2": 0
+    },
+    "conducting": [
+      "S4",
+      "S3"
+    ],
+    "current_path": "S4—A—tải—B—S3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "-1*Ud",
+      "iin": "-1*io",
+      "vS1": "1*Ud",
+      "vS4": "0*Ud",
+      "vS3": "0*Ud",
+      "vS2": "1*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io<0",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_h-00-pos",
+    "interval": "gate state",
+    "gate": {
+      "S1": 0,
+      "S4": 1,
+      "S3": 0,
+      "S2": 1
+    },
+    "conducting": [
+      "D4",
+      "S2"
+    ],
+    "current_path": "D4—A—tải—B—S2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "0*Ud",
+      "iin": "0*io",
+      "vS1": "1*Ud",
+      "vS4": "0*Ud",
+      "vS3": "1*Ud",
+      "vS2": "0*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io>0",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_h-00-neg",
+    "interval": "gate state",
+    "gate": {
+      "S1": 0,
+      "S4": 1,
+      "S3": 0,
+      "S2": 1
+    },
+    "conducting": [
+      "S4",
+      "D2"
+    ],
+    "current_path": "S4—A—tải—B—D2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "0*Ud",
+      "iin": "0*io",
+      "vS1": "1*Ud",
+      "vS4": "0*Ud",
+      "vS3": "1*Ud",
+      "vS2": "0*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io<0",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_h-11-pos",
+    "interval": "gate state",
+    "gate": {
+      "S1": 1,
+      "S4": 0,
+      "S3": 1,
+      "S2": 0
+    },
+    "conducting": [
+      "S1",
+      "D3"
+    ],
+    "current_path": "S1—A—tải—B—D3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "0*Ud",
+      "iin": "0*io",
+      "vS1": "0*Ud",
+      "vS4": "1*Ud",
+      "vS3": "0*Ud",
+      "vS2": "1*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io>0",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_h-11-neg",
+    "interval": "gate state",
+    "gate": {
+      "S1": 1,
+      "S4": 0,
+      "S3": 1,
+      "S2": 0
+    },
+    "conducting": [
+      "D1",
+      "S3"
+    ],
+    "current_path": "D1—A—tải—B—S3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "values": {
+      "uo": "0*Ud",
+      "iin": "0*io",
+      "vS1": "0*Ud",
+      "vS4": "1*Ud",
+      "vS3": "0*Ud",
+      "vS2": "1*Ud",
+      "i_devices": "abs(io) only in conducting list"
+    },
+    "conditions": "io<0",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_half-1",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        1
+      ],
+      "lower_bits": [
+        0
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(1-0.5)*Ud"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_half-0",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        0
+      ],
+      "lower_bits": [
+        1
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(0-0.5)*Ud"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3y-000",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        0,
+        0,
+        0
+      ],
+      "lower_bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(0-0.5)*Ud",
+      "uAN": "(0)*Ud/3",
+      "uAB": "0*Ud",
+      "uBN": "(0)*Ud/3",
+      "uCN": "(0)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3y-001",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        0,
+        0,
+        1
+      ],
+      "lower_bits": [
+        1,
+        1,
+        0
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(0-0.5)*Ud",
+      "uAN": "(-1)*Ud/3",
+      "uAB": "0*Ud",
+      "uBN": "(-1)*Ud/3",
+      "uCN": "(2)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3y-010",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        0,
+        1,
+        0
+      ],
+      "lower_bits": [
+        1,
+        0,
+        1
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(0-0.5)*Ud",
+      "uAN": "(-1)*Ud/3",
+      "uAB": "-1*Ud",
+      "uBN": "(2)*Ud/3",
+      "uCN": "(-1)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3y-011",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        0,
+        1,
+        1
+      ],
+      "lower_bits": [
+        1,
+        0,
+        0
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(0-0.5)*Ud",
+      "uAN": "(-2)*Ud/3",
+      "uAB": "-1*Ud",
+      "uBN": "(1)*Ud/3",
+      "uCN": "(1)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3y-100",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        1,
+        0,
+        0
+      ],
+      "lower_bits": [
+        0,
+        1,
+        1
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(1-0.5)*Ud",
+      "uAN": "(2)*Ud/3",
+      "uAB": "1*Ud",
+      "uBN": "(-1)*Ud/3",
+      "uCN": "(-1)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3y-101",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        1,
+        0,
+        1
+      ],
+      "lower_bits": [
+        0,
+        1,
+        0
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(1-0.5)*Ud",
+      "uAN": "(1)*Ud/3",
+      "uAB": "1*Ud",
+      "uBN": "(-2)*Ud/3",
+      "uCN": "(1)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3y-110",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        1,
+        1,
+        0
+      ],
+      "lower_bits": [
+        0,
+        0,
+        1
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(1-0.5)*Ud",
+      "uAN": "(1)*Ud/3",
+      "uAB": "0*Ud",
+      "uBN": "(1)*Ud/3",
+      "uCN": "(-2)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3y-111",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        1,
+        1,
+        1
+      ],
+      "lower_bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(1-0.5)*Ud",
+      "uAN": "(0)*Ud/3",
+      "uAB": "0*Ud",
+      "uBN": "(0)*Ud/3",
+      "uCN": "(0)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3delta-000",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        0,
+        0,
+        0
+      ],
+      "lower_bits": [
+        1,
+        1,
+        1
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(0-0.5)*Ud",
+      "uAN": "(0)*Ud/3",
+      "uAB": "0*Ud",
+      "uBN": "(0)*Ud/3",
+      "uCN": "(0)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3delta-001",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        0,
+        0,
+        1
+      ],
+      "lower_bits": [
+        1,
+        1,
+        0
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(0-0.5)*Ud",
+      "uAN": "(-1)*Ud/3",
+      "uAB": "0*Ud",
+      "uBN": "(-1)*Ud/3",
+      "uCN": "(2)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3delta-010",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        0,
+        1,
+        0
+      ],
+      "lower_bits": [
+        1,
+        0,
+        1
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(0-0.5)*Ud",
+      "uAN": "(-1)*Ud/3",
+      "uAB": "-1*Ud",
+      "uBN": "(2)*Ud/3",
+      "uCN": "(-1)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3delta-011",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        0,
+        1,
+        1
+      ],
+      "lower_bits": [
+        1,
+        0,
+        0
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(0-0.5)*Ud",
+      "uAN": "(-2)*Ud/3",
+      "uAB": "-1*Ud",
+      "uBN": "(1)*Ud/3",
+      "uCN": "(1)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3delta-100",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        1,
+        0,
+        0
+      ],
+      "lower_bits": [
+        0,
+        1,
+        1
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(1-0.5)*Ud",
+      "uAN": "(2)*Ud/3",
+      "uAB": "1*Ud",
+      "uBN": "(-1)*Ud/3",
+      "uCN": "(-1)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3delta-101",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        1,
+        0,
+        1
+      ],
+      "lower_bits": [
+        0,
+        1,
+        0
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(1-0.5)*Ud",
+      "uAN": "(1)*Ud/3",
+      "uAB": "1*Ud",
+      "uBN": "(-2)*Ud/3",
+      "uCN": "(1)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3delta-110",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        1,
+        1,
+        0
+      ],
+      "lower_bits": [
+        0,
+        0,
+        1
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(1-0.5)*Ud",
+      "uAN": "(1)*Ud/3",
+      "uAB": "0*Ud",
+      "uBN": "(1)*Ud/3",
+      "uCN": "(-2)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-inv_3delta-111",
+    "interval": "any sector",
+    "gate": {
+      "upper_bits": [
+        1,
+        1,
+        1
+      ],
+      "lower_bits": [
+        0,
+        0,
+        0
+      ]
+    },
+    "conducting": [
+      "choose from phase current sign"
+    ],
+    "current_path": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "values": {
+      "uAO": "(1-0.5)*Ud",
+      "uAN": "(0)*Ud/3",
+      "uAB": "0*Ud",
+      "uBN": "(0)*Ud/3",
+      "uCN": "(0)*Ud/3"
+    },
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-ac_scr-positive",
+    "interval": "α≤θ<β",
+    "gate": "pulse at α and π+α; SCR latches until current zero",
+    "conducting": [
+      "T1"
+    ],
+    "current_path": "source→T1→load (positive) or reverse via T2; open if off",
+    "values": {
+      "uo": "Um*sin(theta)",
+      "io": "i(theta)≥0",
+      "vT1": "0"
+    },
+    "conditions": "discontinuous symmetrical conduction; beta depends on R,L",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-ac_scr-negative",
+    "interval": "π+α≤θ<π+β modulo 2π",
+    "gate": "pulse at α and π+α; SCR latches until current zero",
+    "conducting": [
+      "T2"
+    ],
+    "current_path": "source→T1→load (positive) or reverse via T2; open if off",
+    "values": {
+      "uo": "Um*sin(theta)",
+      "io": "-i(theta-π)",
+      "vT2": "0"
+    },
+    "conditions": "discontinuous symmetrical conduction; beta depends on R,L",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-ac_scr-off",
+    "interval": "outside conducting intervals",
+    "gate": "pulse at α and π+α; SCR latches until current zero",
+    "conducting": [],
+    "current_path": "source→T1→load (positive) or reverse via T2; open if off",
+    "values": {
+      "uo": "0",
+      "io": "0",
+      "vT1": "Um*sin(theta)",
+      "vT2": "-Um*sin(theta)"
+    },
+    "conditions": "discontinuous symmetrical conduction; beta depends on R,L",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-cuk-on",
+    "interval": "ON",
+    "gate": {
+      "S": 1
+    },
+    "conducting": [
+      "S"
+    ],
+    "current_path": "L1 tích năng lượng; Ct cấp L2/tải; D khóa",
+    "values": {},
+    "conditions": "ideal CCM",
+    "chapter": "DC-DC",
+    "topology": "cuk",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P01",
+        "locator": "slide 6"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-cuk-off",
+    "interval": "OFF",
+    "gate": {
+      "S": 0
+    },
+    "conducting": [
+      "D"
+    ],
+    "current_path": "L1 nạp Ct qua D; L2 nuôi tải",
+    "values": {},
+    "conditions": "ideal CCM",
+    "chapter": "DC-DC",
+    "topology": "cuk",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P01",
+        "locator": "slide 6"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-flyback-on",
+    "interval": "ON",
+    "gate": {
+      "S": 1
+    },
+    "conducting": [
+      "S"
+    ],
+    "current_path": "Nguồn nạp Lm; D khóa, C cấp tải",
+    "values": {},
+    "conditions": "ideal CCM",
+    "chapter": "DC-DC",
+    "topology": "flyback",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 83–94"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-flyback-off",
+    "interval": "OFF",
+    "gate": {
+      "S": 0
+    },
+    "conducting": [
+      "D"
+    ],
+    "current_path": "Lm xả qua Ns và D vào tải",
+    "values": {},
+    "conditions": "ideal CCM",
+    "chapter": "DC-DC",
+    "topology": "flyback",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 83–94"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-forward-on",
+    "interval": "ON",
+    "gate": {
+      "S": 1
+    },
+    "conducting": [
+      "S",
+      "D1"
+    ],
+    "current_path": "Nguồn qua biến áp cấp L, tải",
+    "values": {},
+    "conditions": "ideal CCM",
+    "chapter": "DC-DC",
+    "topology": "forward",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 94–101"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "S-forward-off",
+    "interval": "OFF",
+    "gate": {
+      "S": 0
+    },
+    "conducting": [
+      "D2"
+    ],
+    "current_path": "L freewheel; reset từ thông riêng",
+    "values": {},
+    "conditions": "ideal CCM",
+    "chapter": "DC-DC",
+    "topology": "forward",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 94–101"
+      }
+    ],
+    "mistake_ids": []
+  }
+]

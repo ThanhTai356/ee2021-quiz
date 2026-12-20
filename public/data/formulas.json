@@ -1,0 +1,5357 @@
+[
+  {
+    "id": "F-avg",
+    "title": "Trị trung bình",
+    "latex": "\\bar x=\\frac1T\\int_0^T x(t)dt",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "tuần hoàn, T là chu kỳ đang xét",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "Diện tích có dấu chia T.",
+    "common_errors": [
+      "M-time"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P07",
+        "locator": "đại lượng trung bình"
+      }
+    ],
+    "mistake_ids": [
+      "M-time"
+    ]
+  },
+  {
+    "id": "F-rms",
+    "title": "RMS toàn phần",
+    "latex": "X=\\sqrt{\\frac1T\\int_0^T x^2(t)dt}",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "tuần hoàn",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "Bình phương trước tích phân; không bỏ phần âm.",
+    "common_errors": [
+      "M-rms",
+      "M-time"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P07",
+        "locator": "đại lượng hiệu dụng"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms",
+      "M-time"
+    ]
+  },
+  {
+    "id": "F-piece",
+    "title": "RMS theo các mức hằng",
+    "latex": "X=\\sqrt{\\sum_k d_k X_k^2}",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "mỗi mức Xk chiếm dk=T_k/T; tổng dk=1",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "Tính từ thời lượng thực, không nhân duty tuyến tính.",
+    "common_errors": [
+      "M-duty",
+      "M-time"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P07",
+        "locator": "đại lượng hiệu dụng"
+      }
+    ],
+    "mistake_ids": [
+      "M-duty",
+      "M-time"
+    ]
+  },
+  {
+    "id": "F-sine",
+    "title": "RMS của một sin",
+    "latex": "X_n=\\hat X_n/\\sqrt2",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "một hài hình sin",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "Không dùng cho tổng sóng vuông/PWM.",
+    "common_errors": [
+      "M-rms"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–8"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-parseval",
+    "title": "Tổng RMS của các hài",
+    "latex": "X^2=X_0^2+\\sum_{n\\ge1}X_n^2",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "Fourier với Xn RMS",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "Hài trực giao; không cộng RMS trực tiếp.",
+    "common_errors": [
+      "M-rms"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P07",
+        "locator": "Fourier"
+      },
+      {
+        "source_id": "CH4",
+        "locator": "p.3–8"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-fourier",
+    "title": "Biên độ Fourier bậc n",
+    "latex": "\\hat X_n=\\sqrt{a_n^2+b_n^2},\\quad (a_n,b_n)=\\frac2T\\int_0^T x(t)(\\cos n\\omega t,\\sin n\\omega t)dt",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "n≥1",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "Chia sqrt2 để ra RMS riêng hài.",
+    "common_errors": [
+      "M-rms"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–8"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-thd",
+    "title": "THD (không DC)",
+    "latex": "\\mathrm{THD}_x=\\frac{\\sqrt{\\sum_{n\\ge2}X_n^2}}{X_1}",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "X1>0",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "Nếu X0=0, dùng sqrt(X²−X1²)/X1.",
+    "common_errors": [
+      "M-rms"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "A081–082"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-rlz",
+    "title": "Trở kháng và góc pha hài n tải RL",
+    "latex": "|Z_n|=\\sqrt{R^2+(n\\omega L)^2},\\quad \\varphi_n=\\tan^{-1}(n\\omega L/R)",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "R>0; ω=2πf1",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "Mỗi bậc có cảm kháng khác nhau.",
+    "common_errors": [
+      "M-Z"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-Z"
+    ]
+  },
+  {
+    "id": "F-rli",
+    "title": "Dòng RMS hài n",
+    "latex": "I_n=U_n/\\sqrt{R^2+(n\\omega L)^2}",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "U_n RMS và cùng nhánh tải",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "Dùng áp pha nếu R,L của mỗi pha Y.",
+    "common_errors": [
+      "M-Z",
+      "M-line"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-Z",
+      "M-line"
+    ]
+  },
+  {
+    "id": "F-prl",
+    "title": "Công suất tải RL toàn phần",
+    "latex": "P=kR I_{\\rm rms}^2=kR\\left(I_0^2+\\sum I_n^2\\right)",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "k=1 cho 1 pha, k=3 cho 3 pha cân bằng; không E",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "L lý tưởng không tiêu thụ P trung bình.",
+    "common_errors": [
+      "M-power",
+      "M-rms"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-power",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-pqs1",
+    "title": "P Q S thành phần cơ bản",
+    "latex": "P_1=kU_1I_1\\cos\\varphi_1=kRI_1^2,\\quad Q_1=kU_1I_1\\sin\\varphi_1=k\\omega LI_1^2,\\quad S_1=kU_1I_1",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "k=1 hoặc 3; dùng RMS pha; RL",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "Không gán sqrt(S²−P²) cho Q1 nếu méo.",
+    "common_errors": [
+      "M-power",
+      "M-line"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-power",
+      "M-line"
+    ]
+  },
+  {
+    "id": "F-pf",
+    "title": "Hệ số công suất tổng",
+    "latex": "PF=P/S,\\quad S=kU_{\\rm rms}I_{\\rm rms}",
+    "variables": {
+      "T": "chu kỳ tích phân, s",
+      "x(t)": "đại lượng tức thời (A/V)",
+      "X": "trị hiệu dụng cùng đơn vị x",
+      "X_0": "thành phần DC",
+      "X_n": "trị hiệu dụng hài n",
+      "n": "bậc hài nguyên dương",
+      "a_n,b_n": "hệ số Fourier cos/sin",
+      "ω": "2π f1 rad/s",
+      "f1": "tần số cơ bản Hz",
+      "d_k": "tỷ lệ thời gian mức k",
+      "X_k": "giá trị tại mức k",
+      "R": "điện trở Ω",
+      "L": "điện cảm H",
+      "Z_n": "độ lớn trở kháng hài n Ω",
+      "φ_n": "góc lệch pha hài n rad",
+      "U_n,I_n": "RMS áp/dòng hài n",
+      "U,I": "RMS áp/dòng toàn phần",
+      "P,Q,S": "W,var,VA; P tác dụng Q phản kháng cơ bản nếu chỉ số 1; S biểu kiến",
+      "k": "số pha (1 hoặc 3) hoặc tỷ lệ burst nếu nêu rõ"
+    },
+    "conditions": "k=1 hoặc 3 cân bằng; U,I pha tương ứng",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T của tín hiệu, hoặc T1 cho hài; k=1 hoặc 3 nếu áp/dòng pha tương ứng.",
+    "explanation": "PF không luôn bằng cosφ1; công suất biểu kiến ba pha từ áp dây chỉ khi quan hệ RMS dây/pha phù hợp.",
+    "common_errors": [
+      "M-power",
+      "M-rms"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P07",
+        "locator": "power"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "A087"
+      }
+    ],
+    "mistake_ids": [
+      "M-power",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-voltsec",
+    "title": "Cân bằng volt-second",
+    "latex": "\\sum_k v_{L,k}d_k=0",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "xác lập tuần hoàn, vL hằng mỗi trạng thái hoặc dùng tích phân",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "LΔiL cả chu kỳ bằng 0.",
+    "common_errors": [
+      "M-sign"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "A008"
+      },
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-sign"
+    ]
+  },
+  {
+    "id": "F-charge",
+    "title": "Cân bằng điện tích tụ",
+    "latex": "\\int_0^{T_s}i_Cdt=0",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "xác lập tuần hoàn",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "CΔvC cả chu kỳ =0.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "A009"
+      },
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-ripple",
+    "title": "Liên hệ gợn dòng và hai biên",
+    "latex": "\\Delta i_L=i_{\\max}-i_{\\min},\\quad i_{\\max,\\min}=I_L\\pm\\Delta i_L/2",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "sóng tam giác xác lập CCM",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Chỉ cộng/trừ nửa gợn.",
+    "common_errors": [
+      "M-ripple"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "EX241",
+        "locator": "Q1"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "A024"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "F-tri",
+    "title": "RMS dòng tam giác có offset",
+    "latex": "I_{L,rms}=\\sqrt{I_L^2+\\Delta i_L^2/12}",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "tam giác tuyến tính hai đoạn, một Ts",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Phương sai tam giác = Δ²/12.",
+    "common_errors": [
+      "M-duty",
+      "M-ripple"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "B001–045"
+      }
+    ],
+    "mistake_ids": [
+      "M-duty",
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "F-sw-rms",
+    "title": "RMS khóa dẫn đoạn tăng của tam giác CCM",
+    "latex": "I_{S,rms}=\\sqrt{D}\\sqrt{I_L^2+\\Delta i_L^2/12}",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "khóa mang iL trong DTs, bằng 0 phần còn lại",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "RMS tính cả Ts; trung bình D IL.",
+    "common_errors": [
+      "M-duty",
+      "M-current"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-duty",
+      "M-current"
+    ]
+  },
+  {
+    "id": "F-di-rms",
+    "title": "RMS diode dẫn đoạn giảm của tam giác CCM",
+    "latex": "I_{D,rms}=\\sqrt{1-D}\\sqrt{I_L^2+\\Delta i_L^2/12}",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "diode mang iL trong (1−D)Ts",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Trung bình (1−D)IL, RMS căn duty.",
+    "common_errors": [
+      "M-duty"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-duty"
+    ]
+  },
+  {
+    "id": "F-pdc",
+    "title": "Công suất DC lý tưởng",
+    "latex": "P_o=V I_o=V_s I_{in}",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "tải DC gần phẳng; V,Io dùng độ lớn thụ động",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Không nhầm dòng trung bình nguồn với dòng khóa.",
+    "common_errors": [
+      "M-current",
+      "M-sign"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "F-buck-gain",
+    "title": "Điện áp ra buck",
+    "latex": "V_o=DV_s",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "ON: nguồn→S→L→tải; OFF: D tự do; lấy trung bình vL=0.",
+    "common_errors": [
+      "M-top",
+      "M-sign"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "F-buck-il",
+    "title": "Dòng L trung bình buck",
+    "latex": "I_L=I_o",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Cân bằng điện tích; Io là độ lớn.",
+    "common_errors": [
+      "M-current"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "F-buck-in",
+    "title": "Dòng nguồn và dòng khóa buck",
+    "latex": "I_{in}=I_S=DI_L,\\ I_D=(1-D)I_L",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "ON: nguồn→S→L→tải; OFF: D tự do.",
+    "common_errors": [
+      "M-current",
+      "M-duty"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty"
+    ]
+  },
+  {
+    "id": "F-buck-rip",
+    "title": "Gợn dòng buck",
+    "latex": "\\Delta i_L=V_sD(1-D)/(Lf_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "ΔiL=vL,on D/(Lfs).",
+    "common_errors": [
+      "M-ripple",
+      "M-top"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple",
+      "M-top"
+    ]
+  },
+  {
+    "id": "F-buck-vr",
+    "title": "Gợn áp đỉnh–đỉnh buck",
+    "latex": "\\Delta V_o\\approx \\Delta i_L/(8Cf_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; bỏ ESR",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Từ ΔQ=CΔV; công thức Boost/BB dùng gần đúng tải được tụ nuôi lúc ON.",
+    "common_errors": [
+      "M-top",
+      "M-ripple"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "F-buck-crit",
+    "title": "Điện trở tới hạn buck",
+    "latex": "R_{crit}=2Lf_s/(1-D)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên IL=ΔiL/2",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "R<Rcrit CCM; R>Rcrit DCM (D,Vs,L,fs cố định).",
+    "common_errors": [
+      "M-crit"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "F-buck-lcrit",
+    "title": "Điện cảm tới hạn buck",
+    "latex": "L_{crit}=R(1-D)/(2f_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên CCM/DCM",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "L>Lcrit CCM; Rcrit không áp cho chopper RLE.",
+    "common_errors": [
+      "M-crit"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "F-buck-stress",
+    "title": "Điện áp khóa cực đại, diode ngược cực đại buck",
+    "latex": "V_{S,off}=V_{D,reverse}=V_s",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Diode vAK khi khóa = −Vreverse; không phải vAK dương.",
+    "common_errors": [
+      "M-sign",
+      "M-top"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-sign",
+      "M-top"
+    ]
+  },
+  {
+    "id": "F-buck-ic",
+    "title": "Dòng tụ buck",
+    "latex": "i_C=i_L-I_o",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Dòng nạp tụ theo KCL. BB dùng cực dương tụ phía mass.",
+    "common_errors": [
+      "M-current"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "F-buck-dcm",
+    "title": "Hệ số truyền đạt DCM buck",
+    "latex": "M=2/(1+\\sqrt{1+4K/D^2})",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng DCM tải R, K=2Lf_s/R; có khoảng iL=0",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Tích phân tam giác dòng + cân bằng tụ. Không áp cho CCM; dấu BB âm.",
+    "common_errors": [
+      "M-crit"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "F-boost-gain",
+    "title": "Điện áp ra boost",
+    "latex": "V_o=V_s/(1-D)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "ON: nguồn→L→S; OFF: nguồn→L→D→tải; lấy trung bình vL=0.",
+    "common_errors": [
+      "M-top",
+      "M-sign"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "F-boost-il",
+    "title": "Dòng L trung bình boost",
+    "latex": "I_L=I_o/(1-D)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Cân bằng điện tích; Io là độ lớn.",
+    "common_errors": [
+      "M-current"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "F-boost-in",
+    "title": "Dòng nguồn và dòng khóa boost",
+    "latex": "I_{in}=I_L,\\ I_S=DI_L,\\ I_D=(1-D)I_L",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "ON: nguồn→L→S; OFF: nguồn→L→D→tải.",
+    "common_errors": [
+      "M-current",
+      "M-duty"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty"
+    ]
+  },
+  {
+    "id": "F-boost-rip",
+    "title": "Gợn dòng boost",
+    "latex": "\\Delta i_L=V_sD/(Lf_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "ΔiL=vL,on D/(Lfs).",
+    "common_errors": [
+      "M-ripple",
+      "M-top"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple",
+      "M-top"
+    ]
+  },
+  {
+    "id": "F-boost-vr",
+    "title": "Gợn áp đỉnh–đỉnh boost",
+    "latex": "\\Delta V_o\\approx I_oD/(Cf_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; bỏ ESR",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Từ ΔQ=CΔV; công thức Boost/BB dùng gần đúng tải được tụ nuôi lúc ON.",
+    "common_errors": [
+      "M-top",
+      "M-ripple"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "F-boost-crit",
+    "title": "Điện trở tới hạn boost",
+    "latex": "R_{crit}=2Lf_s/[D(1-D)^2]",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên IL=ΔiL/2",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "R<Rcrit CCM; R>Rcrit DCM (D,Vs,L,fs cố định).",
+    "common_errors": [
+      "M-crit"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "F-boost-lcrit",
+    "title": "Điện cảm tới hạn boost",
+    "latex": "L_{crit}=RD(1-D)^2/(2f_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên CCM/DCM",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "L>Lcrit CCM; Rcrit không áp cho chopper RLE.",
+    "common_errors": [
+      "M-crit"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "F-boost-stress",
+    "title": "Điện áp khóa cực đại, diode ngược cực đại boost",
+    "latex": "V_{S,off}=V_{D,reverse}=V_o",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Diode vAK khi khóa = −Vreverse; không phải vAK dương.",
+    "common_errors": [
+      "M-sign",
+      "M-top"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-sign",
+      "M-top"
+    ]
+  },
+  {
+    "id": "F-boost-ic",
+    "title": "Dòng tụ boost",
+    "latex": "i_C=-I_o\\;(ON),\\quad i_L-I_o\\;(OFF)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Dòng nạp tụ theo KCL. BB dùng cực dương tụ phía mass.",
+    "common_errors": [
+      "M-current"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "F-boost-dcm",
+    "title": "Hệ số truyền đạt DCM boost",
+    "latex": "M=(1+\\sqrt{1+4D^2/K})/2",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng DCM tải R, K=2Lf_s/R; có khoảng iL=0",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Tích phân tam giác dòng + cân bằng tụ. Không áp cho CCM; dấu BB âm.",
+    "common_errors": [
+      "M-crit"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "F-buckboost-gain",
+    "title": "Điện áp ra buckboost",
+    "latex": "V_o=-V_sD/(1-D)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "ON: nguồn→S→L; OFF: L→D→tải đảo cực; lấy trung bình vL=0.",
+    "common_errors": [
+      "M-top",
+      "M-sign"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "F-buckboost-il",
+    "title": "Dòng L trung bình buckboost",
+    "latex": "I_L=I_o/(1-D)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Cân bằng điện tích; Io là độ lớn.",
+    "common_errors": [
+      "M-current"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "F-buckboost-in",
+    "title": "Dòng nguồn và dòng khóa buckboost",
+    "latex": "I_{in}=I_S=DI_L,\\ I_D=(1-D)I_L",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "ON: nguồn→S→L; OFF: L→D→tải đảo cực.",
+    "common_errors": [
+      "M-current",
+      "M-duty"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty"
+    ]
+  },
+  {
+    "id": "F-buckboost-rip",
+    "title": "Gợn dòng buckboost",
+    "latex": "\\Delta i_L=V_sD/(Lf_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "ΔiL=vL,on D/(Lfs).",
+    "common_errors": [
+      "M-ripple",
+      "M-top"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple",
+      "M-top"
+    ]
+  },
+  {
+    "id": "F-buckboost-vr",
+    "title": "Gợn áp đỉnh–đỉnh buckboost",
+    "latex": "\\Delta V_o\\approx I_oD/(Cf_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; bỏ ESR",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Từ ΔQ=CΔV; công thức Boost/BB dùng gần đúng tải được tụ nuôi lúc ON.",
+    "common_errors": [
+      "M-top",
+      "M-ripple"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "F-buckboost-crit",
+    "title": "Điện trở tới hạn buckboost",
+    "latex": "R_{crit}=2Lf_s/(1-D)^2",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên IL=ΔiL/2",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "R<Rcrit CCM; R>Rcrit DCM (D,Vs,L,fs cố định).",
+    "common_errors": [
+      "M-crit"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "F-buckboost-lcrit",
+    "title": "Điện cảm tới hạn buckboost",
+    "latex": "L_{crit}=R(1-D)^2/(2f_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên CCM/DCM",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "L>Lcrit CCM; Rcrit không áp cho chopper RLE.",
+    "common_errors": [
+      "M-crit"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "F-buckboost-stress",
+    "title": "Điện áp khóa cực đại, diode ngược cực đại buckboost",
+    "latex": "V_{S,off}=V_{D,reverse}=V_s+|V_o|",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Diode vAK khi khóa = −Vreverse; không phải vAK dương.",
+    "common_errors": [
+      "M-sign",
+      "M-top"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-sign",
+      "M-top"
+    ]
+  },
+  {
+    "id": "F-buckboost-ic",
+    "title": "Dòng tụ buckboost",
+    "latex": "i_C=-I_o\\;(ON),\\quad i_L-I_o\\;(OFF)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Dòng nạp tụ theo KCL. BB dùng cực dương tụ phía mass.",
+    "common_errors": [
+      "M-current"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "F-buckboost-dcm",
+    "title": "Hệ số truyền đạt DCM buckboost",
+    "latex": "|M|=D/\\sqrt K",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lý tưởng DCM tải R, K=2Lf_s/R; có khoảng iL=0",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Tích phân tam giác dòng + cân bằng tụ. Không áp cho CCM; dấu BB âm.",
+    "common_errors": [
+      "M-crit"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "F-esr",
+    "title": "Gợn áp ESR",
+    "latex": "v_o=v_C+R_{ESR}i_C,\\quad \\Delta v_{ESR}=R_{ESR}\\Delta i_C",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "tụ nối tiếp ESR, quy ước dòng đi vào cực dương",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Đỉnh-đỉnh tổng không nhất thiết bằng tổng hai đỉnh-đỉnh; buck ΔiC≈ΔiL.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "A023"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-chopavg",
+    "title": "Điện áp/dòng trung bình chopper giảm áp",
+    "latex": "U_o=DU_d,\\quad I_o=(DU_d-E)/R",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "RLE dòng liên tục dương; freewheel diode; E cùng quy ước uo",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Cân bằng vL. Nếu I âm thì mạch một góc không cho dòng âm.",
+    "common_errors": [
+      "M-top",
+      "M-sign"
+    ],
+    "chapter": "DC-DC",
+    "topology": "chopper_buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "F-choprev",
+    "title": "Chopper đảo dòng",
+    "latex": "U_o=DU_d,\\quad I_o=(DU_d-E)/R",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "half bridge bổ sung, RLE, i có thể đổi dấu",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "I>0 QI; I<0 QII; power UoIo.",
+    "common_errors": [
+      "M-quadrant",
+      "M-sign"
+    ],
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-quadrant",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "F-hchop",
+    "title": "Chopper toàn cầu bipolar",
+    "latex": "U_o=(2D-1)U_d,\\quad I_o=[(2D-1)U_d-E]/R",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "cặp chéo luân phiên, RLE xác lập",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "+Ud trong D Ts; −Ud còn lại.",
+    "common_errors": [
+      "M-quadrant",
+      "M-sign"
+    ],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      },
+      {
+        "source_id": "EX221",
+        "locator": "Q2"
+      }
+    ],
+    "mistake_ids": [
+      "M-quadrant",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "F-chopL",
+    "title": "Gợn dòng xấp xỉ chopper hai mức",
+    "latex": "\\Delta i\\approx (U_+-U_-)D(1-D)/(Lf_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "dòng gần phẳng, v_o luân phiên U+ và U−; RLE",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Buck U+=Ud,U−=0; bipolar U−=−Ud nên hệ số 2.",
+    "common_errors": [
+      "M-ripple"
+    ],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "F-exp",
+    "title": "Dòng RL/RLE chính xác một trạng thái",
+    "latex": "i(t)=\\frac{u-E}{R}+[i(t_0)-\\frac{u-E}{R}]e^{-(t-t_0)R/L}",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "u và E hằng; R>0",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Giải Ldi/dt=u−E−Ri; nếu diode chặn thì cắt tại i=0.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-quadrant",
+    "title": "Chiều công suất và góc phần tư",
+    "latex": "P_o=\\overline{u_oi_o}\\approx U_oI_o",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "u trục đứng, i ngang; Pavg=mean(u*i); UoIo chỉ gần đúng khi bỏ ripple hoặc tương quan gợn bằng 0.",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "QI (+,+), QII (+,−), QIII (−,−), QIV (−,+).",
+    "common_errors": [
+      "M-quadrant",
+      "M-sign"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-quadrant",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "F-half-square",
+    "title": "Bán cầu sóng vuông: điện áp hài n và RMS tổng",
+    "latex": "U_{n,rms}=\\frac{\\sqrt2U_d}{n\\pi},\\quad U_{rms}=U_d/2",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "n lẻ; n chẵn=0; ±Ud/2",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Fourier đối xứng nửa chu kỳ.",
+    "common_errors": [
+      "M-half",
+      "M-rms"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-h-square",
+    "title": "Cầu H sóng vuông bipolar: hài n và RMS tổng",
+    "latex": "U_{n,rms}=\\frac{2\\sqrt2U_d}{n\\pi},\\quad U_{rms}=U_d",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "n lẻ; n chẵn=0; ±Ud",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Gấp 2 bán cầu.",
+    "common_errors": [
+      "M-half",
+      "M-rms"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-six-phase",
+    "title": "Six-step điện áp pha hài n, RMS tổng",
+    "latex": "U_{AN,n}=\\frac{\\sqrt2U_d}{n\\pi},\\quad U_{AN,rms}=\\frac{\\sqrt2}{3}U_d",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "Y cân bằng N cô lập, n=6k±1 dương; hài chẵn và triplen =0; 180° conduction",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Hai mức ±Ud/3 và ±2Ud/3; tích phân 6 khoảng.",
+    "common_errors": [
+      "M-line",
+      "M-rms"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "EX241",
+        "locator": "Q4"
+      }
+    ],
+    "mistake_ids": [
+      "M-line",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-six-line",
+    "title": "Six-step áp dây hài n, RMS tổng",
+    "latex": "U_{AB,n}=\\frac{\\sqrt6 U_d}{n\\pi},\\quad U_{AB,rms}=\\sqrt{2/3}U_d",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "n=6k±1 dương, tải cân bằng Y nổi; tính dây từ hiệu hai điện áp cực. Triplen và hài chẵn bằng 0.",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Dây có ±Ud và 0, dùng sqrt3 cho hài không triplen.",
+    "common_errors": [
+      "M-line",
+      "M-rms"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-line",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-pole",
+    "title": "Điện áp cực, pha và dây từ bit khóa",
+    "latex": "u_{AO}=(s_A-1/2)U_d,\\quad u_{AN}=\\frac{2s_A-s_B-s_C}{3}U_d,\\quad u_{AB}=(s_A-s_B)U_d",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "N nổi cân bằng; O trung điểm DC; bit trên 1",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "uNO=(uAO+uBO+uCO)/3; 000/111 cho uAN=0.",
+    "common_errors": [
+      "M-neutral",
+      "M-line"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "EX221",
+        "locator": "Q4"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral",
+      "M-line"
+    ]
+  },
+  {
+    "id": "F-inv_half-pwm",
+    "title": "SinPWM tuyến tính — RMS hài cơ bản inv_half",
+    "latex": "U_{1,rms}=m_aU_d/(2\\sqrt2)",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "0≤ma≤1, ideal, áp pha đối với 3 pha; công thức thành phần cơ bản theo mô hình PWM chuẩn",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Không phải RMS toàn phần; cầu H gấp 2 bán cầu.",
+    "common_errors": [
+      "M-half",
+      "M-rms",
+      "M-ma"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "SPWM",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-rms",
+      "M-ma"
+    ]
+  },
+  {
+    "id": "F-inv_h-pwm",
+    "title": "SinPWM tuyến tính — RMS hài cơ bản inv_h",
+    "latex": "U_{1,rms}=m_aU_d/\\sqrt2",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "0≤ma≤1, ideal, áp pha đối với 3 pha; công thức thành phần cơ bản theo mô hình PWM chuẩn",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Không phải RMS toàn phần; cầu H gấp 2 bán cầu.",
+    "common_errors": [
+      "M-half",
+      "M-rms",
+      "M-ma"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "SPWM",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Carrier based Sin Bipolar PWM / Unipolar PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-rms",
+      "M-ma"
+    ]
+  },
+  {
+    "id": "F-inv_3y-pwm",
+    "title": "SinPWM tuyến tính — RMS hài cơ bản inv_3y",
+    "latex": "U_{1,rms}=m_aU_d/(2\\sqrt2)",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "0≤ma≤1, ideal, áp pha đối với 3 pha; công thức thành phần cơ bản theo mô hình PWM chuẩn",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Không phải RMS toàn phần; cầu H gấp 2 bán cầu.",
+    "common_errors": [
+      "M-half",
+      "M-rms",
+      "M-ma"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "SPWM",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-rms",
+      "M-ma"
+    ]
+  },
+  {
+    "id": "F-pwm-line",
+    "title": "SinPWM ba pha áp dây cơ bản RMS",
+    "latex": "U_{LL,1}=\\frac{\\sqrt3m_aU_d}{2\\sqrt2}",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "tuyến tính, Y cân bằng",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "√3 lần RMS pha.",
+    "common_errors": [
+      "M-line",
+      "M-half"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "SPWM",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      },
+      {
+        "source_id": "TABLE3",
+        "locator": "slide 68 row 1"
+      }
+    ],
+    "mistake_ids": [
+      "M-line",
+      "M-half"
+    ]
+  },
+  {
+    "id": "F-mf",
+    "title": "Tỷ số tần số sóng mang",
+    "latex": "m_f=f_c/f_1,\\quad f_h=h f_1",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "h bậc hài khi phổ tuần hoàn đồng bộ; đơn vị Hz",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Không nhầm f_c với số cạnh hay nhóm hài tải.",
+    "common_errors": [
+      "M-ma"
+    ],
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-ma"
+    ]
+  },
+  {
+    "id": "F-dlocal",
+    "title": "Duty nhánh một chu kỳ carrier",
+    "latex": "d=(1+r)/2,\\quad \\bar u_{AO}=rU_d/2",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "r tham chiếu chuẩn hóa [-1,1] giữ hằng, carrier ±1",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Comparator s=1 khi r>carrier.",
+    "common_errors": [
+      "M-time",
+      "M-comparator"
+    ],
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-time",
+      "M-comparator"
+    ]
+  },
+  {
+    "id": "F-bip-rms",
+    "title": "Bipolar RMS tổng",
+    "latex": "U_{rms}=U_d",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "chỉ hai mức ±Ud, cả chu kỳ; không dead-time",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Bình phương luôn Ud²; không phụ thuộc duty.",
+    "common_errors": [
+      "M-rms"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-half-rms",
+    "title": "Bán cầu PWM RMS tổng",
+    "latex": "U_{rms}=U_d/2",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "chỉ ±Ud/2, không dead-time",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Từ định nghĩa RMS.",
+    "common_errors": [
+      "M-rms",
+      "M-half"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms",
+      "M-half"
+    ]
+  },
+  {
+    "id": "F-unip-local",
+    "title": "Unipolar RMS cục bộ",
+    "latex": "\\bar u=rU_d,\\quad U_{rms,T_s}=U_d\\sqrt{|r|}",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "r giữ hằng trong Ts; hai tham chiếu r,−r cùng carrier",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Tỷ phần khác 0 = |r|; một chu kỳ switching, không cả T1.",
+    "common_errors": [
+      "M-rms",
+      "M-time"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Unipolar PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms",
+      "M-time"
+    ]
+  },
+  {
+    "id": "F-unip-global",
+    "title": "Unipolar RMS toàn T1 xấp xỉ",
+    "latex": "U_{rms,T_1}\\approx U_d\\sqrt{2m_a/\\pi}",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "sin tự nhiên, mf lớn, ma≤1, lý tưởng; gần đúng lấy mẫu cục bộ",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Tích phân |ma sinθ|. Không xác nhận công thức này được dạy trực tiếp; mặc định chỉ P3.",
+    "common_errors": [
+      "M-rms",
+      "M-time"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Unipolar PWM"
+      },
+      {
+        "source_id": "CHAT",
+        "locator": "RMS toàn phần"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms",
+      "M-time"
+    ]
+  },
+  {
+    "id": "F-three-local",
+    "title": "RMS pha/dây trong 1 Ts",
+    "latex": "U_{AN,T_s}=U_d\\sqrt{\\sum_k d_k[(2s_{A,k}-s_{B,k}-s_{C,k})/3]^2},\\quad U_{AB,T_s}=U_d\\sqrt{|r_A-r_B|/2}",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "carrier chung, rA,rB,rC hằng trong Ts",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Chia t tại giao điểm; line chỉ khác 0 khi 2 bit khác nhau.",
+    "common_errors": [
+      "M-neutral",
+      "M-time"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      },
+      {
+        "source_id": "EX241",
+        "locator": "Q4b"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral",
+      "M-time"
+    ]
+  },
+  {
+    "id": "F-table3",
+    "title": "Đọc bảng hài 3 pha Bảng 4.3",
+    "latex": "U_{LL,h,rms}=k_hU_d,\\quad U_{ph,h,rms}=U_{LL,h,rms}/\\sqrt3",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "Bảng 4.3 slide 68; mf lớn bội 3, nontriplen, tải sao cân bằng",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Không nhân/chia sqrt2 thêm. Không nhầm bảng peak / (Ud/2).",
+    "common_errors": [
+      "M-table",
+      "M-line"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "VERIFIED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "TABLE3",
+        "locator": "slide 68"
+      }
+    ],
+    "mistake_ids": [
+      "M-table",
+      "M-line"
+    ]
+  },
+  {
+    "id": "F-table1",
+    "title": "Đọc bảng hài bán cầu HK241",
+    "latex": "U_{h,rms}=k_h(U_d/2)/\\sqrt2",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "Bảng 1 HK241; k_h chuẩn hóa biên độ, bán cầu",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Bảng gồm mf, mf±2,...; mỗi sideband có coefficient riêng theo hàng.",
+    "common_errors": [
+      "M-table",
+      "M-rms"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "VERIFIED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "EX241",
+        "locator": "p.2 bảng 1"
+      }
+    ],
+    "mistake_ids": [
+      "M-table",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-ac-r",
+    "title": "Điều áp AC R: RMS tải",
+    "latex": "U_o=U_s\\sqrt{1-\\alpha/\\pi+\\sin(2\\alpha)/(2\\pi)}",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "2 SCR song song ngược, R, α∈[0,π], dẫn α→π và π+α→2π",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "Tích phân sin² trên hai nửa.",
+    "common_errors": [
+      "M-alpha",
+      "M-rms"
+    ],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      },
+      {
+        "source_id": "EX221",
+        "locator": "Q5"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "F-ac-r-pf",
+    "title": "Điều áp AC R: I P PF",
+    "latex": "I_o=U_o/R,\\quad P=U_o^2/R,\\quad PF=U_o/U_s",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "nguồn sin, R, i_source=i_load",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "PF=P/(Us I), không cosα.",
+    "common_errors": [
+      "M-power"
+    ],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-power"
+    ]
+  },
+  {
+    "id": "F-ac-scr-r",
+    "title": "Dòng trung bình và RMS một SCR tải R",
+    "latex": "I_{T,av}=\\frac{U_m(1+\\cos\\alpha)}{2\\pi R},\\quad I_{T,rms}=I_o/\\sqrt2",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "điều khiển đối xứng tải R",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "Tính mỗi SCR trên cả 2π.",
+    "common_errors": [
+      "M-time"
+    ],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-time"
+    ]
+  },
+  {
+    "id": "F-ac-l-i",
+    "title": "Điều áp AC tải L: dòng dẫn",
+    "latex": "i=\\frac{U_m}{\\omega L}(\\cos\\alpha-\\cos\\theta),\\quad \\beta=2\\pi-\\alpha",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "α≥π/2, i(α)=0; nửa dương; nửa âm đối xứng",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "i=0 tại β, cực đại tại π. α<π/2 gate kéo dài thì không điều áp.",
+    "common_errors": [
+      "M-alpha"
+    ],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha"
+    ]
+  },
+  {
+    "id": "F-ac-rl",
+    "title": "Điều áp AC RL: nghiệm dòng",
+    "latex": "i(\\theta)=\\frac{U_m}{Z}[\\sin(\\theta-\\varphi)-\\sin(\\alpha-\\varphi)e^{-(\\theta-\\alpha)R/(\\omega L)}]",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "α>φ, i(α)=0, θ∈[α,β], β nghiệm tiếp theo của i=0; Z=sqrt(R²+(ωL)²)",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "Dòng còn tồn tại sau π; không cho SCR dẫn âm.",
+    "common_errors": [
+      "M-alpha",
+      "M-Z"
+    ],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha",
+      "M-Z"
+    ]
+  },
+  {
+    "id": "F-ac-rl-v",
+    "title": "Điều áp AC RL/L: RMS áp tải",
+    "latex": "U_o=U_s\\sqrt{\\frac{\\beta-\\alpha-(\\sin2\\beta-\\sin2\\alpha)/2}{\\pi}}",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "dẫn gián đoạn đối xứng α→β; β≤α+π",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "Nếu α≤φ và xung đủ dài, dẫn liên tục Uo=Us.",
+    "common_errors": [
+      "M-alpha",
+      "M-time"
+    ],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha",
+      "M-time"
+    ]
+  },
+  {
+    "id": "F-ac-rl-p",
+    "title": "Điều áp AC RL: RMS dòng và PF",
+    "latex": "I_o=\\sqrt{\\frac1\\pi\\int_\\alpha^\\beta i^2(\\theta)d\\theta},\\quad P=RI_o^2,\\quad PF=RI_o/U_s",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "dẫn gián đoạn đối xứng; R>0; i_source=i_load",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "Tích phân số nếu không có công thức gọn.",
+    "common_errors": [
+      "M-power"
+    ],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-power"
+    ]
+  },
+  {
+    "id": "F-tcr",
+    "title": "TCR: dòng cơ bản và susceptance",
+    "latex": "I_{L,1}=\\frac{U_s}{\\omega L}\\frac{2(\\pi-\\alpha)+\\sin2\\alpha}{\\pi}",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "L thuần, α∈[π/2,π]; RMS",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "Thành phần cơ bản trễ 90°; Q1=Us I1, bù bởi tụ.",
+    "common_errors": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.3–5"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-burst",
+    "title": "Điều khiển chu kỳ nguyên tải R",
+    "latex": "U_o=U_s\\sqrt{k},\\quad P=kU_s^2/R",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "k số chu kỳ ON/tổng chu kỳ; source RMS trên cả burst",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "Không dùng công thức góc kích pha.",
+    "common_errors": [],
+    "chapter": "AC-AC",
+    "topology": "ac_ssr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.21–24"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-chopboost",
+    "title": "Chopper tăng áp tái sinh",
+    "latex": "U_o=(1-D)U_d,\\quad I_o=(U_o-E)/R",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "D là duty khóa thấp; io<0; L dòng liên tục",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "E là nguồn năng lượng, không phải nguồn boost có tụ.",
+    "common_errors": [
+      "M-top",
+      "M-sign"
+    ],
+    "chapter": "DC-DC",
+    "topology": "chopper_boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "F-chopvolt",
+    "title": "Chopper đảo áp, duty hai khóa chéo",
+    "latex": "U_o=(2D-1)U_d,\\quad I_o=(U_o-E)/R",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "i≥0 liên tục; hai khóa cùng ON, diode chéo OFF interval",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "u<0,i>0 là góc IV nếu trục ngang I, trục đứng U; chỉ xét mạch có tải E đủ để duy trì i>0.",
+    "common_errors": [
+      "M-quadrant"
+    ],
+    "chapter": "DC-DC",
+    "topology": "chopper_voltage",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-quadrant"
+    ]
+  },
+  {
+    "id": "F-cuk-gain",
+    "title": "Ćuk CCM hệ số truyền đạt",
+    "latex": "V_o/V_s=-D/(1-D)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "hai cuộn L liên tục, tụ truyền năng lượng lớn",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Cân bằng volt-second hai L; dấu âm.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "cuk",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P01",
+        "locator": "slide 6"
+      },
+      {
+        "source_id": "ISO",
+        "locator": "giới thiệu"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-flyback",
+    "title": "Flyback CCM tỷ số áp",
+    "latex": "V_o/V_s=(N_s/N_p)D/(1-D)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "biến áp ghép lý tưởng, dòng từ hóa liên tục, cực tính như netlist",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Giống buckboost quy đổi tỷ số vòng dây.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "flyback",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "printed slides 83–94"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-forward",
+    "title": "Forward CCM tỷ số áp",
+    "latex": "V_o/V_s=(N_s/N_p)D",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "lọc Lo CCM, reset từ thông hoàn tất",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Giống buck có biến áp.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "forward",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "printed slides 94–101"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-delta",
+    "title": "Dòng dây tải delta cân bằng từng hài không triplen",
+    "latex": "I_{line,h}=\\sqrt3 I_{branch,h},\\quad U_{branch,h}=U_{LL,h}",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "delta cân bằng hài thứ tự thuận/nghịch; không phải dòng triplen",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Dòng dây là hiệu hai nhánh.",
+    "common_errors": [
+      "M-line"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.13"
+      }
+    ],
+    "mistake_ids": [
+      "M-line"
+    ]
+  },
+  {
+    "id": "F-flyback-il",
+    "title": "Flyback CCM dòng từ hóa trung bình và gợn",
+    "latex": "I_{Lm}=\\frac{N_s}{N_p}\\frac{I_o}{1-D},\\quad\\Delta i_{Lm}=V_sD/(L_mf_s)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "Lm quy về sơ cấp; ngõ ra gần phẳng; CCM",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Charge balance Io=(1−D)ILm/(Ns/Np); tăng/giảm iLm theo vprim.",
+    "common_errors": [
+      "M-current",
+      "M-ripple"
+    ],
+    "chapter": "DC-DC",
+    "topology": "flyback",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 83–94"
+      },
+      {
+        "source_id": "EX221",
+        "locator": "Q1"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "F-flyback-stress",
+    "title": "Flyback stress lý tưởng",
+    "latex": "V_{S,off}=V_s+V_oN_p/N_s,\\quad V_{D,reverse}=V_o+V_sN_s/N_p",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "ideal coupled windings; neglect leakage spike",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Áp phản xạ về mỗi phía theo tỷ số vòng dây.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "flyback",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 83–94"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-forward-reset",
+    "title": "Forward reset giới hạn duty",
+    "latex": "D\\le N_p/(N_p+N_r)",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "one switch forward, reset winding Nr trả năng lượng về nguồn; ideal",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Volt-second lõi: Vs ton = Vs Np/Nr treset, ton+treset≤Ts.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "forward",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 96–101"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-iso_pushpull-gain",
+    "title": "Hệ số áp Push-pull",
+    "latex": "V_o/V_s=2(N_s/N_p)D",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "D=ton/Ts mỗi khóa hoặc cặp, 0<D<0.5, lọc CCM",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Mỗi Ts có 2 xung chỉnh lưu và 2 freewheel; half primary amplitude Vs/2.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "iso_pushpull",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 104–108"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-iso_half-gain",
+    "title": "Hệ số áp Nguồn cách ly bán cầu",
+    "latex": "V_o/V_s=1(N_s/N_p)D",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "D=ton/Ts mỗi khóa hoặc cặp, 0<D<0.5, lọc CCM",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Mỗi Ts có 2 xung chỉnh lưu và 2 freewheel; half primary amplitude Vs/2.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "iso_half",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 109–113"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-iso_full-gain",
+    "title": "Hệ số áp Nguồn cách ly cầu H",
+    "latex": "V_o/V_s=2(N_s/N_p)D",
+    "variables": {
+      "Vs,Ud": "nguồn DC toàn bus, V",
+      "Vo,Uo": "áp tải trung bình có dấu, V",
+      "V": "|Vo|, V",
+      "D": "ton/Ts, tỷ số, 0..1",
+      "Ts,fs": "chu kỳ s, tần số Hz (1/Ts)",
+      "R,L,C": "tải Ω, cuộn cảm H, tụ F",
+      "E": "sức điện động tải RLE theo uo, V",
+      "Io": "dòng tải TB, A; độ lớn đối với buckboost nguồn",
+      "IL": "dòng L TB, A",
+      "iL,io,iC": "dòng tức thời L/tải/tụ A",
+      "Iin,IS,ID": "dòng TB nguồn/khóa/diode A trên cả Ts",
+      "ΔiL": "gợn peak-to-peak A",
+      "ΔVo": "gợn áp peak-to-peak V",
+      "Imax,Imin": "biên dòng A",
+      "Rcrit,Lcrit": "giá trị tại biên Ω/H",
+      "K": "2Lf_s/R (không thứ nguyên)",
+      "M": "gain điện áp",
+      "V_S,off": "áp trên khóa khi OFF V",
+      "V_D,reverse": "độ lớn áp ngược diode V",
+      "U+,U−": "hai mức áp tải V",
+      "R_ESR": "điện trở nối tiếp tương đương Ω",
+      "Np,Ns,Nr": "vòng dây sơ/thứ/reset",
+      "Lm": "điện cảm từ hóa quy sơ H",
+      "ILm": "dòng từ hóa TB A",
+      "Vpri": "biên độ áp sơ cấp, V"
+    },
+    "conditions": "D=ton/Ts mỗi khóa hoặc cặp, 0<D<0.5, lọc CCM",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "Ts trong xác lập tuần hoàn; giá trị trung bình/RMS trên cả Ts, không chỉ khoảng dẫn; mô hình RLE theo từng trạng thái nếu có.",
+    "explanation": "Mỗi Ts có 2 xung chỉnh lưu và 2 freewheel; half primary amplitude Vs/2.",
+    "common_errors": [],
+    "chapter": "DC-DC",
+    "topology": "iso_full",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 114–117"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-ac-asym",
+    "title": "RMS tải R khi hai góc kích khác nhau",
+    "latex": "U_o=U_s\\sqrt{1-\\frac{\\alpha_1+\\alpha_2}{2\\pi}+\\frac{\\sin2\\alpha_1+\\sin2\\alpha_2}{4\\pi}}",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "R, hai bán kỳ riêng; αi∈[0,π]",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "Tích phân hai khoảng độc lập. SCR + diode: α2=0.",
+    "common_errors": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.31 Bài 8–9"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-ac-asym-dc",
+    "title": "Thành phần DC áp tải bất đối xứng",
+    "latex": "U_{o,av}=\\frac{U_m}{2\\pi}(\\cos\\alpha_1-\\cos\\alpha_2)",
+    "variables": {
+      "Us": "nguồn AC RMS V",
+      "Um": "√2 Us, biên độ nguồn V",
+      "Uo": "RMS áp tải V (Uo,av là DC)",
+      "ω": "2π f1 rad/s",
+      "θ": "ωt rad",
+      "α,α1,α2": "góc kích rad mỗi bán kỳ",
+      "β": "góc tắt rad",
+      "φ": "atan(ωL/R), rad",
+      "R,L": "Ω,H",
+      "Z": "sqrt(R²+(ωL)²), Ω",
+      "i,Io": "dòng tức thời/RMS tải A",
+      "I_T,av,I_T,rms": "dòng SCR trung bình/RMS tính cả T1 A",
+      "P,PF": "công suất W và PF không thứ nguyên",
+      "k": "duty burst"
+    },
+    "conditions": "R, lý tưởng; α2=0 nếu diode",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1=2π/ω (hoặc burst nguyên chu kỳ); θ,α,β rad.",
+    "explanation": "Không còn half-wave symmetry, có DC.",
+    "common_errors": [],
+    "chapter": "AC-AC",
+    "topology": "ac_semiscr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.31 Bài 8–9"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-common",
+    "title": "Điện áp common mode",
+    "latex": "u_{NO}=\\frac{u_{AO}+u_{BO}+u_{CO}}{3}=\\frac{U_d}{3}(s_A+s_B+s_C-3/2)",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "Y cân bằng nổi, O midpoint",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Đừng nhầm với voltage pha; offset chung triệt trong line.",
+    "common_errors": [
+      "M-neutral"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "điện áp common mode"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral"
+    ]
+  },
+  {
+    "id": "F-offset",
+    "title": "PWM thêm offset min–max",
+    "latex": "v_0=-\\frac{\\max(v_a^*,v_b^*,v_c^*)+\\min(v_a^*,v_b^*,v_c^*)}{2},\\quad r_x=2(v_x^*+v_0)/U_d",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "mục tiêu cân bằng, v* reference volt; r_x trong [-1,1]",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Offset không đổi áp dây trung bình; đạt phase peak tối đa Ud/√3 trong tuyến tính lý tưởng.",
+    "common_errors": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Kỹ thuật PWM dùng sóng mang tổng quát"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-overmod",
+    "title": "Giới hạn fundamental áp dây quá điều chế",
+    "latex": "\\sqrt{3/8}U_d\\le U_{LL,1,rms}\\le\\sqrt6 U_d/\\pi",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "SinPWM cổ điển ma>1, tiếp cận six-step; mô hình phổ chuẩn",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Không kéo dài quan hệ tuyến tính maUd đến vô hạn.",
+    "common_errors": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P2",
+    "status": "VERIFIED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "QUÁ ĐIỀU CHẾ TRONG SIN PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "F-phase-shift",
+    "title": "Cầu H hai pole vuông lệch δ: fundamental và RMS",
+    "latex": "U_{1,rms}=\\frac{2\\sqrt2U_d}{\\pi}|\\sin(\\delta/2)|,\\quad U_{rms}=U_d\\sqrt{\\delta/\\pi}",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "0≤δ≤π; pole 50% duty cùng tần số, δ là lệch pha; ±Ud/0",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Hiệu hai sóng vuông; δ=π square bipolar, δ=0 zero.",
+    "common_errors": [
+      "M-time"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "phase shift PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-time"
+    ]
+  },
+  {
+    "id": "F-square-duty",
+    "title": "Square-wave PWM tham chiếu ±m: RMS fundamental",
+    "latex": "U_{1,rms}\\approx\\frac{2\\sqrt2}{\\pi}mU_d",
+    "variables": {
+      "Ud": "toàn bus DC V",
+      "U_h,rms": "RMS hài h V",
+      "U_1,rms": "RMS hài cơ bản V",
+      "U_AN, U_AB": "áp pha tải/dây V (chỉ số rms hay n nếu có)",
+      "uAO,uBO,uCO": "điện áp cực tức thời so midpoint O V",
+      "sA,sB,sC": "bit gate trên 0/1",
+      "ma": "amplitude ratio sin/carrier",
+      "mf": "fc/f1",
+      "fc,fs": "carrier Hz",
+      "r,rx": "reference chuẩn hóa",
+      "d": "duty cục bộ trong Ts",
+      "Ts,T1": "chu kỳ switching/cơ bản s",
+      "k_h": "coefficient bảng xác định theo normalisation",
+      "δ": "góc lệch hai pole vuông rad",
+      "v*_x": "reference áp pha V",
+      "v0": "offset chung V",
+      "n,h": "bậc hài"
+    },
+    "conditions": "reference vuông ±m, carrier cao, m∈[0,1]",
+    "sign_convention": "Theo topology trong circuits.json; dùng SI, góc rad, nếu V=|Vo| thì ghi rõ.",
+    "time_basis": "T1 cho Fourier và RMS toàn phần; Ts cho giá trị cục bộ r giữ hằng; điều kiện từng công thức xác định khoảng.",
+    "explanation": "Trung bình cục bộ ra vuông ±mUd; khác SinPWM.",
+    "common_errors": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Square Wave Bipolar PWM"
+      }
+    ],
+    "mistake_ids": []
+  }
+]

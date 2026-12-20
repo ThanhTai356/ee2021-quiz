@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "formulas": 102,
+    "circuits": 24,
+    "switching_states": 62,
+    "waveforms": 27,
+    "theory": 112,
+    "formula_questions": 122,
+    "circuit_questions": 22,
+    "switching_questions": 56,
+    "waveform_questions": 24,
+    "source_exercises": 109,
+    "calculation_templates": 40,
+    "mistakes": 18,
+    "sources": 31,
+    "harmonic_tables": 3,
+    "waveform_samples": 23,
+    "unverified_notes": 5
+  },
+  "unique_ids": 752,
+  "template_trials_accepted": 5895,
+  "bank_A": 100,
+  "bank_B": 100,
+  "DC_checks": 50,
+  "default_excluded": [
+    "C-ac_3delta",
+    "U-AC3D",
+    "U-PWM-FULL",
+    "U-EXTRA-TABLE",
+    "U-OLD-Q",
+    "U-DCM-RLE"
+  ],
+  "by_chapter": {
+    "DC-DC": 242,
+    "DC-AC": 191,
+    "AC-AC": 40,
+    "General": 12
+  },
+  "formula_mcq_count": 54,
+  "sample_signal_points": 569942
+}

@@ -1,0 +1,2274 @@
+[
+  {
+    "id": "QS-buck-on",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S\": 1}, ideal, CCM, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-buck",
+    "state_id": "S-buck-on",
+    "answer": {
+      "conducting": [
+        "S",
+        "L"
+      ],
+      "values": {
+        "vL": "Vs-V",
+        "vS": "0",
+        "vD_AK": "-(Vs)",
+        "iS": "iL",
+        "iD": "0",
+        "iC": "iL-Io",
+        "iin": "iL"
+      }
+    },
+    "explanation": "P→S→X→L→O→R→0→source→P",
+    "conditions": "ideal, CCM",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-buck-off",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S\": 0}, ideal, CCM, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-buck",
+    "state_id": "S-buck-off",
+    "answer": {
+      "conducting": [
+        "D",
+        "L"
+      ],
+      "values": {
+        "vL": "-V",
+        "vS": "Vs",
+        "vD_AK": "0",
+        "iS": "0",
+        "iD": "iL",
+        "iC": "iL-Io",
+        "iin": "0"
+      }
+    },
+    "explanation": "0→D→X→L→O→R→0",
+    "conditions": "ideal, CCM",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-buck-zero",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S\": 0}, DCM; V=|Vo| nearly constant; no parasitic ringing, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-buck",
+    "state_id": "S-buck-zero",
+    "answer": {
+      "conducting": [],
+      "values": {
+        "iL": "0",
+        "vL": "0",
+        "iS": "0",
+        "iD": "0",
+        "iC": "-Io",
+        "iin": "0",
+        "vS": "Vs-V",
+        "vD_AK": "-V"
+      }
+    },
+    "explanation": "iL=0; capacitor supplies R",
+    "conditions": "DCM; V=|Vo| nearly constant; no parasitic ringing",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-boost-on",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S\": 1}, ideal, CCM, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-boost",
+    "state_id": "S-boost-on",
+    "answer": {
+      "conducting": [
+        "S",
+        "L"
+      ],
+      "values": {
+        "vL": "Vs",
+        "vS": "0",
+        "vD_AK": "-(V)",
+        "iS": "iL",
+        "iD": "0",
+        "iC": "-Io",
+        "iin": "iL"
+      }
+    },
+    "explanation": "P→L→X→S→0→source→P",
+    "conditions": "ideal, CCM",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-boost-off",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S\": 0}, ideal, CCM, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-boost",
+    "state_id": "S-boost-off",
+    "answer": {
+      "conducting": [
+        "D",
+        "L"
+      ],
+      "values": {
+        "vL": "Vs-V",
+        "vS": "V",
+        "vD_AK": "0",
+        "iS": "0",
+        "iD": "iL",
+        "iC": "iL-Io",
+        "iin": "iL"
+      }
+    },
+    "explanation": "P→L→X→D→O→R→0→source→P",
+    "conditions": "ideal, CCM",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-boost-zero",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S\": 0}, DCM; V=|Vo| nearly constant; no parasitic ringing, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-boost",
+    "state_id": "S-boost-zero",
+    "answer": {
+      "conducting": [],
+      "values": {
+        "iL": "0",
+        "vL": "0",
+        "iS": "0",
+        "iD": "0",
+        "iC": "-Io",
+        "iin": "0",
+        "vS": "Vs",
+        "vD_AK": "Vs-V"
+      }
+    },
+    "explanation": "iL=0; capacitor supplies R",
+    "conditions": "DCM; V=|Vo| nearly constant; no parasitic ringing",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-buckboost-on",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S\": 1}, ideal, CCM, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-buckboost",
+    "state_id": "S-buckboost-on",
+    "answer": {
+      "conducting": [
+        "S",
+        "L"
+      ],
+      "values": {
+        "vL": "Vs",
+        "vS": "0",
+        "vD_AK": "-(Vs+V)",
+        "iS": "iL",
+        "iD": "0",
+        "iC": "-Io",
+        "iin": "iL"
+      }
+    },
+    "explanation": "P→S→X→L→0→source→P",
+    "conditions": "ideal, CCM",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-buckboost-off",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S\": 0}, ideal, CCM, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-buckboost",
+    "state_id": "S-buckboost-off",
+    "answer": {
+      "conducting": [
+        "D",
+        "L"
+      ],
+      "values": {
+        "vL": "-V",
+        "vS": "Vs+V",
+        "vD_AK": "0",
+        "iS": "0",
+        "iD": "iL",
+        "iC": "iL-Io",
+        "iin": "0"
+      }
+    },
+    "explanation": "X→L→0→R→O→D→X",
+    "conditions": "ideal, CCM",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-buckboost-zero",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S\": 0}, DCM; V=|Vo| nearly constant; no parasitic ringing, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-buckboost",
+    "state_id": "S-buckboost-zero",
+    "answer": {
+      "conducting": [],
+      "values": {
+        "iL": "0",
+        "vL": "0",
+        "iS": "0",
+        "iD": "0",
+        "iC": "-Io",
+        "iin": "0",
+        "vS": "Vs",
+        "vD_AK": "-V"
+      }
+    },
+    "explanation": "iL=0; capacitor supplies R",
+    "conditions": "DCM; V=|Vo| nearly constant; no parasitic ringing",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_buck-on",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"S1\", i>0; no dead-time, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_buck",
+    "state_id": "S-chopper_buck-on",
+    "answer": {
+      "conducting": [
+        "S1"
+      ],
+      "values": {
+        "uo": "Ud",
+        "vL": "Ud-E-R*i",
+        "i_source": "i"
+      }
+    },
+    "explanation": "P→S1→A→RLE→0",
+    "conditions": "i>0; no dead-time",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_buck-off",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"none\", i>0; no dead-time, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_buck",
+    "state_id": "S-chopper_buck-off",
+    "answer": {
+      "conducting": [
+        "D1"
+      ],
+      "values": {
+        "uo": "0",
+        "vL": "0-E-R*i",
+        "i_source": "0"
+      }
+    },
+    "explanation": "0→D1→A→RLE→0",
+    "conditions": "i>0; no dead-time",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_boost-on",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"S2\", i<0; no dead-time, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_boost",
+    "state_id": "S-chopper_boost-on",
+    "answer": {
+      "conducting": [
+        "S2"
+      ],
+      "values": {
+        "uo": "0",
+        "vL": "0-E-R*i",
+        "i_source": "0"
+      }
+    },
+    "explanation": "0→RLE (reverse)→A→S2→0",
+    "conditions": "i<0; no dead-time",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_boost-off",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"none\", i<0; no dead-time, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_boost",
+    "state_id": "S-chopper_boost-off",
+    "answer": {
+      "conducting": [
+        "D2"
+      ],
+      "values": {
+        "uo": "Ud",
+        "vL": "Ud-E-R*i",
+        "i_source": "i"
+      }
+    },
+    "explanation": "0→RLE (reverse)→A→D2→P→source→0",
+    "conditions": "i<0; no dead-time",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_current-high_pos",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"S1\", i>0; no dead-time, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_current",
+    "state_id": "S-chopper_current-high_pos",
+    "answer": {
+      "conducting": [
+        "S1"
+      ],
+      "values": {
+        "uo": "Ud",
+        "vL": "Ud-E-R*i",
+        "i_source": "i"
+      }
+    },
+    "explanation": "P→S1→A→RLE→0",
+    "conditions": "i>0; no dead-time",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_current-low_pos",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"S2\", i>0; no dead-time, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_current",
+    "state_id": "S-chopper_current-low_pos",
+    "answer": {
+      "conducting": [
+        "D2"
+      ],
+      "values": {
+        "uo": "0",
+        "vL": "0-E-R*i",
+        "i_source": "0"
+      }
+    },
+    "explanation": "0→D2→A→RLE→0",
+    "conditions": "i>0; no dead-time",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_current-high_neg",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"S1\", i<0; no dead-time, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_current",
+    "state_id": "S-chopper_current-high_neg",
+    "answer": {
+      "conducting": [
+        "D1"
+      ],
+      "values": {
+        "uo": "Ud",
+        "vL": "Ud-E-R*i",
+        "i_source": "i"
+      }
+    },
+    "explanation": "0→RLE reverse→A→D1→P→source→0",
+    "conditions": "i<0; no dead-time",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_current-low_neg",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"S2\", i<0; no dead-time, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_current",
+    "state_id": "S-chopper_current-low_neg",
+    "answer": {
+      "conducting": [
+        "S2"
+      ],
+      "values": {
+        "uo": "0",
+        "vL": "0-E-R*i",
+        "i_source": "0"
+      }
+    },
+    "explanation": "0→RLE reverse→A→S2→0",
+    "conditions": "i<0; no dead-time",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_voltage-on",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"S1,S2\", i>0; no dead-time, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_voltage",
+    "state_id": "S-chopper_voltage-on",
+    "answer": {
+      "conducting": [
+        "S1",
+        "S2"
+      ],
+      "values": {
+        "uo": "Ud",
+        "vL": "Ud-E-R*i",
+        "i_source": "i"
+      }
+    },
+    "explanation": "P→S1→A→RLE→B→S2→0",
+    "conditions": "i>0; no dead-time",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_voltage",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_voltage-off",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"none\", i>0; no dead-time, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_voltage",
+    "state_id": "S-chopper_voltage-off",
+    "answer": {
+      "conducting": [
+        "D3",
+        "D4"
+      ],
+      "values": {
+        "uo": "-Ud",
+        "vL": "-Ud-E-R*i",
+        "i_source": "-i"
+      }
+    },
+    "explanation": "0→D4→A→RLE→B→D3→P→source→0",
+    "conditions": "i>0; no dead-time",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_voltage",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_h-10-pos",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 1, \"S4\": 0, \"S3\": 0, \"S2\": 1}, io>0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_h",
+    "state_id": "S-chopper_h-10-pos",
+    "answer": {
+      "conducting": [
+        "S1",
+        "S2"
+      ],
+      "values": {
+        "uo": "1*Ud",
+        "iin": "1*io",
+        "vS1": "0*Ud",
+        "vS4": "1*Ud",
+        "vS3": "1*Ud",
+        "vS2": "0*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "S1—A—tải—B—S2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io>0",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_h-10-neg",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 1, \"S4\": 0, \"S3\": 0, \"S2\": 1}, io<0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_h",
+    "state_id": "S-chopper_h-10-neg",
+    "answer": {
+      "conducting": [
+        "D1",
+        "D2"
+      ],
+      "values": {
+        "uo": "1*Ud",
+        "iin": "1*io",
+        "vS1": "0*Ud",
+        "vS4": "1*Ud",
+        "vS3": "1*Ud",
+        "vS2": "0*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "D1—A—tải—B—D2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io<0",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_h-01-pos",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 0, \"S4\": 1, \"S3\": 1, \"S2\": 0}, io>0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_h",
+    "state_id": "S-chopper_h-01-pos",
+    "answer": {
+      "conducting": [
+        "D4",
+        "D3"
+      ],
+      "values": {
+        "uo": "-1*Ud",
+        "iin": "-1*io",
+        "vS1": "1*Ud",
+        "vS4": "0*Ud",
+        "vS3": "0*Ud",
+        "vS2": "1*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "D4—A—tải—B—D3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io>0",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_h-01-neg",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 0, \"S4\": 1, \"S3\": 1, \"S2\": 0}, io<0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_h",
+    "state_id": "S-chopper_h-01-neg",
+    "answer": {
+      "conducting": [
+        "S4",
+        "S3"
+      ],
+      "values": {
+        "uo": "-1*Ud",
+        "iin": "-1*io",
+        "vS1": "1*Ud",
+        "vS4": "0*Ud",
+        "vS3": "0*Ud",
+        "vS2": "1*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "S4—A—tải—B—S3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io<0",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_h-00-pos",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 0, \"S4\": 1, \"S3\": 0, \"S2\": 1}, io>0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_h",
+    "state_id": "S-chopper_h-00-pos",
+    "answer": {
+      "conducting": [
+        "D4",
+        "S2"
+      ],
+      "values": {
+        "uo": "0*Ud",
+        "iin": "0*io",
+        "vS1": "1*Ud",
+        "vS4": "0*Ud",
+        "vS3": "1*Ud",
+        "vS2": "0*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "D4—A—tải—B—S2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io>0",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_h-00-neg",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 0, \"S4\": 1, \"S3\": 0, \"S2\": 1}, io<0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_h",
+    "state_id": "S-chopper_h-00-neg",
+    "answer": {
+      "conducting": [
+        "S4",
+        "D2"
+      ],
+      "values": {
+        "uo": "0*Ud",
+        "iin": "0*io",
+        "vS1": "1*Ud",
+        "vS4": "0*Ud",
+        "vS3": "1*Ud",
+        "vS2": "0*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "S4—A—tải—B—D2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io<0",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_h-11-pos",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 1, \"S4\": 0, \"S3\": 1, \"S2\": 0}, io>0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_h",
+    "state_id": "S-chopper_h-11-pos",
+    "answer": {
+      "conducting": [
+        "S1",
+        "D3"
+      ],
+      "values": {
+        "uo": "0*Ud",
+        "iin": "0*io",
+        "vS1": "0*Ud",
+        "vS4": "1*Ud",
+        "vS3": "0*Ud",
+        "vS2": "1*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "S1—A—tải—B—D3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io>0",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-chopper_h-11-neg",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 1, \"S4\": 0, \"S3\": 1, \"S2\": 0}, io<0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-chopper_h",
+    "state_id": "S-chopper_h-11-neg",
+    "answer": {
+      "conducting": [
+        "D1",
+        "S3"
+      ],
+      "values": {
+        "uo": "0*Ud",
+        "iin": "0*io",
+        "vS1": "0*Ud",
+        "vS4": "1*Ud",
+        "vS3": "0*Ud",
+        "vS2": "1*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "D1—A—tải—B—S3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io<0",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_h-10-pos",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 1, \"S4\": 0, \"S3\": 0, \"S2\": 1}, io>0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-inv_h",
+    "state_id": "S-inv_h-10-pos",
+    "answer": {
+      "conducting": [
+        "S1",
+        "S2"
+      ],
+      "values": {
+        "uo": "1*Ud",
+        "iin": "1*io",
+        "vS1": "0*Ud",
+        "vS4": "1*Ud",
+        "vS3": "1*Ud",
+        "vS2": "0*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "S1—A—tải—B—S2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io>0",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_h-10-neg",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 1, \"S4\": 0, \"S3\": 0, \"S2\": 1}, io<0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-inv_h",
+    "state_id": "S-inv_h-10-neg",
+    "answer": {
+      "conducting": [
+        "D1",
+        "D2"
+      ],
+      "values": {
+        "uo": "1*Ud",
+        "iin": "1*io",
+        "vS1": "0*Ud",
+        "vS4": "1*Ud",
+        "vS3": "1*Ud",
+        "vS2": "0*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "D1—A—tải—B—D2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io<0",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_h-01-pos",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 0, \"S4\": 1, \"S3\": 1, \"S2\": 0}, io>0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-inv_h",
+    "state_id": "S-inv_h-01-pos",
+    "answer": {
+      "conducting": [
+        "D4",
+        "D3"
+      ],
+      "values": {
+        "uo": "-1*Ud",
+        "iin": "-1*io",
+        "vS1": "1*Ud",
+        "vS4": "0*Ud",
+        "vS3": "0*Ud",
+        "vS2": "1*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "D4—A—tải—B—D3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io>0",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_h-01-neg",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 0, \"S4\": 1, \"S3\": 1, \"S2\": 0}, io<0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-inv_h",
+    "state_id": "S-inv_h-01-neg",
+    "answer": {
+      "conducting": [
+        "S4",
+        "S3"
+      ],
+      "values": {
+        "uo": "-1*Ud",
+        "iin": "-1*io",
+        "vS1": "1*Ud",
+        "vS4": "0*Ud",
+        "vS3": "0*Ud",
+        "vS2": "1*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "S4—A—tải—B—S3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io<0",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_h-00-pos",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 0, \"S4\": 1, \"S3\": 0, \"S2\": 1}, io>0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-inv_h",
+    "state_id": "S-inv_h-00-pos",
+    "answer": {
+      "conducting": [
+        "D4",
+        "S2"
+      ],
+      "values": {
+        "uo": "0*Ud",
+        "iin": "0*io",
+        "vS1": "1*Ud",
+        "vS4": "0*Ud",
+        "vS3": "1*Ud",
+        "vS2": "0*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "D4—A—tải—B—S2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io>0",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_h-00-neg",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 0, \"S4\": 1, \"S3\": 0, \"S2\": 1}, io<0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-inv_h",
+    "state_id": "S-inv_h-00-neg",
+    "answer": {
+      "conducting": [
+        "S4",
+        "D2"
+      ],
+      "values": {
+        "uo": "0*Ud",
+        "iin": "0*io",
+        "vS1": "1*Ud",
+        "vS4": "0*Ud",
+        "vS3": "1*Ud",
+        "vS2": "0*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "S4—A—tải—B—D2 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io<0",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_h-11-pos",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 1, \"S4\": 0, \"S3\": 1, \"S2\": 0}, io>0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-inv_h",
+    "state_id": "S-inv_h-11-pos",
+    "answer": {
+      "conducting": [
+        "S1",
+        "D3"
+      ],
+      "values": {
+        "uo": "0*Ud",
+        "iin": "0*io",
+        "vS1": "0*Ud",
+        "vS4": "1*Ud",
+        "vS3": "0*Ud",
+        "vS2": "1*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "S1—A—tải—B—D3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io>0",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_h-11-neg",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate {\"S1\": 1, \"S4\": 0, \"S3\": 1, \"S2\": 0}, io<0, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-inv_h",
+    "state_id": "S-inv_h-11-neg",
+    "answer": {
+      "conducting": [
+        "D1",
+        "S3"
+      ],
+      "values": {
+        "uo": "0*Ud",
+        "iin": "0*io",
+        "vS1": "0*Ud",
+        "vS4": "1*Ud",
+        "vS3": "0*Ud",
+        "vS2": "1*Ud",
+        "i_devices": "abs(io) only in conducting list"
+      }
+    },
+    "explanation": "D1—A—tải—B—S3 (follow positive i A→B or reverse if negative; same rail freewheel)",
+    "conditions": "io<0",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_half-1",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [1], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_half",
+    "state_id": "S-inv_half-1",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(1-0.5)*Ud"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_half-0",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [0], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_half",
+    "state_id": "S-inv_half-0",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(0-0.5)*Ud"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3y-000",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [0, 0, 0], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3y",
+    "state_id": "S-inv_3y-000",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(0-0.5)*Ud",
+        "uAN": "(0)*Ud/3",
+        "uAB": "0*Ud",
+        "uBN": "(0)*Ud/3",
+        "uCN": "(0)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3y-001",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [0, 0, 1], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3y",
+    "state_id": "S-inv_3y-001",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(0-0.5)*Ud",
+        "uAN": "(-1)*Ud/3",
+        "uAB": "0*Ud",
+        "uBN": "(-1)*Ud/3",
+        "uCN": "(2)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3y-010",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [0, 1, 0], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3y",
+    "state_id": "S-inv_3y-010",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(0-0.5)*Ud",
+        "uAN": "(-1)*Ud/3",
+        "uAB": "-1*Ud",
+        "uBN": "(2)*Ud/3",
+        "uCN": "(-1)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3y-011",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [0, 1, 1], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3y",
+    "state_id": "S-inv_3y-011",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(0-0.5)*Ud",
+        "uAN": "(-2)*Ud/3",
+        "uAB": "-1*Ud",
+        "uBN": "(1)*Ud/3",
+        "uCN": "(1)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3y-100",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [1, 0, 0], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3y",
+    "state_id": "S-inv_3y-100",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(1-0.5)*Ud",
+        "uAN": "(2)*Ud/3",
+        "uAB": "1*Ud",
+        "uBN": "(-1)*Ud/3",
+        "uCN": "(-1)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3y-101",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [1, 0, 1], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3y",
+    "state_id": "S-inv_3y-101",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(1-0.5)*Ud",
+        "uAN": "(1)*Ud/3",
+        "uAB": "1*Ud",
+        "uBN": "(-2)*Ud/3",
+        "uCN": "(1)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3y-110",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [1, 1, 0], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3y",
+    "state_id": "S-inv_3y-110",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(1-0.5)*Ud",
+        "uAN": "(1)*Ud/3",
+        "uAB": "0*Ud",
+        "uBN": "(1)*Ud/3",
+        "uCN": "(-2)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3y-111",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [1, 1, 1], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3y",
+    "state_id": "S-inv_3y-111",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(1-0.5)*Ud",
+        "uAN": "(0)*Ud/3",
+        "uAB": "0*Ud",
+        "uBN": "(0)*Ud/3",
+        "uCN": "(0)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3delta-000",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [0, 0, 0], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3delta",
+    "state_id": "S-inv_3delta-000",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(0-0.5)*Ud",
+        "uAN": "(0)*Ud/3",
+        "uAB": "0*Ud",
+        "uBN": "(0)*Ud/3",
+        "uCN": "(0)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3delta-001",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [0, 0, 1], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3delta",
+    "state_id": "S-inv_3delta-001",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(0-0.5)*Ud",
+        "uAN": "(-1)*Ud/3",
+        "uAB": "0*Ud",
+        "uBN": "(-1)*Ud/3",
+        "uCN": "(2)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3delta-010",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [0, 1, 0], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3delta",
+    "state_id": "S-inv_3delta-010",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(0-0.5)*Ud",
+        "uAN": "(-1)*Ud/3",
+        "uAB": "-1*Ud",
+        "uBN": "(2)*Ud/3",
+        "uCN": "(-1)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3delta-011",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [0, 1, 1], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3delta",
+    "state_id": "S-inv_3delta-011",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(0-0.5)*Ud",
+        "uAN": "(-2)*Ud/3",
+        "uAB": "-1*Ud",
+        "uBN": "(1)*Ud/3",
+        "uCN": "(1)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3delta-100",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [1, 0, 0], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3delta",
+    "state_id": "S-inv_3delta-100",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(1-0.5)*Ud",
+        "uAN": "(2)*Ud/3",
+        "uAB": "1*Ud",
+        "uBN": "(-1)*Ud/3",
+        "uCN": "(-1)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3delta-101",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [1, 0, 1], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3delta",
+    "state_id": "S-inv_3delta-101",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(1-0.5)*Ud",
+        "uAN": "(1)*Ud/3",
+        "uAB": "1*Ud",
+        "uBN": "(-2)*Ud/3",
+        "uCN": "(1)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3delta-110",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [1, 1, 0], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3delta",
+    "state_id": "S-inv_3delta-110",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(1-0.5)*Ud",
+        "uAN": "(1)*Ud/3",
+        "uAB": "0*Ud",
+        "uBN": "(1)*Ud/3",
+        "uCN": "(-2)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-inv_3delta-111",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với các bit trên [1, 1, 1], xác định mức áp từ trạng thái. Nếu biết dấu dòng pha, chọn van thực sự dẫn.",
+    "circuit_id": "C-inv_3delta",
+    "state_id": "S-inv_3delta-111",
+    "answer": {
+      "conducting": [
+        "choose from phase current sign"
+      ],
+      "values": {
+        "uAO": "(1-0.5)*Ud",
+        "uAN": "(0)*Ud/3",
+        "uAB": "0*Ud",
+        "uBN": "(0)*Ud/3",
+        "uCN": "(0)*Ud/3"
+      }
+    },
+    "explanation": "Each leg: upper bit 1 & current leaves pole => upper switch; bit 1 & current enters pole => upper diode; bit 0 & current leaves pole => lower diode; bit 0 & current enters pole => lower switch",
+    "conditions": "ideal complementary gating, current reference leaves pole",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-ac_scr-positive",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"pulse at α and π+α; SCR latches until current zero\", discontinuous symmetrical conduction; beta depends on R,L, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-ac_scr",
+    "state_id": "S-ac_scr-positive",
+    "answer": {
+      "conducting": [
+        "T1"
+      ],
+      "values": {
+        "uo": "Um*sin(theta)",
+        "io": "i(theta)≥0",
+        "vT1": "0"
+      }
+    },
+    "explanation": "source→T1→load (positive) or reverse via T2; open if off",
+    "conditions": "discontinuous symmetrical conduction; beta depends on R,L",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-ac_scr-negative",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"pulse at α and π+α; SCR latches until current zero\", discontinuous symmetrical conduction; beta depends on R,L, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-ac_scr",
+    "state_id": "S-ac_scr-negative",
+    "answer": {
+      "conducting": [
+        "T2"
+      ],
+      "values": {
+        "uo": "Um*sin(theta)",
+        "io": "-i(theta-π)",
+        "vT2": "0"
+      }
+    },
+    "explanation": "source→T1→load (positive) or reverse via T2; open if off",
+    "conditions": "discontinuous symmetrical conduction; beta depends on R,L",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QS-ac_scr-off",
+    "type": "switching_state",
+    "modes": [
+      "switching_state"
+    ],
+    "prompt": "Với trạng thái gate \"pulse at α and π+α; SCR latches until current zero\", discontinuous symmetrical conduction; beta depends on R,L, xác định linh kiện dẫn và các mức áp chính.",
+    "circuit_id": "C-ac_scr",
+    "state_id": "S-ac_scr-off",
+    "answer": {
+      "conducting": [],
+      "values": {
+        "uo": "0",
+        "io": "0",
+        "vT1": "Um*sin(theta)",
+        "vT2": "-Um*sin(theta)"
+      }
+    },
+    "explanation": "source→T1→load (positive) or reverse via T2; open if off",
+    "conditions": "discontinuous symmetrical conduction; beta depends on R,L",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": []
+  }
+]

@@ -1,0 +1,219 @@
+[
+  {
+    "id": "BANK",
+    "title": "EE2021_Ôn tập thi cuối kỳ.pdf",
+    "access": "full extracted questions",
+    "locator": "PDF p.1–15",
+    "url": null
+  },
+  {
+    "id": "CH3",
+    "title": "Chuong-3.pdf",
+    "access": "text extracted",
+    "locator": "PDF page (2 lecture slides/page)",
+    "url": null
+  },
+  {
+    "id": "CH4",
+    "title": "Chuong-4_P1.pdf",
+    "access": "text extracted",
+    "locator": "PDF page (2 slides/page)",
+    "url": null
+  },
+  {
+    "id": "CH5",
+    "title": "Chuong-5.pdf",
+    "access": "text extracted",
+    "locator": "PDF page (2 slides/page)",
+    "url": null
+  },
+  {
+    "id": "P08",
+    "title": "5-PE_DEVICES_Part-3-SCR-GTO-TRIAC-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P10",
+    "title": "7-PE_AC_AC_CONVERTER_INTRODUCTION-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P07",
+    "title": "2-PE_INTRODUCTION-2-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P03",
+    "title": "9-PE_DC_DC-1-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P02",
+    "title": "10-PE_DC_DC-2-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P05",
+    "title": "4-PE_DEVICES_Part-2-MOSFET-IGBT-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P11",
+    "title": "1-PE_INTRODUCTION-1-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P01",
+    "title": "11-PE_DC_DC-3-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P06",
+    "title": "3-PE_DEVICES_Part-1-DIODE-BJT-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P04",
+    "title": "8-PE_DC_DC_INTRODUCTION-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P09",
+    "title": "6-PE_RECTIFIER_INTRODUCTION-SV.pptx",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P18",
+    "title": "Chuong-1_P2.pdf",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P17",
+    "title": "Chuong-1_P1.pdf",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P16",
+    "title": "Chuong-2_P1.pdf",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "P15",
+    "title": "Chuong-2_P2.pdf",
+    "access": "all text extracted; graphical objects not exhaustively inspected",
+    "locator": "slide number or PDF page",
+    "url": null
+  },
+  {
+    "id": "INV1",
+    "title": "Day 12-13 Single Phase Inverter Updated.pdf",
+    "access": "Drive full readable text",
+    "locator": "section titles; Drive extraction has no page boundaries",
+    "url": "https://drive.google.com/file/d/16eAoDxemnqdV1gpK6wVB37Virrv7w0Ar/view"
+  },
+  {
+    "id": "INV3",
+    "title": "Day 14 -15 Bo nghich luu 3f New.pdf",
+    "access": "Drive full readable text",
+    "locator": "section titles; Drive extraction has no page boundaries",
+    "url": "https://drive.google.com/file/d/1fO73YsmEVqag-7Zmw3KgtYT8vEYBjGxM/view"
+  },
+  {
+    "id": "INVEX",
+    "title": "BÀI-TẬP-CHƯƠNG-4_CSDTCS.pdf",
+    "access": "Drive extracted text",
+    "locator": "page numbers in Drive text",
+    "url": "https://drive.google.com/file/d/1NuhH9POO81liTjq3RzodCbobjLNyqMv-/view"
+  },
+  {
+    "id": "INVEX2",
+    "title": "5. Chuong 5- Bo Nghich luu.pdf",
+    "access": "Drive text; legacy Vietnamese encoding",
+    "locator": "question numbers",
+    "url": "https://drive.google.com/file/d/1GP_zm2WfZnZU0Pm1ww9y1ImlgkdO95C8/view"
+  },
+  {
+    "id": "INVANS",
+    "title": "Bai-giai-Bai-tap-Chuong-4.pdf",
+    "access": "UNAVAILABLE: Drive returned no readable text",
+    "locator": "unknown",
+    "url": "https://drive.google.com/file/d/1O_izOPKirDoaqT-AerehUXk-07rRY1Om/view"
+  },
+  {
+    "id": "EX241",
+    "title": "HK241 Cuoi ky-Chinh quy-29-12-2024.pdf",
+    "access": "local text; diagrams in conversation + selected figures",
+    "locator": "PDF pp.1–7",
+    "url": null
+  },
+  {
+    "id": "EX221",
+    "title": "HK221 Cuoi ky-Chinh quy-29-12-2022_Dap an (2).pdf",
+    "access": "Drive readable text",
+    "locator": "answer pp.1–3",
+    "url": "https://drive.google.com/file/d/1uw_pBQi8vQpkdF4X_n8ynwPqTW3PSVXM/view"
+  },
+  {
+    "id": "REFEX",
+    "title": "De thi DT tham khao.pdf",
+    "access": "Drive text; cao học, not EE2021 frequency evidence",
+    "locator": "question numbers",
+    "url": "https://drive.google.com/file/d/1zPVu4ihiWXEAYe_VCBf3H1SmJGCPwPxV/view"
+  },
+  {
+    "id": "ISO",
+    "title": "Chương 3 Phần 3 - Bộ Nguồn Đóng Ngắt Kiểu Cách Ly 74-94.pdf",
+    "access": "local PDF text extracted",
+    "locator": "printed slide numbers",
+    "url": null
+  },
+  {
+    "id": "TABLE3",
+    "title": "image(20261219-142940).webp",
+    "access": "visually read screenshot",
+    "locator": "slide 68, Bảng 4.3",
+    "url": null
+  },
+  {
+    "id": "TRANS",
+    "title": "Transcript giảng viên ôn tập",
+    "access": "user supplied transcript, not probability data",
+    "locator": "0:00–4:36",
+    "url": null
+  },
+  {
+    "id": "CHAT",
+    "title": "Lịch sử luyện tập trong conversation CSDTCS",
+    "access": "user supplied/current conversation; no access guarantee to every prior chat",
+    "locator": "visible messages",
+    "url": null
+  }
+]

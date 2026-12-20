@@ -1,0 +1,3983 @@
+[
+  {
+    "id": "QF-avg",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Trị trung bình — tuần hoàn, T là chu kỳ đang xét. Viết công thức.",
+    "answer": "\\bar x=\\frac1T\\int_0^T x(t)dt",
+    "explanation": "Diện tích có dấu chia T.",
+    "formula_id": "F-avg",
+    "options": [],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P07",
+        "locator": "đại lượng trung bình"
+      }
+    ],
+    "mistake_ids": [
+      "M-time"
+    ]
+  },
+  {
+    "id": "QF-rms",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "RMS toàn phần — tuần hoàn. Viết công thức.",
+    "answer": "X=\\sqrt{\\frac1T\\int_0^T x^2(t)dt}",
+    "explanation": "Bình phương trước tích phân; không bỏ phần âm.",
+    "formula_id": "F-rms",
+    "options": [
+      "X=\\sqrt{\\frac1T\\int_0^T x^2(t)dt}",
+      "\\frac1T\\int x dt",
+      "\\hat X/\\sqrt2",
+      "\\sqrt{\\bar x}"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P07",
+        "locator": "đại lượng hiệu dụng"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms",
+      "M-time"
+    ]
+  },
+  {
+    "id": "QF-piece",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "RMS theo các mức hằng — mỗi mức Xk chiếm dk=T_k/T; tổng dk=1. Viết công thức.",
+    "answer": "X=\\sqrt{\\sum_k d_k X_k^2}",
+    "explanation": "Tính từ thời lượng thực, không nhân duty tuyến tính.",
+    "formula_id": "F-piece",
+    "options": [],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P07",
+        "locator": "đại lượng hiệu dụng"
+      }
+    ],
+    "mistake_ids": [
+      "M-duty",
+      "M-time"
+    ]
+  },
+  {
+    "id": "QF-sine",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "RMS của một sin — một hài hình sin. Viết công thức.",
+    "answer": "X_n=\\hat X_n/\\sqrt2",
+    "explanation": "Không dùng cho tổng sóng vuông/PWM.",
+    "formula_id": "F-sine",
+    "options": [],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–8"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-parseval",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Tổng RMS của các hài — Fourier với Xn RMS. Viết công thức.",
+    "answer": "X^2=X_0^2+\\sum_{n\\ge1}X_n^2",
+    "explanation": "Hài trực giao; không cộng RMS trực tiếp.",
+    "formula_id": "F-parseval",
+    "options": [],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P07",
+        "locator": "Fourier"
+      },
+      {
+        "source_id": "CH4",
+        "locator": "p.3–8"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-fourier",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Biên độ Fourier bậc n — n≥1. Viết công thức.",
+    "answer": "\\hat X_n=\\sqrt{a_n^2+b_n^2},\\quad (a_n,b_n)=\\frac2T\\int_0^T x(t)(\\cos n\\omega t,\\sin n\\omega t)dt",
+    "explanation": "Chia sqrt2 để ra RMS riêng hài.",
+    "formula_id": "F-fourier",
+    "options": [],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–8"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-thd",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "THD (không DC) — X1>0. Viết công thức.",
+    "answer": "\\mathrm{THD}_x=\\frac{\\sqrt{\\sum_{n\\ge2}X_n^2}}{X_1}",
+    "explanation": "Nếu X0=0, dùng sqrt(X²−X1²)/X1.",
+    "formula_id": "F-thd",
+    "options": [
+      "\\mathrm{THD}_x=\\frac{\\sqrt{\\sum_{n\\ge2}X_n^2}}{X_1}",
+      "\\mathrm{THD}=X_{rms}/X_1",
+      "\\mathrm{THD}=\\sum_{h\\ge2}X_h/X_1",
+      "\\mathrm{THD}=(X_{rms}-X_1)/X_1"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "A081–082"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-rlz",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Trở kháng và góc pha hài n tải RL — R>0; ω=2πf1. Viết công thức.",
+    "answer": "|Z_n|=\\sqrt{R^2+(n\\omega L)^2},\\quad \\varphi_n=\\tan^{-1}(n\\omega L/R)",
+    "explanation": "Mỗi bậc có cảm kháng khác nhau.",
+    "formula_id": "F-rlz",
+    "options": [],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-Z"
+    ]
+  },
+  {
+    "id": "QF-rli",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Dòng RMS hài n — U_n RMS và cùng nhánh tải. Viết công thức.",
+    "answer": "I_n=U_n/\\sqrt{R^2+(n\\omega L)^2}",
+    "explanation": "Dùng áp pha nếu R,L của mỗi pha Y.",
+    "formula_id": "F-rli",
+    "options": [
+      "I_n=U_n/\\sqrt{R^2+(n\\omega L)^2}",
+      "I_n=U_n/(R+n\\omega L)",
+      "I_n=U_n/\\sqrt{R^2+(\\omega L)^2}",
+      "I_n=\\sqrt2 U_n/|Z_n|"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-Z",
+      "M-line"
+    ]
+  },
+  {
+    "id": "QF-prl",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Công suất tải RL toàn phần — k=1 cho 1 pha, k=3 cho 3 pha cân bằng; không E. Viết công thức.",
+    "answer": "P=kR I_{\\rm rms}^2=kR\\left(I_0^2+\\sum I_n^2\\right)",
+    "explanation": "L lý tưởng không tiêu thụ P trung bình.",
+    "formula_id": "F-prl",
+    "options": [
+      "P=kR I_{\\rm rms}^2=kR\\left(I_0^2+\\sum I_n^2\\right)",
+      "P=kUI",
+      "P=RI_1",
+      "P=kI^2|Z_1|"
+    ],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-power",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-pqs1",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "P Q S thành phần cơ bản — k=1 hoặc 3; dùng RMS pha; RL. Viết công thức.",
+    "answer": "P_1=kU_1I_1\\cos\\varphi_1=kRI_1^2,\\quad Q_1=kU_1I_1\\sin\\varphi_1=k\\omega LI_1^2,\\quad S_1=kU_1I_1",
+    "explanation": "Không gán sqrt(S²−P²) cho Q1 nếu méo.",
+    "formula_id": "F-pqs1",
+    "options": [],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-power",
+      "M-line"
+    ]
+  },
+  {
+    "id": "QF-pf",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Hệ số công suất tổng — k=1 hoặc 3 cân bằng; U,I pha tương ứng. Viết công thức.",
+    "answer": "PF=P/S,\\quad S=kU_{\\rm rms}I_{\\rm rms}",
+    "explanation": "PF không luôn bằng cosφ1; công suất biểu kiến ba pha từ áp dây chỉ khi quan hệ RMS dây/pha phù hợp.",
+    "formula_id": "F-pf",
+    "options": [],
+    "chapter": "General",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P07",
+        "locator": "power"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "A087"
+      }
+    ],
+    "mistake_ids": [
+      "M-power",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-voltsec",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Cân bằng volt-second — xác lập tuần hoàn, vL hằng mỗi trạng thái hoặc dùng tích phân. Viết công thức.",
+    "answer": "\\sum_k v_{L,k}d_k=0",
+    "explanation": "LΔiL cả chu kỳ bằng 0.",
+    "formula_id": "F-voltsec",
+    "options": [
+      "\\sum_k v_{L,k}d_k=0",
+      "\\sum_k i_{L,k}d_k=0",
+      "\\sum_k |v_{L,k}|d_k=0",
+      "\\sum_k v_{L,k}=0"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "A008"
+      },
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QF-charge",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Cân bằng điện tích tụ — xác lập tuần hoàn. Viết công thức.",
+    "answer": "\\int_0^{T_s}i_Cdt=0",
+    "explanation": "CΔvC cả chu kỳ =0.",
+    "formula_id": "F-charge",
+    "options": [
+      "\\int_0^{T_s}i_Cdt=0",
+      "\\int_0^{T_s}v_Cdt=0",
+      "\\int_0^{T_s}|i_C|dt=0",
+      "i_C(t)=0\\ \\forall t"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "A009"
+      },
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-ripple",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Liên hệ gợn dòng và hai biên — sóng tam giác xác lập CCM. Viết công thức.",
+    "answer": "\\Delta i_L=i_{\\max}-i_{\\min},\\quad i_{\\max,\\min}=I_L\\pm\\Delta i_L/2",
+    "explanation": "Chỉ cộng/trừ nửa gợn.",
+    "formula_id": "F-ripple",
+    "options": [
+      "\\Delta i_L=i_{\\max}-i_{\\min},\\quad i_{\\max,\\min}=I_L\\pm\\Delta i_L/2",
+      "i_{\\max,\\min}=I_L\\pm\\Delta i_L",
+      "i_{\\max,\\min}=\\Delta i_L\\pm I_L/2"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "EX241",
+        "locator": "Q1"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "A024"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "QF-tri",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "RMS dòng tam giác có offset — tam giác tuyến tính hai đoạn, một Ts. Viết công thức.",
+    "answer": "I_{L,rms}=\\sqrt{I_L^2+\\Delta i_L^2/12}",
+    "explanation": "Phương sai tam giác = Δ²/12.",
+    "formula_id": "F-tri",
+    "options": [
+      "I_{L,rms}=\\sqrt{I_L^2+\\Delta i_L^2/12}",
+      "I_{L,rms}=I_L+\\Delta i_L/\\sqrt{12}",
+      "I_{L,rms}=\\sqrt{I_L^2+\\Delta i_L^2/4}",
+      "I_{L,rms}=I_L/\\sqrt2"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "B001–045"
+      }
+    ],
+    "mistake_ids": [
+      "M-duty",
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "QF-sw-rms",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "RMS khóa dẫn đoạn tăng của tam giác CCM — khóa mang iL trong DTs, bằng 0 phần còn lại. Viết công thức.",
+    "answer": "I_{S,rms}=\\sqrt{D}\\sqrt{I_L^2+\\Delta i_L^2/12}",
+    "explanation": "RMS tính cả Ts; trung bình D IL.",
+    "formula_id": "F-sw-rms",
+    "options": [
+      "I_{S,rms}=\\sqrt{D}\\sqrt{I_L^2+\\Delta i_L^2/12}",
+      "DI_{L,rms}",
+      "\\sqrt{1-D}I_{L,rms}",
+      "I_L"
+    ],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-duty",
+      "M-current"
+    ]
+  },
+  {
+    "id": "QF-di-rms",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "RMS diode dẫn đoạn giảm của tam giác CCM — diode mang iL trong (1−D)Ts. Viết công thức.",
+    "answer": "I_{D,rms}=\\sqrt{1-D}\\sqrt{I_L^2+\\Delta i_L^2/12}",
+    "explanation": "Trung bình (1−D)IL, RMS căn duty.",
+    "formula_id": "F-di-rms",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-duty"
+    ]
+  },
+  {
+    "id": "QF-pdc",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Công suất DC lý tưởng — tải DC gần phẳng; V,Io dùng độ lớn thụ động. Viết công thức.",
+    "answer": "P_o=V I_o=V_s I_{in}",
+    "explanation": "Không nhầm dòng trung bình nguồn với dòng khóa.",
+    "formula_id": "F-pdc",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QF-buck-gain",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện áp ra buck — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "V_o=DV_s",
+    "explanation": "ON: nguồn→S→L→tải; OFF: D tự do; lấy trung bình vL=0.",
+    "formula_id": "F-buck-gain",
+    "options": [
+      "V_o=DV_s",
+      "V_o=V_s/(1-D)",
+      "V_o=-V_sD/(1-D)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QF-buck-il",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Dòng L trung bình buck — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "I_L=I_o",
+    "explanation": "Cân bằng điện tích; Io là độ lớn.",
+    "formula_id": "F-buck-il",
+    "options": [
+      "I_L=I_o",
+      "I_L=DI_o",
+      "I_L=(1-D)I_o"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "QF-buck-in",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Dòng nguồn và dòng khóa buck — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "I_{in}=I_S=DI_L,\\ I_D=(1-D)I_L",
+    "explanation": "ON: nguồn→S→L→tải; OFF: D tự do.",
+    "formula_id": "F-buck-in",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty"
+    ]
+  },
+  {
+    "id": "QF-buck-rip",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Gợn dòng buck — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "\\Delta i_L=V_sD(1-D)/(Lf_s)",
+    "explanation": "ΔiL=vL,on D/(Lfs).",
+    "formula_id": "F-buck-rip",
+    "options": [
+      "\\Delta i_L=V_sD(1-D)/(Lf_s)",
+      "\\Delta i_L=V_sD/(Lf_s)",
+      "\\Delta i_L=V_s/(Lf_s)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple",
+      "M-top"
+    ]
+  },
+  {
+    "id": "QF-buck-vr",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Gợn áp đỉnh–đỉnh buck — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; bỏ ESR. Viết công thức.",
+    "answer": "\\Delta V_o\\approx \\Delta i_L/(8Cf_s)",
+    "explanation": "Từ ΔQ=CΔV; công thức Boost/BB dùng gần đúng tải được tụ nuôi lúc ON.",
+    "formula_id": "F-buck-vr",
+    "options": [
+      "\\Delta V_o\\approx \\Delta i_L/(8Cf_s)",
+      "\\Delta V_o\\approx I_oD/(Cf_s)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "QF-buck-crit",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện trở tới hạn buck — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên IL=ΔiL/2. Viết công thức.",
+    "answer": "R_{crit}=2Lf_s/(1-D)",
+    "explanation": "R<Rcrit CCM; R>Rcrit DCM (D,Vs,L,fs cố định).",
+    "formula_id": "F-buck-crit",
+    "options": [
+      "R_{crit}=2Lf_s/(1-D)",
+      "R_{crit}=2Lf_s/[D(1-D)^2]",
+      "R_{crit}=2Lf_s/(1-D)^2",
+      "R_{crit}=Lf_s"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QF-buck-lcrit",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện cảm tới hạn buck — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên CCM/DCM. Viết công thức.",
+    "answer": "L_{crit}=R(1-D)/(2f_s)",
+    "explanation": "L>Lcrit CCM; Rcrit không áp cho chopper RLE.",
+    "formula_id": "F-buck-lcrit",
+    "options": [
+      "L_{crit}=R(1-D)/(2f_s)",
+      "L_{crit}=RD(1-D)^2/(2f_s)",
+      "L_{crit}=R(1-D)^2/(2f_s)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QF-buck-stress",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện áp khóa cực đại, diode ngược cực đại buck — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "V_{S,off}=V_{D,reverse}=V_s",
+    "explanation": "Diode vAK khi khóa = −Vreverse; không phải vAK dương.",
+    "formula_id": "F-buck-stress",
+    "options": [
+      "V_{S,off}=V_{D,reverse}=V_s",
+      "V_{S,off}=V_{D,reverse}=V_o",
+      "V_{S,off}=V_{D,reverse}=V_s+|V_o|"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-sign",
+      "M-top"
+    ]
+  },
+  {
+    "id": "QF-buck-ic",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Dòng tụ buck — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "i_C=i_L-I_o",
+    "explanation": "Dòng nạp tụ theo KCL. BB dùng cực dương tụ phía mass.",
+    "formula_id": "F-buck-ic",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "QF-buck-dcm",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Hệ số truyền đạt DCM buck — lý tưởng DCM tải R, K=2Lf_s/R; có khoảng iL=0. Viết công thức.",
+    "answer": "M=2/(1+\\sqrt{1+4K/D^2})",
+    "explanation": "Tích phân tam giác dòng + cân bằng tụ. Không áp cho CCM; dấu BB âm.",
+    "formula_id": "F-buck-dcm",
+    "options": [
+      "M=2/(1+\\sqrt{1+4K/D^2})",
+      "M=(1+\\sqrt{1+4D^2/K})/2",
+      "|M|=D/\\sqrt K"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.23–26"
+      },
+      {
+        "source_id": "P02",
+        "locator": "slides 7–28"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QF-boost-gain",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện áp ra boost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "V_o=V_s/(1-D)",
+    "explanation": "ON: nguồn→L→S; OFF: nguồn→L→D→tải; lấy trung bình vL=0.",
+    "formula_id": "F-boost-gain",
+    "options": [
+      "V_o=V_s/(1-D)",
+      "V_o=DV_s",
+      "V_o=-V_sD/(1-D)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QF-boost-il",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Dòng L trung bình boost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "I_L=I_o/(1-D)",
+    "explanation": "Cân bằng điện tích; Io là độ lớn.",
+    "formula_id": "F-boost-il",
+    "options": [
+      "I_L=I_o/(1-D)",
+      "I_L=DI_o",
+      "I_L=(1-D)I_o"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "QF-boost-in",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Dòng nguồn và dòng khóa boost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "I_{in}=I_L,\\ I_S=DI_L,\\ I_D=(1-D)I_L",
+    "explanation": "ON: nguồn→L→S; OFF: nguồn→L→D→tải.",
+    "formula_id": "F-boost-in",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty"
+    ]
+  },
+  {
+    "id": "QF-boost-rip",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Gợn dòng boost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "\\Delta i_L=V_sD/(Lf_s)",
+    "explanation": "ΔiL=vL,on D/(Lfs).",
+    "formula_id": "F-boost-rip",
+    "options": [
+      "\\Delta i_L=V_sD/(Lf_s)",
+      "\\Delta i_L=V_sD(1-D)/(Lf_s)",
+      "\\Delta i_L=V_s/(Lf_s)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple",
+      "M-top"
+    ]
+  },
+  {
+    "id": "QF-boost-vr",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Gợn áp đỉnh–đỉnh boost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; bỏ ESR. Viết công thức.",
+    "answer": "\\Delta V_o\\approx I_oD/(Cf_s)",
+    "explanation": "Từ ΔQ=CΔV; công thức Boost/BB dùng gần đúng tải được tụ nuôi lúc ON.",
+    "formula_id": "F-boost-vr",
+    "options": [
+      "\\Delta V_o\\approx I_oD/(Cf_s)",
+      "\\Delta V_o\\approx \\Delta i_L/(8Cf_s)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "QF-boost-crit",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện trở tới hạn boost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên IL=ΔiL/2. Viết công thức.",
+    "answer": "R_{crit}=2Lf_s/[D(1-D)^2]",
+    "explanation": "R<Rcrit CCM; R>Rcrit DCM (D,Vs,L,fs cố định).",
+    "formula_id": "F-boost-crit",
+    "options": [
+      "R_{crit}=2Lf_s/[D(1-D)^2]",
+      "R_{crit}=2Lf_s/(1-D)",
+      "R_{crit}=2Lf_s/(1-D)^2",
+      "R_{crit}=Lf_s"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QF-boost-lcrit",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện cảm tới hạn boost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên CCM/DCM. Viết công thức.",
+    "answer": "L_{crit}=RD(1-D)^2/(2f_s)",
+    "explanation": "L>Lcrit CCM; Rcrit không áp cho chopper RLE.",
+    "formula_id": "F-boost-lcrit",
+    "options": [
+      "L_{crit}=RD(1-D)^2/(2f_s)",
+      "L_{crit}=R(1-D)/(2f_s)",
+      "L_{crit}=R(1-D)^2/(2f_s)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QF-boost-stress",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện áp khóa cực đại, diode ngược cực đại boost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "V_{S,off}=V_{D,reverse}=V_o",
+    "explanation": "Diode vAK khi khóa = −Vreverse; không phải vAK dương.",
+    "formula_id": "F-boost-stress",
+    "options": [
+      "V_{S,off}=V_{D,reverse}=V_o",
+      "V_{S,off}=V_{D,reverse}=V_s",
+      "V_{S,off}=V_{D,reverse}=V_s+|V_o|"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-sign",
+      "M-top"
+    ]
+  },
+  {
+    "id": "QF-boost-ic",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Dòng tụ boost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "i_C=-I_o\\;(ON),\\quad i_L-I_o\\;(OFF)",
+    "explanation": "Dòng nạp tụ theo KCL. BB dùng cực dương tụ phía mass.",
+    "formula_id": "F-boost-ic",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "QF-boost-dcm",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Hệ số truyền đạt DCM boost — lý tưởng DCM tải R, K=2Lf_s/R; có khoảng iL=0. Viết công thức.",
+    "answer": "M=(1+\\sqrt{1+4D^2/K})/2",
+    "explanation": "Tích phân tam giác dòng + cân bằng tụ. Không áp cho CCM; dấu BB âm.",
+    "formula_id": "F-boost-dcm",
+    "options": [
+      "M=(1+\\sqrt{1+4D^2/K})/2",
+      "M=2/(1+\\sqrt{1+4K/D^2})",
+      "|M|=D/\\sqrt K"
+    ],
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.27–30"
+      },
+      {
+        "source_id": "P01",
+        "locator": "slides 8–36 (Boost and following topics)"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QF-buckboost-gain",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện áp ra buckboost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "V_o=-V_sD/(1-D)",
+    "explanation": "ON: nguồn→S→L; OFF: L→D→tải đảo cực; lấy trung bình vL=0.",
+    "formula_id": "F-buckboost-gain",
+    "options": [
+      "V_o=-V_sD/(1-D)",
+      "V_o=DV_s",
+      "V_o=V_s/(1-D)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QF-buckboost-il",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Dòng L trung bình buckboost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "I_L=I_o/(1-D)",
+    "explanation": "Cân bằng điện tích; Io là độ lớn.",
+    "formula_id": "F-buckboost-il",
+    "options": [
+      "I_L=I_o/(1-D)",
+      "I_L=DI_o",
+      "I_L=(1-D)I_o"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "QF-buckboost-in",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Dòng nguồn và dòng khóa buckboost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "I_{in}=I_S=DI_L,\\ I_D=(1-D)I_L",
+    "explanation": "ON: nguồn→S→L; OFF: L→D→tải đảo cực.",
+    "formula_id": "F-buckboost-in",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-duty"
+    ]
+  },
+  {
+    "id": "QF-buckboost-rip",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Gợn dòng buckboost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "\\Delta i_L=V_sD/(Lf_s)",
+    "explanation": "ΔiL=vL,on D/(Lfs).",
+    "formula_id": "F-buckboost-rip",
+    "options": [
+      "\\Delta i_L=V_sD/(Lf_s)",
+      "\\Delta i_L=V_sD(1-D)/(Lf_s)",
+      "\\Delta i_L=V_s/(Lf_s)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple",
+      "M-top"
+    ]
+  },
+  {
+    "id": "QF-buckboost-vr",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Gợn áp đỉnh–đỉnh buckboost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; bỏ ESR. Viết công thức.",
+    "answer": "\\Delta V_o\\approx I_oD/(Cf_s)",
+    "explanation": "Từ ΔQ=CΔV; công thức Boost/BB dùng gần đúng tải được tụ nuôi lúc ON.",
+    "formula_id": "F-buckboost-vr",
+    "options": [
+      "\\Delta V_o\\approx I_oD/(Cf_s)",
+      "\\Delta V_o\\approx \\Delta i_L/(8Cf_s)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "QF-buckboost-crit",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện trở tới hạn buckboost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên IL=ΔiL/2. Viết công thức.",
+    "answer": "R_{crit}=2Lf_s/(1-D)^2",
+    "explanation": "R<Rcrit CCM; R>Rcrit DCM (D,Vs,L,fs cố định).",
+    "formula_id": "F-buckboost-crit",
+    "options": [
+      "R_{crit}=2Lf_s/(1-D)^2",
+      "R_{crit}=2Lf_s/(1-D)",
+      "R_{crit}=2Lf_s/[D(1-D)^2]",
+      "R_{crit}=Lf_s"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QF-buckboost-lcrit",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện cảm tới hạn buckboost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R; biên CCM/DCM. Viết công thức.",
+    "answer": "L_{crit}=R(1-D)^2/(2f_s)",
+    "explanation": "L>Lcrit CCM; Rcrit không áp cho chopper RLE.",
+    "formula_id": "F-buckboost-lcrit",
+    "options": [
+      "L_{crit}=R(1-D)^2/(2f_s)",
+      "L_{crit}=R(1-D)/(2f_s)",
+      "L_{crit}=RD(1-D)^2/(2f_s)"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QF-buckboost-stress",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện áp khóa cực đại, diode ngược cực đại buckboost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "V_{S,off}=V_{D,reverse}=V_s+|V_o|",
+    "explanation": "Diode vAK khi khóa = −Vreverse; không phải vAK dương.",
+    "formula_id": "F-buckboost-stress",
+    "options": [
+      "V_{S,off}=V_{D,reverse}=V_s+|V_o|",
+      "V_{S,off}=V_{D,reverse}=V_s",
+      "V_{S,off}=V_{D,reverse}=V_o"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-sign",
+      "M-top"
+    ]
+  },
+  {
+    "id": "QF-buckboost-ic",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Dòng tụ buckboost — lý tưởng, CCM, tải R, gợn áp nhỏ; V=|Vo|, Io=V/R. Viết công thức.",
+    "answer": "i_C=-I_o\\;(ON),\\quad i_L-I_o\\;(OFF)",
+    "explanation": "Dòng nạp tụ theo KCL. BB dùng cực dương tụ phía mass.",
+    "formula_id": "F-buckboost-ic",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "QF-buckboost-dcm",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Hệ số truyền đạt DCM buckboost — lý tưởng DCM tải R, K=2Lf_s/R; có khoảng iL=0. Viết công thức.",
+    "answer": "|M|=D/\\sqrt K",
+    "explanation": "Tích phân tam giác dòng + cân bằng tụ. Không áp cho CCM; dấu BB âm.",
+    "formula_id": "F-buckboost-dcm",
+    "options": [
+      "|M|=D/\\sqrt K",
+      "M=2/(1+\\sqrt{1+4K/D^2})",
+      "M=(1+\\sqrt{1+4D^2/K})/2"
+    ],
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.31–33"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QF-esr",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Gợn áp ESR — tụ nối tiếp ESR, quy ước dòng đi vào cực dương. Viết công thức.",
+    "answer": "v_o=v_C+R_{ESR}i_C,\\quad \\Delta v_{ESR}=R_{ESR}\\Delta i_C",
+    "explanation": "Đỉnh-đỉnh tổng không nhất thiết bằng tổng hai đỉnh-đỉnh; buck ΔiC≈ΔiL.",
+    "formula_id": "F-esr",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "BANK",
+        "locator": "A023"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-chopavg",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện áp/dòng trung bình chopper giảm áp — RLE dòng liên tục dương; freewheel diode; E cùng quy ước uo. Viết công thức.",
+    "answer": "U_o=DU_d,\\quad I_o=(DU_d-E)/R",
+    "explanation": "Cân bằng vL. Nếu I âm thì mạch một góc không cho dòng âm.",
+    "formula_id": "F-chopavg",
+    "options": [
+      "U_o=DU_d,\\quad I_o=(DU_d-E)/R",
+      "U_o=U_d/(1-D),\\ I_o=U_o/R",
+      "U_o=(2D-1)U_d,\\ I_o=(U_o-E)/R"
+    ],
+    "chapter": "DC-DC",
+    "topology": "chopper_buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QF-choprev",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Chopper đảo dòng — half bridge bổ sung, RLE, i có thể đổi dấu. Viết công thức.",
+    "answer": "U_o=DU_d,\\quad I_o=(DU_d-E)/R",
+    "explanation": "I>0 QI; I<0 QII; power UoIo.",
+    "formula_id": "F-choprev",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_current",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-quadrant",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QF-hchop",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Chopper toàn cầu bipolar — cặp chéo luân phiên, RLE xác lập. Viết công thức.",
+    "answer": "U_o=(2D-1)U_d,\\quad I_o=[(2D-1)U_d-E]/R",
+    "explanation": "+Ud trong D Ts; −Ud còn lại.",
+    "formula_id": "F-hchop",
+    "options": [
+      "U_o=(2D-1)U_d,\\quad I_o=[(2D-1)U_d-E]/R",
+      "U_o=DU_d",
+      "U_o=U_d/(1-D)",
+      "U_o=(1-2D)U_d"
+    ],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      },
+      {
+        "source_id": "EX221",
+        "locator": "Q2"
+      }
+    ],
+    "mistake_ids": [
+      "M-quadrant",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QF-chopL",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Gợn dòng xấp xỉ chopper hai mức — dòng gần phẳng, v_o luân phiên U+ và U−; RLE. Viết công thức.",
+    "answer": "\\Delta i\\approx (U_+-U_-)D(1-D)/(Lf_s)",
+    "explanation": "Buck U+=Ud,U−=0; bipolar U−=−Ud nên hệ số 2.",
+    "formula_id": "F-chopL",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "QF-exp",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Dòng RL/RLE chính xác một trạng thái — u và E hằng; R>0. Viết công thức.",
+    "answer": "i(t)=\\frac{u-E}{R}+[i(t_0)-\\frac{u-E}{R}]e^{-(t-t_0)R/L}",
+    "explanation": "Giải Ldi/dt=u−E−Ri; nếu diode chặn thì cắt tại i=0.",
+    "formula_id": "F-exp",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-quadrant",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Chiều công suất và góc phần tư — u,i thụ động tại tải; với RLE chính xác P=RI_rms²+EI_o. Viết công thức.",
+    "answer": "P_o=\\overline{u_oi_o}\\approx U_oI_o",
+    "explanation": "QI (+,+), QII (+,−), QIII (−,−), QIV (−,+).",
+    "formula_id": "F-quadrant",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-quadrant",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QF-half-square",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Bán cầu sóng vuông: điện áp hài n và RMS tổng — n lẻ; n chẵn=0; ±Ud/2. Viết công thức.",
+    "answer": "U_{n,rms}=\\frac{\\sqrt2U_d}{n\\pi},\\quad U_{rms}=U_d/2",
+    "explanation": "Fourier đối xứng nửa chu kỳ.",
+    "formula_id": "F-half-square",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-h-square",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Cầu H sóng vuông bipolar: hài n và RMS tổng — n lẻ; n chẵn=0; ±Ud. Viết công thức.",
+    "answer": "U_{n,rms}=\\frac{2\\sqrt2U_d}{n\\pi},\\quad U_{rms}=U_d",
+    "explanation": "Gấp 2 bán cầu.",
+    "formula_id": "F-h-square",
+    "options": [
+      "U_{n,rms}=\\frac{2\\sqrt2U_d}{n\\pi},\\quad U_{rms}=U_d",
+      "U_{1,rms}=\\sqrt2U_d/\\pi",
+      "U_{1,rms}=U_d/\\sqrt2"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-six-phase",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Six-step điện áp pha hài n, RMS tổng — Y cân bằng N cô lập, n=6k±1 dương; hài chẵn và triplen =0; 180° conduction. Viết công thức.",
+    "answer": "U_{AN,n}=\\frac{\\sqrt2U_d}{n\\pi},\\quad U_{AN,rms}=\\frac{\\sqrt2}{3}U_d",
+    "explanation": "Hai mức ±Ud/3 và ±2Ud/3; tích phân 6 khoảng.",
+    "formula_id": "F-six-phase",
+    "options": [
+      "U_{AN,n}=\\frac{\\sqrt2U_d}{n\\pi},\\quad U_{AN,rms}=\\frac{\\sqrt2}{3}U_d",
+      "U_{AN,1}=2\\sqrt2U_d/\\pi,\\ U_{AN,rms}=U_d",
+      "U_{AN,1}=\\sqrt6U_d/\\pi,\\ U_{AN,rms}=\\sqrt{2/3}U_d"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "EX241",
+        "locator": "Q4"
+      }
+    ],
+    "mistake_ids": [
+      "M-line",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-six-line",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Six-step áp dây hài n, RMS tổng — n=6k±1; đối xứng; line = hiệu hai cực. Viết công thức.",
+    "answer": "U_{AB,n}=\\frac{\\sqrt6 U_d}{n\\pi},\\quad U_{AB,rms}=\\sqrt{2/3}U_d",
+    "explanation": "Dây có ±Ud và 0, dùng sqrt3 cho hài không triplen.",
+    "formula_id": "F-six-line",
+    "options": [
+      "U_{AB,n}=\\frac{\\sqrt6 U_d}{n\\pi},\\quad U_{AB,rms}=\\sqrt{2/3}U_d",
+      "U_{AB,1}=\\sqrt2U_d/\\pi,\\ U_{AB,rms}=\\sqrt2U_d/3",
+      "U_{AB,1}=\\sqrt6U_d/(2\\pi),\\ U_{AB,rms}=U_d/2"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      }
+    ],
+    "mistake_ids": [
+      "M-line",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-pole",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điện áp cực, pha và dây từ bit khóa — N nổi cân bằng; O trung điểm DC; bit trên 1. Viết công thức.",
+    "answer": "u_{AO}=(s_A-1/2)U_d,\\quad u_{AN}=\\frac{2s_A-s_B-s_C}{3}U_d,\\quad u_{AB}=(s_A-s_B)U_d",
+    "explanation": "uNO=(uAO+uBO+uCO)/3; 000/111 cho uAN=0.",
+    "formula_id": "F-pole",
+    "options": [
+      "u_{AO}=(s_A-1/2)U_d,\\quad u_{AN}=\\frac{2s_A-s_B-s_C}{3}U_d,\\quad u_{AB}=(s_A-s_B)U_d",
+      "u_{AN}=u_{AO}",
+      "u_{AN}=(2s_A-s_B-s_C)U_d",
+      "u_{AB}=(s_A+s_B)U_d"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.3–15"
+      },
+      {
+        "source_id": "EX221",
+        "locator": "Q4"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral",
+      "M-line"
+    ]
+  },
+  {
+    "id": "QF-inv_half-pwm",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "SinPWM tuyến tính — RMS hài cơ bản inv_half — 0≤ma≤1, ideal, áp pha đối với 3 pha; công thức thành phần cơ bản theo mô hình PWM chuẩn. Viết công thức.",
+    "answer": "U_{1,rms}=m_aU_d/(2\\sqrt2)",
+    "explanation": "Không phải RMS toàn phần; cầu H gấp 2 bán cầu.",
+    "formula_id": "F-inv_half-pwm",
+    "options": [
+      "U_{1,rms}=m_aU_d/(2\\sqrt2)",
+      "m_aU_d",
+      "m_aU_d/2",
+      "m_a\\sqrt3U_d/\\sqrt2"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "SPWM",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-rms",
+      "M-ma"
+    ]
+  },
+  {
+    "id": "QF-inv_h-pwm",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "SinPWM tuyến tính — RMS hài cơ bản inv_h — 0≤ma≤1, ideal, áp pha đối với 3 pha; công thức thành phần cơ bản theo mô hình PWM chuẩn. Viết công thức.",
+    "answer": "U_{1,rms}=m_aU_d/\\sqrt2",
+    "explanation": "Không phải RMS toàn phần; cầu H gấp 2 bán cầu.",
+    "formula_id": "F-inv_h-pwm",
+    "options": [
+      "U_{1,rms}=m_aU_d/\\sqrt2",
+      "m_aU_d",
+      "m_aU_d/2",
+      "m_a\\sqrt3U_d/\\sqrt2"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "SPWM",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Carrier based Sin Bipolar PWM / Unipolar PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-rms",
+      "M-ma"
+    ]
+  },
+  {
+    "id": "QF-inv_3y-pwm",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "SinPWM tuyến tính — RMS hài cơ bản inv_3y — 0≤ma≤1, ideal, áp pha đối với 3 pha; công thức thành phần cơ bản theo mô hình PWM chuẩn. Viết công thức.",
+    "answer": "U_{1,rms}=m_aU_d/(2\\sqrt2)",
+    "explanation": "Không phải RMS toàn phần; cầu H gấp 2 bán cầu.",
+    "formula_id": "F-inv_3y-pwm",
+    "options": [
+      "U_{1,rms}=m_aU_d/(2\\sqrt2)",
+      "m_aU_d",
+      "m_aU_d/2",
+      "m_a\\sqrt3U_d/\\sqrt2"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "SPWM",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      }
+    ],
+    "mistake_ids": [
+      "M-half",
+      "M-rms",
+      "M-ma"
+    ]
+  },
+  {
+    "id": "QF-pwm-line",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "SinPWM ba pha áp dây cơ bản RMS — tuyến tính, Y cân bằng. Viết công thức.",
+    "answer": "U_{LL,1}=\\frac{\\sqrt3m_aU_d}{2\\sqrt2}",
+    "explanation": "√3 lần RMS pha.",
+    "formula_id": "F-pwm-line",
+    "options": [
+      "U_{LL,1}=\\frac{\\sqrt3m_aU_d}{2\\sqrt2}",
+      "U_{LL,1}=m_aU_d/\\sqrt2",
+      "U_{LL,1}=m_aU_d/(2\\sqrt2)",
+      "U_{LL,1}=\\sqrt3m_aU_d/2"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "SPWM",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      },
+      {
+        "source_id": "TABLE3",
+        "locator": "slide 68 row 1"
+      }
+    ],
+    "mistake_ids": [
+      "M-line",
+      "M-half"
+    ]
+  },
+  {
+    "id": "QF-mf",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Tỷ số tần số sóng mang — h bậc hài khi phổ tuần hoàn đồng bộ; đơn vị Hz. Viết công thức.",
+    "answer": "m_f=f_c/f_1,\\quad f_h=h f_1",
+    "explanation": "Không nhầm f_c với số cạnh hay nhóm hài tải.",
+    "formula_id": "F-mf",
+    "options": [
+      "m_f=f_c/f_1,\\quad f_h=h f_1",
+      "m_f=f_1/f_c",
+      "m_f=U_{ref}/U_{tri}",
+      "m_f=f_c f_1"
+    ],
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-ma"
+    ]
+  },
+  {
+    "id": "QF-dlocal",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Duty nhánh một chu kỳ carrier — r tham chiếu chuẩn hóa [-1,1] giữ hằng, carrier ±1. Viết công thức.",
+    "answer": "d=(1+r)/2,\\quad \\bar u_{AO}=rU_d/2",
+    "explanation": "Comparator s=1 khi r>carrier.",
+    "formula_id": "F-dlocal",
+    "options": [
+      "d=(1+r)/2,\\quad \\bar u_{AO}=rU_d/2",
+      "d=r",
+      "d=(1-r)/2",
+      "d=\\sqrt{|r|}"
+    ],
+    "chapter": "DC-AC",
+    "topology": "general",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-time",
+      "M-comparator"
+    ]
+  },
+  {
+    "id": "QF-bip-rms",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Bipolar RMS tổng — chỉ hai mức ±Ud, cả chu kỳ; không dead-time. Viết công thức.",
+    "answer": "U_{rms}=U_d",
+    "explanation": "Bình phương luôn Ud²; không phụ thuộc duty.",
+    "formula_id": "F-bip-rms",
+    "options": [
+      "U_{rms}=U_d",
+      "U_{rms}=m_aU_d/\\sqrt2",
+      "U_{rms}=U_d/2",
+      "U_{rms}=U_d\\sqrt{m_a}"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-half-rms",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Bán cầu PWM RMS tổng — chỉ ±Ud/2, không dead-time. Viết công thức.",
+    "answer": "U_{rms}=U_d/2",
+    "explanation": "Từ định nghĩa RMS.",
+    "formula_id": "F-half-rms",
+    "options": [
+      "U_{rms}=U_d/2",
+      "U_{rms}=U_d",
+      "U_{rms}=m_aU_d/(2\\sqrt2)",
+      "U_{rms}=U_d/\\sqrt2"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Half Bridge / Carrier based Sin PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms",
+      "M-half"
+    ]
+  },
+  {
+    "id": "QF-unip-local",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Unipolar RMS cục bộ — r giữ hằng trong Ts; hai tham chiếu r,−r cùng carrier. Viết công thức.",
+    "answer": "\\bar u=rU_d,\\quad U_{rms,T_s}=U_d\\sqrt{|r|}",
+    "explanation": "Tỷ phần khác 0 = |r|; một chu kỳ switching, không cả T1.",
+    "formula_id": "F-unip-local",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Unipolar PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms",
+      "M-time"
+    ]
+  },
+  {
+    "id": "QF-unip-global",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Unipolar RMS toàn T1 xấp xỉ — sin tự nhiên, mf lớn, ma≤1, lý tưởng; gần đúng lấy mẫu cục bộ. Viết công thức.",
+    "answer": "U_{rms,T_1}\\approx U_d\\sqrt{2m_a/\\pi}",
+    "explanation": "Tích phân |ma sinθ|. Không xác nhận công thức này được dạy trực tiếp; mặc định chỉ P3.",
+    "formula_id": "F-unip-global",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Unipolar PWM"
+      },
+      {
+        "source_id": "CHAT",
+        "locator": "RMS toàn phần"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms",
+      "M-time"
+    ]
+  },
+  {
+    "id": "QF-three-local",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "RMS pha/dây trong 1 Ts — carrier chung, rA,rB,rC hằng trong Ts. Viết công thức.",
+    "answer": "U_{AN,T_s}=U_d\\sqrt{\\sum_k d_k[(2s_{A,k}-s_{B,k}-s_{C,k})/3]^2},\\quad U_{AB,T_s}=U_d\\sqrt{|r_A-r_B|/2}",
+    "explanation": "Chia t tại giao điểm; line chỉ khác 0 khi 2 bit khác nhau.",
+    "formula_id": "F-three-local",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Sin PWM / điện áp pha và dây"
+      },
+      {
+        "source_id": "EX241",
+        "locator": "Q4b"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral",
+      "M-time"
+    ]
+  },
+  {
+    "id": "QF-table3",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Đọc bảng hài 3 pha Bảng 4.3 — Bảng 4.3 slide 68; mf lớn bội 3, nontriplen, tải sao cân bằng. Viết công thức.",
+    "answer": "U_{LL,h,rms}=k_hU_d,\\quad U_{ph,h,rms}=U_{LL,h,rms}/\\sqrt3",
+    "explanation": "Không nhân/chia sqrt2 thêm. Không nhầm bảng peak / (Ud/2).",
+    "formula_id": "F-table3",
+    "options": [
+      "U_{LL,h,rms}=k_hU_d,\\quad U_{ph,h,rms}=U_{LL,h,rms}/\\sqrt3",
+      "U_{LL,h}=k_h U_d/(2\\sqrt2)",
+      "U_{LL,h}=k_hU_d/\\sqrt2",
+      "U_{LL,h}=k_hU_d\\sqrt3"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "VERIFIED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "TABLE3",
+        "locator": "slide 68"
+      }
+    ],
+    "mistake_ids": [
+      "M-table",
+      "M-line"
+    ]
+  },
+  {
+    "id": "QF-table1",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Đọc bảng hài bán cầu HK241 — Bảng 1 HK241; k_h chuẩn hóa biên độ, bán cầu. Viết công thức.",
+    "answer": "U_{h,rms}=k_h(U_d/2)/\\sqrt2",
+    "explanation": "Bảng gồm mf, mf±2,...; mỗi sideband có coefficient riêng theo hàng.",
+    "formula_id": "F-table1",
+    "options": [
+      "U_{h,rms}=k_h(U_d/2)/\\sqrt2",
+      "U_{h,rms}=k_hU_d/2",
+      "U_{h,rms}=k_hU_d",
+      "U_{h,rms}=k_hU_d/\\sqrt2"
+    ],
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "VERIFIED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "EX241",
+        "locator": "p.2 bảng 1"
+      }
+    ],
+    "mistake_ids": [
+      "M-table",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-ac-r",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điều áp AC R: RMS tải — 2 SCR song song ngược, R, α∈[0,π], dẫn α→π và π+α→2π. Viết công thức.",
+    "answer": "U_o=U_s\\sqrt{1-\\alpha/\\pi+\\sin(2\\alpha)/(2\\pi)}",
+    "explanation": "Tích phân sin² trên hai nửa.",
+    "formula_id": "F-ac-r",
+    "options": [
+      "U_o=U_s\\sqrt{1-\\alpha/\\pi+\\sin(2\\alpha)/(2\\pi)}",
+      "U_o=U_s\\cos\\alpha",
+      "U_o=U_s\\sqrt{1-\\alpha/\\pi}",
+      "U_o=U_s(1-\\alpha/\\pi)"
+    ],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      },
+      {
+        "source_id": "EX221",
+        "locator": "Q5"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha",
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QF-ac-r-pf",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điều áp AC R: I P PF — nguồn sin, R, i_source=i_load. Viết công thức.",
+    "answer": "I_o=U_o/R,\\quad P=U_o^2/R,\\quad PF=U_o/U_s",
+    "explanation": "PF=P/(Us I), không cosα.",
+    "formula_id": "F-ac-r-pf",
+    "options": [
+      "I_o=U_o/R,\\quad P=U_o^2/R,\\quad PF=U_o/U_s",
+      "I_o=U_s/R,\\ P=U_o^2/R,\\ PF=1",
+      "I_o=U_o/R,\\ P=U_sI_o,\\ PF=\\cos\\alpha"
+    ],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-power"
+    ]
+  },
+  {
+    "id": "QF-ac-scr-r",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Dòng trung bình và RMS một SCR tải R — điều khiển đối xứng tải R. Viết công thức.",
+    "answer": "I_{T,av}=\\frac{U_m(1+\\cos\\alpha)}{2\\pi R},\\quad I_{T,rms}=I_o/\\sqrt2",
+    "explanation": "Tính mỗi SCR trên cả 2π.",
+    "formula_id": "F-ac-scr-r",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-time"
+    ]
+  },
+  {
+    "id": "QF-ac-l-i",
+    "type": "formula",
+    "modes": [
+      "formula_recall",
+      "formula_mcq"
+    ],
+    "prompt": "Điều áp AC tải L: dòng dẫn — α≥π/2, i(α)=0; nửa dương; nửa âm đối xứng. Viết công thức.",
+    "answer": "i=\\frac{U_m}{\\omega L}(\\cos\\alpha-\\cos\\theta),\\quad \\beta=2\\pi-\\alpha",
+    "explanation": "i=0 tại β, cực đại tại π. α<π/2 gate kéo dài thì không điều áp.",
+    "formula_id": "F-ac-l-i",
+    "options": [
+      "i=\\frac{U_m}{\\omega L}(\\cos\\alpha-\\cos\\theta),\\quad \\beta=2\\pi-\\alpha",
+      "i=U_m\\sin\\theta/(\\omega L),\\ \\beta=\\pi",
+      "i=U_m(\\cos\\theta-\\cos\\alpha)/(\\omega L),\\ \\beta=\\pi+\\alpha"
+    ],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha"
+    ]
+  },
+  {
+    "id": "QF-ac-rl",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Điều áp AC RL: nghiệm dòng — α>φ, i(α)=0, θ∈[α,β], β nghiệm tiếp theo của i=0; Z=sqrt(R²+(ωL)²). Viết công thức.",
+    "answer": "i(\\theta)=\\frac{U_m}{Z}[\\sin(\\theta-\\varphi)-\\sin(\\alpha-\\varphi)e^{-(\\theta-\\alpha)R/(\\omega L)}]",
+    "explanation": "Dòng còn tồn tại sau π; không cho SCR dẫn âm.",
+    "formula_id": "F-ac-rl",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha",
+      "M-Z"
+    ]
+  },
+  {
+    "id": "QF-ac-rl-v",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Điều áp AC RL/L: RMS áp tải — dẫn gián đoạn đối xứng α→β; β≤α+π. Viết công thức.",
+    "answer": "U_o=U_s\\sqrt{\\frac{\\beta-\\alpha-(\\sin2\\beta-\\sin2\\alpha)/2}{\\pi}}",
+    "explanation": "Nếu α≤φ và xung đủ dài, dẫn liên tục Uo=Us.",
+    "formula_id": "F-ac-rl-v",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha",
+      "M-time"
+    ]
+  },
+  {
+    "id": "QF-ac-rl-p",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Điều áp AC RL: RMS dòng và PF — dẫn gián đoạn đối xứng; R>0; i_source=i_load. Viết công thức.",
+    "answer": "I_o=\\sqrt{\\frac1\\pi\\int_\\alpha^\\beta i^2(\\theta)d\\theta},\\quad P=RI_o^2,\\quad PF=RI_o/U_s",
+    "explanation": "Tích phân số nếu không có công thức gọn.",
+    "formula_id": "F-ac-rl-p",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.2–7"
+      },
+      {
+        "source_id": "P10",
+        "locator": "slides 14–29"
+      }
+    ],
+    "mistake_ids": [
+      "M-power"
+    ]
+  },
+  {
+    "id": "QF-tcr",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "TCR: dòng cơ bản và susceptance — L thuần, α∈[π/2,π]; RMS. Viết công thức.",
+    "answer": "I_{L,1}=\\frac{U_s}{\\omega L}\\frac{2(\\pi-\\alpha)+\\sin2\\alpha}{\\pi}",
+    "explanation": "Thành phần cơ bản trễ 90°; Q1=Us I1, bù bởi tụ.",
+    "formula_id": "F-tcr",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.3–5"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-burst",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Điều khiển chu kỳ nguyên tải R — k số chu kỳ ON/tổng chu kỳ; source RMS trên cả burst. Viết công thức.",
+    "answer": "U_o=U_s\\sqrt{k},\\quad P=kU_s^2/R",
+    "explanation": "Không dùng công thức góc kích pha.",
+    "formula_id": "F-burst",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_ssr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.21–24"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-chopboost",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Chopper tăng áp tái sinh — D là duty khóa thấp; io<0; L dòng liên tục. Viết công thức.",
+    "answer": "U_o=(1-D)U_d,\\quad I_o=(U_o-E)/R",
+    "explanation": "E là nguồn năng lượng, không phải nguồn boost có tụ.",
+    "formula_id": "F-chopboost",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-top",
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QF-chopvolt",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Chopper đảo áp, duty hai khóa chéo — i≥0 liên tục; hai khóa cùng ON, diode chéo OFF interval. Viết công thức.",
+    "answer": "U_o=(2D-1)U_d,\\quad I_o=(U_o-E)/R",
+    "explanation": "Có góc I, IV theo quy ước trục u ngang i dọc đã chọn: u<0 i>0 là IV theo định nghĩa khóa học ở đây; xem ghi chú góc.",
+    "formula_id": "F-chopvolt",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "chopper_voltage",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH3",
+        "locator": "p.7–14"
+      },
+      {
+        "source_id": "P03",
+        "locator": "slides 23–79"
+      }
+    ],
+    "mistake_ids": [
+      "M-quadrant"
+    ]
+  },
+  {
+    "id": "QF-cuk-gain",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Ćuk CCM hệ số truyền đạt — hai cuộn L liên tục, tụ truyền năng lượng lớn. Viết công thức.",
+    "answer": "V_o/V_s=-D/(1-D)",
+    "explanation": "Cân bằng volt-second hai L; dấu âm.",
+    "formula_id": "F-cuk-gain",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "cuk",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "P01",
+        "locator": "slide 6"
+      },
+      {
+        "source_id": "ISO",
+        "locator": "giới thiệu"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-flyback",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Flyback CCM tỷ số áp — biến áp ghép lý tưởng, dòng từ hóa liên tục, cực tính như netlist. Viết công thức.",
+    "answer": "V_o/V_s=(N_s/N_p)D/(1-D)",
+    "explanation": "Giống buckboost quy đổi tỷ số vòng dây.",
+    "formula_id": "F-flyback",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "flyback",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "printed slides 83–94"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-forward",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Forward CCM tỷ số áp — lọc Lo CCM, reset từ thông hoàn tất. Viết công thức.",
+    "answer": "V_o/V_s=(N_s/N_p)D",
+    "explanation": "Giống buck có biến áp.",
+    "formula_id": "F-forward",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "forward",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "printed slides 94–101"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-delta",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Dòng dây tải delta cân bằng từng hài không triplen — delta cân bằng hài thứ tự thuận/nghịch; không phải dòng triplen. Viết công thức.",
+    "answer": "I_{line,h}=\\sqrt3 I_{branch,h},\\quad U_{branch,h}=U_{LL,h}",
+    "explanation": "Dòng dây là hiệu hai nhánh.",
+    "formula_id": "F-delta",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3delta",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH4",
+        "locator": "p.13"
+      }
+    ],
+    "mistake_ids": [
+      "M-line"
+    ]
+  },
+  {
+    "id": "QM-M-half",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "Ud=400, ma=.8 bán cầu: U1 RMS?",
+    "answer": "113.137 V",
+    "options": [
+      "113.137 V",
+      "226.274 V",
+      "160 V",
+      "320 V"
+    ],
+    "explanation": "maUd/(2√2).",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-half"
+    ]
+  },
+  {
+    "id": "QM-M-rms",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "Cầu H bipolar ±400 V, ma=.8. RMS toàn phần?",
+    "answer": "400 V",
+    "options": [
+      "400 V",
+      "226.274 V",
+      "320 V",
+      "282.843 V"
+    ],
+    "explanation": "Bình phương mọi mức là Ud².",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-rms"
+    ]
+  },
+  {
+    "id": "QM-M-line",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "UAB,1=300 V RMS, Y cân bằng. UAN,1?",
+    "answer": "173.205 V",
+    "options": [
+      "173.205 V",
+      "519.615 V",
+      "212.132 V",
+      "300 V"
+    ],
+    "explanation": "Chia √3.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-line"
+    ]
+  },
+  {
+    "id": "QM-M-power",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "Tải Y R=10 Ω/pha, I1=5 A RMS, P1?",
+    "answer": "750 W",
+    "options": [
+      "750 W",
+      "250 W",
+      "75 W",
+      "1500 W"
+    ],
+    "explanation": "3RI1².",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-power"
+    ]
+  },
+  {
+    "id": "QM-M-duty",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "iL≈4 A, D=.25. RMS S (bỏ ripple)?",
+    "answer": "2 A",
+    "options": [
+      "2 A",
+      "1 A",
+      "4 A",
+      "3 A"
+    ],
+    "explanation": "sqrt(.25)·4.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-duty"
+    ]
+  },
+  {
+    "id": "QM-M-current",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "IL=10 A, D=.6. Iin trung bình?",
+    "answer": "10 A",
+    "options": [
+      "10 A",
+      "6 A",
+      "4 A",
+      "16 A"
+    ],
+    "explanation": "L trực tiếp nối nguồn.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-current"
+    ]
+  },
+  {
+    "id": "QM-M-top",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "Vs=60 V, D=.4, buck–boost đảo cực. Vo signed?",
+    "answer": "−40 V",
+    "options": [
+      "−40 V",
+      "40 V",
+      "24 V",
+      "100 V"
+    ],
+    "explanation": "−60×.4/.6.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-DC",
+    "topology": "buckboost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-top"
+    ]
+  },
+  {
+    "id": "QM-M-ripple",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "IL=4 A, ΔiL=1.92 A. min,max?",
+    "answer": "3.04 A, 4.96 A",
+    "options": [
+      "3.04 A, 4.96 A",
+      "2.08 A, 5.92 A",
+      "0.64 A, 2.56 A",
+      "4 A, 5.92 A"
+    ],
+    "explanation": "±0.96.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-DC",
+    "topology": "buck",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "QM-M-sign",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "Vs=40 V, Vo=100 V. S OFF chịu áp bao nhiêu?",
+    "answer": "100 V",
+    "options": [
+      "100 V",
+      "40 V",
+      "60 V",
+      "140 V"
+    ],
+    "explanation": "vS=Vo, vL=Vs−Vo.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-sign"
+    ]
+  },
+  {
+    "id": "QM-M-quadrant",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "Uo=20 V, Io=−5 A, công suất DC và góc?",
+    "answer": "−100 W; II, tải→nguồn",
+    "options": [
+      "−100 W; II, tải→nguồn",
+      "100 W; I",
+      "−100 W; IV",
+      "100 W; II"
+    ],
+    "explanation": "u>0,i<0 theo trục I ngang V đứng.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-DC",
+    "topology": "chopper_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-quadrant"
+    ]
+  },
+  {
+    "id": "QM-M-table",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "Bảng 4.3 k=.135, Ud=400 V. Hài áp dây RMS?",
+    "answer": "54 V",
+    "options": [
+      "54 V",
+      "38.18 V",
+      "27 V",
+      "76.37 V"
+    ],
+    "explanation": "k là ULL_rms/Ud.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-table"
+    ]
+  },
+  {
+    "id": "QM-M-time",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "Unipolar r=.6 giữ nguyên trong một Ts, Ud=400 V. Uavg và RMS Ts?",
+    "answer": "240 V; 309.839 V",
+    "options": [
+      "240 V; 309.839 V",
+      "240 V; 240 V",
+      "240 V; 400 V",
+      "309.839 V; 240 V"
+    ],
+    "explanation": "Uavg=rUd; RMS=Ud√|r|.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-time"
+    ]
+  },
+  {
+    "id": "QM-M-comparator",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "rA=.2, carrier=.5; S1 gate?",
+    "answer": "OFF",
+    "options": [
+      "OFF",
+      "ON",
+      "chưa biết vì iA",
+      "đợi dòng qua 0"
+    ],
+    "explanation": "So sánh reference và carrier; gate không đồng nghĩa linh kiện mang dòng.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-comparator"
+    ]
+  },
+  {
+    "id": "QM-M-Z",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "R=3, ωL=4 Ω, hài bậc 5 có U5=20 V RMS. I5?",
+    "answer": "0.989 A",
+    "options": [
+      "0.989 A",
+      "4 A",
+      "1 A chính xác",
+      "20/23 A"
+    ],
+    "explanation": "20/sqrt(9+400).",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-Z"
+    ]
+  },
+  {
+    "id": "QM-M-alpha",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "Tải RL α=30°, φ=57°, gate kéo dài. Uo RMS?",
+    "answer": "Us",
+    "options": [
+      "Us",
+      "0",
+      "Us cos30°",
+      "Us sqrt(0.5)"
+    ],
+    "explanation": "α<φ => dẫn liên tục trong mô hình lý tưởng.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-alpha"
+    ]
+  },
+  {
+    "id": "QM-M-crit",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "R gấp 2 Rcrit khi D,L,fs cố định, chế độ?",
+    "answer": "DCM",
+    "options": [
+      "DCM",
+      "CCM",
+      "boundary",
+      "không thể xác định"
+    ],
+    "explanation": "Tải nhẹ, IL giảm tới đáy 0.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-DC",
+    "topology": "boost",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-crit"
+    ]
+  },
+  {
+    "id": "QM-M-neutral",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "sA=sB=sC=0, N nổi. uAN?",
+    "answer": "0",
+    "options": [
+      "0",
+      "−Ud/2",
+      "−2Ud/3",
+      "−Ud/3"
+    ],
+    "explanation": "Ba cực giống nhau, neutral trôi cùng.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral"
+    ]
+  },
+  {
+    "id": "QM-M-ma",
+    "type": "mistake",
+    "modes": [
+      "mistake",
+      "mixed"
+    ],
+    "prompt": "ma=.8, mf=39, f1=50. fc?",
+    "answer": "1950 Hz",
+    "options": [
+      "1950 Hz",
+      "40 Hz",
+      "39 Hz",
+      "62.5 Hz"
+    ],
+    "explanation": "mf×f1.",
+    "conditions": "Theo quy ước nêu trong câu.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CHAT",
+        "locator": "practice"
+      },
+      {
+        "source_id": "BANK",
+        "locator": "related concepts"
+      }
+    ],
+    "mistake_ids": [
+      "M-ma"
+    ]
+  },
+  {
+    "id": "QF-flyback-il",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Flyback CCM dòng từ hóa trung bình và gợn — Lm quy về sơ cấp; ngõ ra gần phẳng; CCM. Viết công thức.",
+    "answer": "I_{Lm}=\\frac{N_s}{N_p}\\frac{I_o}{1-D},\\quad\\Delta i_{Lm}=V_sD/(L_mf_s)",
+    "explanation": "Charge balance Io=(1−D)ILm/(Ns/Np); tăng/giảm iLm theo vprim.",
+    "formula_id": "F-flyback-il",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "flyback",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 83–94"
+      },
+      {
+        "source_id": "EX221",
+        "locator": "Q1"
+      }
+    ],
+    "mistake_ids": [
+      "M-current",
+      "M-ripple"
+    ]
+  },
+  {
+    "id": "QF-flyback-stress",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Flyback stress lý tưởng — ideal coupled windings; neglect leakage spike. Viết công thức.",
+    "answer": "V_{S,off}=V_s+V_oN_p/N_s,\\quad V_{D,reverse}=V_o+V_sN_s/N_p",
+    "explanation": "Áp phản xạ về mỗi phía theo tỷ số vòng dây.",
+    "formula_id": "F-flyback-stress",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "flyback",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 83–94"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-forward-reset",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Forward reset giới hạn duty — one switch forward, reset winding Nr trả năng lượng về nguồn; ideal. Viết công thức.",
+    "answer": "D\\le N_p/(N_p+N_r)",
+    "explanation": "Volt-second lõi: Vs ton = Vs Np/Nr treset, ton+treset≤Ts.",
+    "formula_id": "F-forward-reset",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "forward",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 96–101"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-iso_pushpull-gain",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Hệ số áp Push-pull — D=ton/Ts mỗi khóa hoặc cặp, 0<D<0.5, lọc CCM. Viết công thức.",
+    "answer": "V_o/V_s=2(N_s/N_p)D",
+    "explanation": "Mỗi Ts có 2 xung chỉnh lưu và 2 freewheel; half primary amplitude Vs/2.",
+    "formula_id": "F-iso_pushpull-gain",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "iso_pushpull",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 104–108"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-iso_half-gain",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Hệ số áp Nguồn cách ly bán cầu — D=ton/Ts mỗi khóa hoặc cặp, 0<D<0.5, lọc CCM. Viết công thức.",
+    "answer": "V_o/V_s=1(N_s/N_p)D",
+    "explanation": "Mỗi Ts có 2 xung chỉnh lưu và 2 freewheel; half primary amplitude Vs/2.",
+    "formula_id": "F-iso_half-gain",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "iso_half",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 109–113"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-iso_full-gain",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Hệ số áp Nguồn cách ly cầu H — D=ton/Ts mỗi khóa hoặc cặp, 0<D<0.5, lọc CCM. Viết công thức.",
+    "answer": "V_o/V_s=2(N_s/N_p)D",
+    "explanation": "Mỗi Ts có 2 xung chỉnh lưu và 2 freewheel; half primary amplitude Vs/2.",
+    "formula_id": "F-iso_full-gain",
+    "options": [],
+    "chapter": "DC-DC",
+    "topology": "iso_full",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "ISO",
+        "locator": "slides 114–117"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-ac-asym",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "RMS tải R khi hai góc kích khác nhau — R, hai bán kỳ riêng; αi∈[0,π]. Viết công thức.",
+    "answer": "U_o=U_s\\sqrt{1-\\frac{\\alpha_1+\\alpha_2}{2\\pi}+\\frac{\\sin2\\alpha_1+\\sin2\\alpha_2}{4\\pi}}",
+    "explanation": "Tích phân hai khoảng độc lập. SCR + diode: α2=0.",
+    "formula_id": "F-ac-asym",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_scr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.31 Bài 8–9"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-ac-asym-dc",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Thành phần DC áp tải bất đối xứng — R, lý tưởng; α2=0 nếu diode. Viết công thức.",
+    "answer": "U_{o,av}=\\frac{U_m}{2\\pi}(\\cos\\alpha_1-\\cos\\alpha_2)",
+    "explanation": "Không còn half-wave symmetry, có DC.",
+    "formula_id": "F-ac-asym-dc",
+    "options": [],
+    "chapter": "AC-AC",
+    "topology": "ac_semiscr",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "CH5",
+        "locator": "p.31 Bài 8–9"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-common",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Điện áp common mode — Y cân bằng nổi, O midpoint. Viết công thức.",
+    "answer": "u_{NO}=\\frac{u_{AO}+u_{BO}+u_{CO}}{3}=\\frac{U_d}{3}(s_A+s_B+s_C-3/2)",
+    "explanation": "Đừng nhầm với voltage pha; offset chung triệt trong line.",
+    "formula_id": "F-common",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "điện áp common mode"
+      }
+    ],
+    "mistake_ids": [
+      "M-neutral"
+    ]
+  },
+  {
+    "id": "QF-offset",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "PWM thêm offset min–max — mục tiêu cân bằng, v* reference volt; r_x trong [-1,1]. Viết công thức.",
+    "answer": "v_0=-\\frac{\\max(v_a^*,v_b^*,v_c^*)+\\min(v_a^*,v_b^*,v_c^*)}{2},\\quad r_x=2(v_x^*+v_0)/U_d",
+    "explanation": "Offset không đổi áp dây trung bình; đạt phase peak tối đa Ud/√3 trong tuyến tính lý tưởng.",
+    "formula_id": "F-offset",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P3",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "Kỹ thuật PWM dùng sóng mang tổng quát"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-overmod",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Giới hạn fundamental áp dây quá điều chế — SinPWM cổ điển ma>1, tiếp cận six-step; mô hình phổ chuẩn. Viết công thức.",
+    "answer": "\\sqrt{3/8}U_d\\le U_{LL,1,rms}\\le\\sqrt6 U_d/\\pi",
+    "explanation": "Không kéo dài quan hệ tuyến tính maUd đến vô hạn.",
+    "formula_id": "F-overmod",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P2",
+    "status": "VERIFIED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV3",
+        "locator": "QUÁ ĐIỀU CHẾ TRONG SIN PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-phase-shift",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Cầu H hai pole vuông lệch δ: fundamental và RMS — 0≤δ≤π; pole 50% duty cùng tần số, δ là lệch pha; ±Ud/0. Viết công thức.",
+    "answer": "U_{1,rms}=\\frac{2\\sqrt2U_d}{\\pi}|\\sin(\\delta/2)|,\\quad U_{rms}=U_d\\sqrt{\\delta/\\pi}",
+    "explanation": "Hiệu hai sóng vuông; δ=π square bipolar, δ=0 zero.",
+    "formula_id": "F-phase-shift",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "phase shift PWM"
+      }
+    ],
+    "mistake_ids": [
+      "M-time"
+    ]
+  },
+  {
+    "id": "QF-square-duty",
+    "type": "formula",
+    "modes": [
+      "formula_recall"
+    ],
+    "prompt": "Square-wave PWM tham chiếu ±m: RMS fundamental — reference vuông ±m, carrier cao, m∈[0,1]. Viết công thức.",
+    "answer": "U_{1,rms}\\approx\\frac{2\\sqrt2}{\\pi}mU_d",
+    "explanation": "Trung bình cục bộ ra vuông ±mUd; khác SinPWM.",
+    "formula_id": "F-square-duty",
+    "options": [],
+    "chapter": "DC-AC",
+    "topology": "inv_h",
+    "method": "general",
+    "priority": "P2",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "INV1",
+        "locator": "Square Wave Bipolar PWM"
+      }
+    ],
+    "mistake_ids": []
+  },
+  {
+    "id": "QF-half-table",
+    "type": "formula",
+    "modes": [
+      "formula_mcq"
+    ],
+    "prompt": "Ud=400 V, ma=.6, mf=50. Bảng peak/(Ud/2), k_mf=1.006. U_mf RMS?",
+    "answer": "142.27 V",
+    "options": [
+      "142.27 V",
+      "201.2 V",
+      "402.4 V",
+      "284.54 V"
+    ],
+    "explanation": "Read normalization stated; 1ph peak divide √2, three-phase line RMS divide √3 for nontriplen.",
+    "conditions": "Only the given table and assumptions.",
+    "chapter": "DC-AC",
+    "topology": "inv_half",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "EX241",
+        "locator": "p.2 bảng 1"
+      }
+    ],
+    "mistake_ids": [
+      "M-table"
+    ]
+  },
+  {
+    "id": "QF-three-table",
+    "type": "formula",
+    "modes": [
+      "formula_mcq"
+    ],
+    "prompt": "Ud=400 V, ma=.8, bảng LL RMS/Ud k=.135. Upha hài tương ứng RMS?",
+    "answer": "31.177 V",
+    "options": [
+      "31.177 V",
+      "54 V",
+      "38.18 V",
+      "93.53 V"
+    ],
+    "explanation": "Read normalization stated; 1ph peak divide √2, three-phase line RMS divide √3 for nontriplen.",
+    "conditions": "Only the given table and assumptions.",
+    "chapter": "DC-AC",
+    "topology": "inv_3y",
+    "method": "general",
+    "priority": "P1",
+    "status": "DERIVED",
+    "difficulty": "medium",
+    "sources": [
+      {
+        "source_id": "TABLE3",
+        "locator": "slide 68"
+      }
+    ],
+    "mistake_ids": [
+      "M-table"
+    ]
+  }
+]

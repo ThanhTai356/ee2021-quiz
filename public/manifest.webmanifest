@@ -1,0 +1,32 @@
+{
+  "name": "EE2021 – Ôn thi Cơ sở Điện tử Công suất",
+  "short_name": "EE2021 Quiz",
+  "description": "Công cụ ôn thi cuối kỳ EE2021 HCMUT: công thức, sơ đồ mạch, trạng thái đóng ngắt, dạng sóng, tính nhanh, hoạt động offline.",
+  "start_url": "/ee2021-quiz/",
+  "scope": "/ee2021-quiz/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c1220",
+  "theme_color": "#1d4ed8",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
