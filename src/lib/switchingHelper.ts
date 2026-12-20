@@ -96,12 +96,31 @@ export function resolveSwitchingConduction(
 }
 
 export function formatGateSummary(gate: SwitchingStateRecord['gate']): string {
-  if (typeof gate === 'string') return gate;
-  if ('upper_bits' in gate && Array.isArray(gate.upper_bits)) {
-    const bits = gate.upper_bits.join('');
-    return `upper_bits = [${gate.upper_bits.join(', ')}] (trạng thái ${bits})`;
+  if (typeof gate === 'string') {
+    if (gate === 'none') return 'Tất cả khóa bán dẫn đều ngắt (OFF)';
+    if (gate.includes('pulse at α')) {
+      return 'Phát xung kích tại α (bán kỳ dương) và π + α (bán kỳ âm); SCR tự duy trì dẫn đến khi dòng về 0';
+    }
+    if (gate.includes(',')) {
+      return `Đóng đồng thời cặp khóa ${gate.replace(/,/g, ' và ')}`;
+    }
+    return `Cấp xung kích đóng (ON) cho khóa ${gate}`;
   }
-  return Object.entries(gate)
-    .map(([k, v]) => `${k}=${v}`)
-    .join(', ');
+  if ('upper_bits' in gate && Array.isArray(gate.upper_bits)) {
+    const bits = gate.upper_bits;
+    if (bits.length === 1) {
+      return bits[0] === 1
+        ? 'Khóa trên S1 đóng (s_A = 1), khóa dưới S4 ngắt'
+        : 'Khóa trên S1 ngắt (s_A = 0), khóa dưới S4 đóng';
+    }
+    const [a, b, c] = bits;
+    const onSw = [a === 1 ? 'S1' : 'S4', b === 1 ? 'S3' : 'S6', c === 1 ? 'S5' : 'S2'].join(', ');
+    return `Trạng thái khóa trên (s_A, s_B, s_C) = (${a}, ${b}, ${c}) — cấp xung đóng: ${onSw}`;
+  }
+  const entries = Object.entries(gate);
+  const onList = entries.filter(([, v]) => v === 1).map(([k]) => k);
+  const offList = entries.filter(([, v]) => v === 0).map(([k]) => k);
+  if (onList.length === 0) return `Ngắt toàn bộ (${offList.join(', ')} = OFF)`;
+  if (offList.length === 0) return `Đóng (${onList.join(', ')} = ON)`;
+  return `Đóng: ${onList.join(', ')} · Ngắt: ${offList.join(', ')}`;
 }

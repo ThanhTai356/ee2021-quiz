@@ -1512,6 +1512,10 @@ code {
   .quiz-shell {
     padding-bottom: 16px;
   }
+  .ref-tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 
 
@@ -1546,4 +1550,34 @@ code {
 }
 .glossary-wrap .data-table td {
   vertical-align: top;
+}
+
+/* Supplementary & core relevance badges + Harmonic comparison card */
+.badge-supp {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px dashed var(--warn);
+}
+.badge-core {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.check-supp {
+  border-style: dashed;
+  border-color: var(--warn);
+}
+.harmonic-compare-card {
+  border-left: 4px solid var(--primary);
+}
+.harmonic-compare-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+.harmonic-caution {
+  margin: 6px 0 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-weight: 500;
 }

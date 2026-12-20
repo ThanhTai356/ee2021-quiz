@@ -4,9 +4,10 @@ import type {
   HarmonicTableRecord,
   WaveformSampleRecord,
 } from '../types';
-import { escapeHtml, renderLatex } from '../lib/katexRender';
+import { escapeHtml, renderLatex, renderRichText } from '../lib/katexRender';
 import { CHAPTER_LABELS, matchesSearchQuery, TOPOLOGY_LABELS } from '../lib/search';
 import {
+  filterRelevantFormulaVars,
   formatFormulaVarEntry,
   formatLatexForDisplay,
   formatProseTerminology,
@@ -16,6 +17,22 @@ import {
   NOTATION_GLOSSARY,
   type NotationGlossaryEntry,
 } from '../lib/notation';
+import { FORMULA_DISPLAY_MAP, MISTAKE_DISPLAY_MAP } from '../lib/formulaCopy';
+import {
+  CIRCUIT_RECOGNITION_VI,
+  formatSourceRefDisplay,
+  formatSwitchingCurrentPathVi,
+  formatSwitchingIntervalVi,
+  formatSwitchingStateLabel,
+  formatWaveformLabel,
+  getFormulaRelevance,
+} from '../lib/questionCopy';
+import {
+  convertHarmonicCoeff,
+  getHarmonicTableDisplayMeta,
+  HARMONIC_TABLE_COMPARISON,
+  TABLE_4_2_SLIDE_REFERENCE,
+} from '../lib/harmonicReference';
 import { renderCircuitSvg } from './CircuitSvg';
 import { mountWaveformChart } from './WaveformChart';
 import { resolveWaveform } from '../lib/waveformEngine';
@@ -58,7 +75,7 @@ export class ReferenceController {
     this.selectedCircuitId = firstCircuit?.id ?? '';
     this.syncCircuitSelection(this.selectedCircuitId);
 
-    for (const ht of dataset.harmonic_tables) {
+    for (const ht of [...dataset.harmonic_tables, TABLE_4_2_SLIDE_REFERENCE]) {
       const firstRow = Object.keys(ht.rows)[0] ?? '1';
       this.tableCalcState[ht.id] = { maIdx: Math.min(3, ht.ma.length - 1), rowKey: firstRow, ud: 400 };
     }
@@ -79,10 +96,10 @@ export class ReferenceController {
       { id: 'formulas', label: 'Công thức' },
       { id: 'glossary', label: 'Quy ước & Ký hiệu' },
       { id: 'compare', label: 'So sánh' },
-      { id: 'harmonics', label: 'Bảng hài (3 bảng)' },
+      { id: 'harmonics', label: 'Bảng hài SinPWM (4.1–4.3)' },
       { id: 'circuits', label: 'Mạch & Sóng' },
-      { id: 'mistakes', label: 'Lỗi cá nhân (18)' },
-      { id: 'unverified', label: 'Vùng kiểm chứng' },
+      { id: 'mistakes', label: 'Lỗi thường gặp (18)' },
+      { id: 'unverified', label: 'Cần kiểm chứng' },
     ];
 
     this.container.innerHTML = `
@@ -137,11 +154,12 @@ export class ReferenceController {
       if (f.status === 'UNVERIFIED') return false;
       if (!this.showP3 && f.priority === 'P3') return false;
       const ctx = { chapter: f.chapter, topology: f.topology };
+      const fCopy = FORMULA_DISPLAY_MAP[f.id];
       const topoLabel = TOPOLOGY_LABELS[f.topology] ?? f.topology;
       const stdLatex = formatLatexForDisplay(f.latex, ctx);
-      const stdTitle = formatProseTerminology(f.title, ctx);
-      const stdCond = formatProseTerminology(f.conditions, ctx);
-      const stdExpl = formatProseTerminology(f.explanation, ctx);
+      const stdTitle = fCopy?.title ?? formatProseTerminology(f.title, ctx);
+      const stdCond = fCopy?.conditions ?? formatProseTerminology(f.conditions, ctx);
+      const stdExpl = fCopy?.explanation ?? formatProseTerminology(f.explanation, ctx);
       const varText = Object.entries(f.variables)
         .map(([k, v]) => `${k} ${v}`)
         .join(' ');
@@ -175,7 +193,7 @@ export class ReferenceController {
         />
         <label class="check-pill">
           <input type="checkbox" data-ref-p3="1" ${this.showP3 ? 'checked' : ''} />
-          <span>Hiện P3</span>
+          <span>Hiện mục nâng cao (P3)</span>
         </label>
         <span class="muted small">${filtered.length} công thức</span>
       </div>
@@ -184,24 +202,37 @@ export class ReferenceController {
         ${filtered
           .map((f) => {
             const ctx = { chapter: f.chapter, topology: f.topology };
+            const fCopy = FORMULA_DISPLAY_MAP[f.id];
+            const rel = getFormulaRelevance(f);
             const stdLatex = formatLatexForDisplay(f.latex, ctx);
             const aliasNote = getFormulaAliasNote(f.latex, stdLatex);
-            const stdTitle = formatProseTerminology(f.title, ctx);
+            const stdTitle = fCopy?.title ?? formatProseTerminology(f.title, ctx);
+            const condText = fCopy?.conditions ?? formatProseTerminology(f.conditions, ctx);
+            const explText = fCopy?.explanation ?? formatProseTerminology(f.explanation, ctx);
+            const signText = fCopy?.signConvention ?? formatProseTerminology(f.sign_convention, ctx);
+            const timeText = fCopy?.timeBasis ?? formatProseTerminology(f.time_basis, ctx);
 
             const mistakePills = f.mistake_ids
               .map((mid) => this.dataset.mistakesById.get(mid))
               .filter(Boolean)
-              .map(
-                (m) =>
-                  `<div class="mistake-pill compact">⚠ <strong>${escapeHtml(m!.id)}:</strong> ${escapeHtml(formatProseTerminology(m!.remediation, ctx))}</div>`,
-              )
+              .map((m) => {
+                const mCopy = MISTAKE_DISPLAY_MAP[m!.id];
+                const title = mCopy?.title ?? formatProseTerminology(m!.title, ctx);
+                const rem = mCopy?.remediation ?? formatProseTerminology(m!.remediation, ctx);
+                return `<div class="mistake-pill compact">⚠ <strong>${renderRichText(title)}:</strong> ${renderRichText(rem)}</div>`;
+              })
               .join('');
 
             const srcBadges = f.sources
-              .map((s) => `<span class="source-badge">${escapeHtml(s.source_id)}: ${escapeHtml(s.locator)}</span>`)
+              .map((s) => {
+                const doc = this.dataset.sourcesById.get(s.source_id);
+                const srcDisp = formatSourceRefDisplay(s, doc);
+                return `<span class="source-badge" title="${escapeHtml(srcDisp.title)}">${escapeHtml(srcDisp.label)}</span>`;
+              })
               .join(' ');
 
-            const varsHtml = Object.entries(f.variables)
+            const relevantVars = filterRelevantFormulaVars(f.latex, f.variables);
+            const varsHtml = relevantVars
               .slice(0, 12)
               .map(([k, v]) => {
                 const fv = formatFormulaVarEntry(k, v, ctx);
@@ -213,25 +244,24 @@ export class ReferenceController {
               <article class="formula-card">
                 <div class="formula-head">
                   <div>
-                    <strong>${escapeHtml(stdTitle)}</strong>
-                    <span class="muted tiny">${escapeHtml(f.id)}</span>
+                    <strong>${renderRichText(stdTitle)}</strong>
                   </div>
                   <div class="formula-badges">
                     <span class="badge badge-ch">${escapeHtml(CHAPTER_LABELS[f.chapter] ?? f.chapter)}</span>
                     <span class="badge badge-top">${escapeHtml(TOPOLOGY_LABELS[f.topology] ?? f.topology)}</span>
                     <span class="badge badge-prio">${f.priority}</span>
-                    <span class="badge badge-status-${f.status.toLowerCase()}">${f.status}</span>
+                    <span class="badge ${rel.isSupplementary ? 'badge-supp' : 'badge-core'}" ${rel.reason ? `title="${escapeHtml(rel.reason)}"` : ''}>${escapeHtml(rel.badgeLabel)}</span>
                   </div>
                 </div>
                 <div class="formula-math">${renderLatex(stdLatex, true)}</div>
                 ${aliasNote ? `<div class="formula-alias-note">${escapeHtml(aliasNote)}</div>` : ''}
                 <div class="formula-meta">
-                  <div><strong>Điều kiện:</strong> ${escapeHtml(formatProseTerminology(f.conditions, ctx))}</div>
-                  <div><strong>Giải thích:</strong> ${escapeHtml(formatProseTerminology(f.explanation, ctx))}</div>
-                  <div><strong>Quy ước dấu:</strong> ${escapeHtml(formatProseTerminology(f.sign_convention, ctx))}</div>
-                  <div><strong>Cơ sở thời gian:</strong> ${escapeHtml(formatProseTerminology(f.time_basis, ctx))}</div>
+                  <div><strong>Điều kiện:</strong> ${renderRichText(condText)}</div>
+                  <div><strong>Giải thích:</strong> ${renderRichText(explText)}</div>
+                  <div><strong>Quy ước dấu:</strong> ${renderRichText(signText)}</div>
+                  <div><strong>Cơ sở thời gian:</strong> ${renderRichText(timeText)}</div>
                   <details class="vars-details">
-                    <summary>Ký hiệu biến (${Object.keys(f.variables).length})</summary>
+                    <summary>Ký hiệu biến trong công thức (${relevantVars.length})</summary>
                     <div class="vars-list">${varsHtml}</div>
                   </details>
                 </div>
@@ -425,12 +455,51 @@ export class ReferenceController {
   }
 
   private renderHarmonicsTab(): string {
+    const byId = new Map(this.dataset.harmonic_tables.map((t) => [t.id, t]));
+    const orderedTables: HarmonicTableRecord[] = [
+      byId.get('HT-half-slide'),
+      byId.get('HT-half241'),
+      TABLE_4_2_SLIDE_REFERENCE,
+      byId.get('HT-three68'),
+    ].filter((t): t is HarmonicTableRecord => Boolean(t));
+
     return `
       <div class="harmonics-wrap">
         <div class="unofficial-banner">
-          <strong>Quy tắc bắt buộc về Bảng hài:</strong> 3 bảng dưới đây có <strong>chuẩn hóa khác nhau</strong> — tuyệt đối không trộn hệ số giữa các bảng. Ô ghi <code>—</code> là <em>null (chưa liệt kê trong nguồn)</em>, KHÔNG tự gán bằng 0. Không nội suy m<sub>a</sub> mặc định; chỉ tra đúng các cột m<sub>a</sub> có sẵn.
+          <strong>Quy tắc bắt buộc khi tra 3 bảng sóng hài SinPWM (Bảng 4.1, 4.2 và 4.3):</strong> Ba bảng có <strong>chuẩn hóa hoàn toàn khác nhau</strong> — tuyệt đối không áp dụng chung một công thức đổi sang RMS cho cả ba bảng. Ô ghi <code>—</code> là chưa liệt kê trong bảng gốc (không tự gán bằng 0); không nội suy m<sub>a</sub> mặc định.
         </div>
-        ${this.dataset.harmonic_tables.map((ht) => this.renderSingleHarmonicTable(ht)).join('')}
+
+        <section class="harmonic-card harmonic-compare-card">
+          <h3>Phân biệt chuẩn hóa 3 bảng hài SinPWM trong giáo trình EE2021</h3>
+          <div class="table-scroll">
+            <table class="data-table compact">
+              <thead>
+                <tr>
+                  <th>Bảng tra</th>
+                  <th>Mạch áp dụng</th>
+                  <th>Định nghĩa hệ số k<sub>h</sub></th>
+                  <th>Công thức đổi sang RMS</th>
+                  <th>Lưu ý tránh nhầm</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${HARMONIC_TABLE_COMPARISON.map(
+                  (row) => `
+                  <tr>
+                    <td><strong>${escapeHtml(row.name)}</strong></td>
+                    <td>${renderRichText(row.topologyVi)}</td>
+                    <td>${renderLatex(row.normLatex, false)}</td>
+                    <td>${renderLatex(row.rmsLatex, false)}</td>
+                    <td class="small">${renderRichText(row.noteVi)}</td>
+                  </tr>
+                `,
+                ).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        ${orderedTables.map((ht) => this.renderSingleHarmonicTable(ht)).join('')}
       </div>
     `;
   }
@@ -439,53 +508,47 @@ export class ReferenceController {
     const calc = this.tableCalcState[ht.id];
     const rowKeys = Object.keys(ht.rows);
     const kVal = ht.rows[calc.rowKey]?.[calc.maIdx] ?? null;
-    const isThreePhaseLineRms = ht.id === 'HT-three68';
-    const doc = this.dataset.sourcesById.get(ht.source_id);
+    const meta = getHarmonicTableDisplayMeta(ht);
 
     let calcResultHtml = '';
     if (kVal === null) {
-      calcResultHtml = `<span class="text-warn">Ô (hàng <strong>${escapeHtml(calc.rowKey)}</strong>, m<sub>a</sub>=${ht.ma[calc.maIdx]}) chưa được liệt kê (<code>null</code>) — không tự gán 0.</span>`;
-    } else if (isThreePhaseLineRms) {
-      const uLL = kVal * calc.ud;
-      const uPh = uLL / Math.sqrt(3);
-      calcResultHtml = `
-        <span>k = <strong>${kVal}</strong> → </span>
-        <span>U<sub>LL,h,rms</sub> = k·U<sub>d</sub> = <strong>${uLL.toFixed(3)} V</strong></span> ·
-        <span>U<sub>pha,h,rms</sub> = U<sub>LL</sub>/√3 = <strong>${uPh.toFixed(3)} V</strong> (bậc không chia hết cho 3, tải Y cân bằng)</span>
-      `;
+      calcResultHtml = `<span class="text-warn">Ô (hàng <strong>${escapeHtml(calc.rowKey)}</strong>, m<sub>a</sub> = ${ht.ma[calc.maIdx]}) chưa được liệt kê trong bảng gốc — không tự gán bằng 0.</span>`;
     } else {
-      const uPeak = kVal * (calc.ud / 2);
-      const uRms = uPeak / Math.SQRT2;
-      calcResultHtml = `
-        <span>k = <strong>${kVal}</strong> → </span>
-        <span>Biên độ cực = k·(U<sub>d</sub>/2) = <strong>${uPeak.toFixed(3)} V</strong></span> ·
-        <span>U<sub>h,rms</sub> = k·U<sub>d</sub>/(2√2) = <strong>${uRms.toFixed(3)} V</strong></span>
-      `;
+      const conv = convertHarmonicCoeff(meta.kind, kVal, calc.ud);
+      if (meta.kind === 'table_4_3_three_line_rms') {
+        calcResultHtml = `
+          <span>k<sub>h</sub> = <strong>${kVal}</strong> → </span>
+          <span>U<sub>LL,h,rms</sub> = k<sub>h</sub>·U<sub>d</sub> = <strong>${conv.rmsV.toFixed(3)} V</strong> (đã là RMS, KHÔNG chia √2)</span> ·
+          <span>U<sub>pha,h,rms</sub> = U<sub>LL</sub>/√3 = <strong>${(conv.phaseRmsV ?? 0).toFixed(3)} V</strong> (tải sao cân bằng, bậc không chia hết cho 3)</span>
+        `;
+      } else if (meta.kind === 'table_4_2_full_peak') {
+        calcResultHtml = `
+          <span>k<sub>h</sub> = <strong>${kVal}</strong> → </span>
+          <span>Biên độ Û<sub>o,h</sub> = k<sub>h</sub>·U<sub>d</sub> = <strong>${conv.peakV.toFixed(3)} V</strong></span> ·
+          <span>U<sub>o,h,rms</sub> = k<sub>h</sub>·U<sub>d</sub>/√2 = <strong>${conv.rmsV.toFixed(3)} V</strong></span>
+        `;
+      } else {
+        calcResultHtml = `
+          <span>k<sub>h</sub> = <strong>${kVal}</strong> → </span>
+          <span>Biên độ Û<sub>Ao,h</sub> = k<sub>h</sub>·(U<sub>d</sub>/2) = <strong>${conv.peakV.toFixed(3)} V</strong></span> ·
+          <span>U<sub>Ao,h,rms</sub> = k<sub>h</sub>·U<sub>d</sub>/(2√2) = <strong>${conv.rmsV.toFixed(3)} V</strong></span>
+        `;
+      }
     }
 
-    const formulaCaption = isThreePhaseLineRms
-      ? renderLatex('U_{LL,h,\\mathrm{rms}}=k_h U_d,\\quad U_{\\mathrm{pha},h,\\mathrm{rms}}=U_{LL,h,\\mathrm{rms}}/\\sqrt3', false)
-      : renderLatex('U_{h,\\mathrm{rms}}=\\frac{k_h (U_d/2)}{\\sqrt2}=\\frac{k_h U_d}{2\\sqrt2}', false);
-
-    const condViMap: Record<string, string> = {
-      'HT-half241':
-        'Đúng bảng in trong đề HK241; chỉ dùng các hệ số đã liệt kê (ô trống = null, không tự gán 0); không nội suy m_a.',
-      'HT-three68':
-        'm_f lớn là bội của 3; ô trống (null) nghĩa là chưa liệt kê. Mỗi biên tần (sideband) ± có hệ số riêng. Ô 4m_f±1 tại m_a=0.6 giữ nguyên 0.005 đúng bản chụp slide 68.',
-      'HT-half-slide':
-        'Chỉ giữ các dòng đọc rõ từ tài liệu gốc (m_f ≥ 9); các ô trống giữ null để đối chiếu bản gốc, không nội suy m_a.',
-    };
+    const formulaCaption = renderLatex(meta.formulaLatex, false);
 
     return `
       <section class="harmonic-card">
         <div class="harmonic-head">
           <div>
-            <h3>${escapeHtml(ht.id)} — ${escapeHtml(TOPOLOGY_LABELS[ht.topology] ?? ht.topology)}</h3>
-            <div class="norm-caption">Chuẩn hóa bảng: <strong>${escapeHtml(ht.normalization)}</strong> &nbsp;|&nbsp; ${formulaCaption}</div>
+            <h3>${escapeHtml(meta.titleVi)}</h3>
+            <div class="norm-caption">Chuẩn hóa: <strong>${renderRichText(meta.normalizationVi)}</strong> &nbsp;|&nbsp; ${formulaCaption}</div>
           </div>
-          <span class="badge badge-status-verified">${ht.status}</span>
+          <span class="badge badge-core">Đã đối chiếu slide</span>
         </div>
-        <div class="muted small">Điều kiện: ${escapeHtml(condViMap[ht.id] ?? ht.conditions)}</div>
+        <div class="muted small">Điều kiện: ${renderRichText(meta.conditionsVi)}</div>
+        <div class="harmonic-caution small">⚠ ${renderRichText(meta.cautionVi)}</div>
 
         <div class="table-scroll">
           <table class="data-table harmonic-table">
@@ -535,7 +598,7 @@ export class ReferenceController {
         </div>
 
         <div class="source-row">
-          <span class="source-badge">${escapeHtml(ht.source_id)}: ${escapeHtml(ht.locator)} ${doc ? `(${escapeHtml(doc.title)})` : ''}</span>
+          <span class="source-badge">${escapeHtml(meta.sourceLabelVi)}</span>
         </div>
       </section>
     `;
@@ -567,18 +630,22 @@ export class ReferenceController {
     });
 
     const pinSummary = selected.components
-      .map((comp) => `${comp.id}: ${comp.terminals[0]}→${comp.terminals[1]}${comp.dot ? ` (dot ${comp.dot})` : ''}`)
+      .map((comp) => {
+        const compName = comp.id === 'Vdc' ? 'U_d' : comp.id === 'AC' ? 'u_s' : comp.id;
+        return `${compName}: nút ${comp.terminals[0]} → ${comp.terminals[1]}${comp.dot ? ` (cực chấm ở ${comp.dot})` : ''}`;
+      })
       .join(' · ');
+    const cInfo = CIRCUIT_RECOGNITION_VI[selected.id];
 
     return `
       <div class="circuit-explorer">
         <div class="circuit-picker-row">
-          <label for="sel-circuit"><strong>Chọn mạch (${circuits.length} mạch đã kiểm chứng/suy dẫn):</strong></label>
+          <label for="sel-circuit"><strong>Chọn mạch biến đổi (${circuits.length} mạch trong chương trình):</strong></label>
           <select id="sel-circuit" class="select-input">
             ${circuits
               .map(
                 (c) =>
-                  `<option value="${escapeHtml(c.id)}" ${c.id === selected.id ? 'selected' : ''}>[${escapeHtml(c.chapter)}] ${escapeHtml(c.name)} (${escapeHtml(c.english)}) – ${c.priority}</option>`,
+                  `<option value="${escapeHtml(c.id)}" ${c.id === selected.id ? 'selected' : ''}>[${escapeHtml(CHAPTER_LABELS[c.chapter] ?? c.chapter)}] ${escapeHtml(CIRCUIT_RECOGNITION_VI[c.id]?.displayName ?? c.name)} (${escapeHtml(c.english)}) – ${c.priority}</option>`,
               )
               .join('')}
           </select>
@@ -587,8 +654,11 @@ export class ReferenceController {
         ${svgHtml}
 
         <div class="circuit-info-box">
-          <div><strong>Nhận diện:</strong> ${escapeHtml(selected.recognition)}</div>
-          <div class="muted tiny"><strong>Netlist:</strong> ${escapeHtml(pinSummary)}</div>
+          <div><strong>Đặc điểm nhận diện:</strong> ${renderRichText(cInfo?.recognition ?? formatProseTerminology(selected.recognition, { chapter: selected.chapter, topology: selected.topology }))}</div>
+          <details class="vars-details" style="margin-top:6px">
+            <summary>Cấu trúc đấu nối các phần tử (${selected.components.length} phần tử)</summary>
+            <div class="muted tiny" style="margin-top:4px">${renderRichText(pinSummary)}</div>
+          </details>
         </div>
 
         ${
@@ -599,19 +669,19 @@ export class ReferenceController {
                   ${states
                     .map(
                       (s) =>
-                        `<button type="button" class="chip chip-sm ${activeState?.id === s.id ? 'active' : ''}" data-state-pick="${escapeHtml(s.id)}">${escapeHtml(s.id.replace(`S-${selected.topology}-`, ''))}</button>`,
+                        `<button type="button" class="chip chip-sm ${activeState?.id === s.id ? 'active' : ''}" data-state-pick="${escapeHtml(s.id)}">${escapeHtml(formatSwitchingStateLabel(s))}</button>`,
                     )
                     .join('')}
                 </div>
                 ${
                   isParametric && activeState
                     ? `<div class="phase-sign-box">
-                        <span class="small"><strong>Chiều dòng pha (chọn transistor vs diode):</strong></span>
+                        <span class="small"><strong>Chiều dòng pha (xác định transistor hay diode đối song dẫn):</strong></span>
                         <div class="phase-sign-row">
                           ${(selected.topology === 'inv_half' ? ['A'] : ['A', 'B', 'C'])
                             .map(
                               (ph, idx) =>
-                                `<button type="button" class="chip chip-sm ${this.phaseSigns[idx] > 0 ? 'active' : ''}" data-ref-phase="${idx}">i_${ph} ${this.phaseSigns[idx] > 0 ? '> 0 (ra cực)' : '< 0 (vào cực)'}</button>`,
+                                `<button type="button" class="chip chip-sm ${this.phaseSigns[idx] > 0 ? 'active' : ''}" data-ref-phase="${idx}">i<sub>${ph}</sub> ${this.phaseSigns[idx] > 0 ? '> 0 (ra cực)' : '< 0 (vào cực)'}</button>`,
                             )
                             .join('')}
                         </div>
@@ -621,22 +691,22 @@ export class ReferenceController {
                 ${
                   activeState && resolved
                     ? `<div class="sw-answer-block">
-                        <div><strong>Khoảng:</strong> ${escapeHtml(activeState.interval)} · <strong>Điều kiện:</strong> ${escapeHtml(formatProseTerminology(activeState.conditions, { chapter: selected.chapter, topology: selected.topology }))}</div>
-                        <div><strong>Xung kích (gate):</strong> <code>${escapeHtml(formatGateSummary(activeState.gate))}</code></div>
+                        <div><strong>Khoảng làm việc:</strong> ${renderRichText(formatSwitchingIntervalVi(activeState.interval))} · <strong>Điều kiện:</strong> ${renderRichText(formatProseTerminology(activeState.conditions, { chapter: selected.chapter, topology: selected.topology }))}</div>
+                        <div><strong>Trạng thái xung kích:</strong> ${escapeHtml(formatGateSummary(activeState.gate))}</div>
                         <div><strong>Linh kiện thực sự dẫn:</strong> ${
                           resolved.conductingDevices.length > 0
                             ? resolved.conductingDevices.map((d) => `<span class="badge badge-ok">${escapeHtml(d)}</span>`).join(' ')
-                            : '<span class="muted">Không có (i=0)</span>'
+                            : '<span class="muted">Không có (i = 0)</span>'
                         }</div>
-                        ${resolved.notes.length > 0 ? `<ul class="sw-notes">${resolved.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>` : ''}
-                        <div><strong>Đường dòng:</strong> ${escapeHtml(activeState.current_path)}</div>
+                        ${resolved.notes.length > 0 ? `<ul class="sw-notes">${resolved.notes.map((n) => `<li>${renderRichText(n)}</li>`).join('')}</ul>` : ''}
+                        <div><strong>Đường dòng:</strong> ${renderRichText(formatSwitchingCurrentPathVi(activeState.current_path, activeState.id))}</div>
                         ${
                           Object.keys(activeState.values).length > 0
                             ? `<div class="kv-chips">${Object.entries(activeState.values)
                                 .map(([k, v]) => {
                                   const sigDisp = formatSignalDisplay(k);
                                   const valDisp = formatSwitchingValueExpr(k, v, selected.topology);
-                                  return `<span class="kv-chip" title="${escapeHtml(sigDisp.nameVi)}"><strong>${sigDisp.symbolHtml}</strong> = ${escapeHtml(valDisp)}</span>`;
+                                  return `<span class="kv-chip" title="${escapeHtml(sigDisp.nameVi)}"><strong>${sigDisp.symbolHtml}</strong> = ${renderRichText(valDisp)}</span>`;
                                 })
                                 .join('')}</div>`
                             : ''
@@ -645,7 +715,7 @@ export class ReferenceController {
                     : ''
                 }
               </div>`
-            : `<div class="muted small">Mạch này chưa có bảng trạng thái chi tiết trong switching_states.json.</div>`
+            : `<div class="muted small">Mạch này hiện không có bảng phân tích trạng thái đóng ngắt chi tiết.</div>`
         }
 
         ${
@@ -657,7 +727,7 @@ export class ReferenceController {
                     ${wfs
                       .map(
                         (w) =>
-                          `<button type="button" class="chip chip-sm ${this.selectedWaveformId === w.id ? 'active' : ''}" data-wf-pick="${escapeHtml(w.id)}">${escapeHtml(w.id)}</button>`,
+                          `<button type="button" class="chip chip-sm ${this.selectedWaveformId === w.id ? 'active' : ''}" data-wf-pick="${escapeHtml(w.id)}">${escapeHtml(formatWaveformLabel(w.id))}</button>`,
                       )
                       .join('')}
                   </div>
@@ -683,22 +753,27 @@ export class ReferenceController {
   private renderMistakesTab(): string {
     return `
       <div class="mistakes-list">
-        <p class="muted small">18 nhóm lỗi cá nhân trích từ lịch sử luyện tập (<code>personal_mistakes.json</code>) kèm nguyên nhân và cách khắc phục.</p>
+        <p class="muted small">18 lỗi sai điển hình thường gặp khi giải bài tập và đề thi EE2021, kèm biểu hiện nhầm lẫn và cách phòng tránh.</p>
         ${this.dataset.personal_mistakes
-          .map((m) => {
+          .map((m, idx) => {
             const qmId = `QM-${m.id}`;
             const hasDrill = this.dataset.questionsById.has(qmId);
+            const mCopy = MISTAKE_DISPLAY_MAP[m.id];
+            const title = mCopy?.title ?? formatProseTerminology(m.title);
+            const evidence = mCopy?.evidence ?? formatProseTerminology(m.evidence);
+            const remediation = mCopy?.remediation ?? formatProseTerminology(m.remediation);
+            const catLabel = mCopy?.categoryVi ?? 'Nhóm lỗi ôn thi';
             return `
               <article class="mistake-card">
                 <div class="formula-head">
-                  <div><strong>${escapeHtml(m.id)} – ${escapeHtml(formatProseTerminology(m.title))}</strong></div>
+                  <div><strong>${idx + 1}. ${renderRichText(title)}</strong></div>
                   <div class="formula-badges">
-                    <span class="badge badge-muted">Nguồn lỗi: ${escapeHtml(m.attribution)}</span>
+                    <span class="badge badge-muted">${escapeHtml(catLabel)}</span>
                     <span class="badge badge-prio">${m.priority}</span>
                   </div>
                 </div>
-                <div class="small"><strong>Ghi nhận:</strong> ${escapeHtml(m.evidence)}</div>
-                <div class="small text-ok"><strong>Khắc phục:</strong> ${escapeHtml(formatProseTerminology(m.remediation))}</div>
+                <div class="small"><strong>Biểu hiện thường gặp:</strong> ${renderRichText(evidence)}</div>
+                <div class="small text-ok"><strong>Cách khắc phục:</strong> ${renderRichText(remediation)}</div>
                 ${
                   hasDrill
                     ? `<div style="margin-top:0.5rem"><button type="button" class="btn btn-secondary btn-sm" data-drill-q="${escapeHtml(qmId)}">Làm ngay câu luyện lỗi này →</button></div>`
@@ -714,61 +789,98 @@ export class ReferenceController {
 
   private renderUnverifiedTab(): string {
     const unverifiedCircuits = this.dataset.circuits.filter((c) => c.status === 'UNVERIFIED');
+    const unverifiedDisplay: Record<string, { topic: string; reason: string }> = {
+      'U-AC3D': {
+        topic: 'Bộ điều áp xoay chiều 3 pha tải đấu tam giác (Δ)',
+        reason: 'Bài giảng Chương 5 xác nhận cấu hình 3 pha đấu sao (Y), chưa xác nhận đầy đủ cấu hình đấu tam giác nhánh độc lập trong phạm vi thi. Sơ đồ bên dưới chỉ để tham khảo.',
+      },
+      'U-PWM-FULL': {
+        topic: 'Giá trị hiệu dụng toàn phần của PWM đơn cực với m_f hữu hạn bất kỳ',
+        reason: 'Không có công thức đóng tổng quát trực tiếp trên slide giảng viên; công thức xấp xỉ cho m_f lớn được xếp vào kiến thức bổ trợ nâng cao (P3).',
+      },
+      'U-EXTRA-TABLE': {
+        topic: 'Một số ô bậc cao (2m_f±3, 3m_f, 4m_f) trong bảng sóng hài bán cầu',
+        reason: 'Một số ô chưa được liệt kê rõ trong bản trích xuất ban đầu nên giữ trống để tránh suy đoán; khi làm bài luôn đối chiếu bảng in kèm đề thi hoặc slide gốc.',
+      },
+      'U-OLD-Q': {
+        topic: 'Các đề thi cuối kỳ các học kỳ khác ngoài HK241 và HK221',
+        reason: 'Tài liệu gốc chưa đầy đủ cho toàn bộ các học kỳ cũ; không suy đoán cấu trúc đề năm nay từ số liệu thiếu.',
+      },
+      'U-DCM-RLE': {
+        topic: 'Các trường hợp dòng gián đoạn (DCM) và đảo chiều dòng đặc biệt ở bộ băm xung tải R–L–E',
+        reason: 'Phạm vi ôn tập chính tập trung ở trạng thái xác lập hai mức và điều kiện thông thường; các chế độ chuyển tiếp đặc biệt chưa được mô hình hóa đầy đủ.',
+      },
+    };
+    const accessLabels: Record<string, string> = {
+      full_text_in_chat: 'Đã đối chiếu nội dung văn bản',
+      partial_text_in_chat: 'Đối chiếu một phần',
+      image_and_text_in_chat: 'Đã đối chiếu hình ảnh & văn bản',
+      slide_and_pdf_verified: 'Đã đối chiếu trực tiếp slide/PDF',
+    };
+
     return `
       <div class="unverified-zone">
         <div class="unofficial-banner">
-          <strong>VÙNG KIỂM CHỨNG (UNVERIFIED) — KHÔNG RA ĐỀ MẶC ĐỊNH:</strong> Các mục dưới đây chưa được xác minh đầy đủ từ slide/PDF gốc của giảng viên. Ứng dụng giữ nguyên bản ghi theo dữ liệu gói gốc để bạn tự đối chiếu, tuyệt đối không đưa vào ngân hàng trắc nghiệm chấm máy.
+          <strong>MỤC CẦN KIỂM CHỨNG — KHÔNG RA ĐỀ MẶC ĐỊNH:</strong> Các nội dung dưới đây chưa được xác minh đầy đủ từ bài giảng gốc của giảng viên và được tách riêng hoàn toàn khỏi ngân hàng trắc nghiệm mặc định.
         </div>
 
-        <h3>1. Các điểm cần kiểm chứng (unverified_notes.json — ${this.dataset.unverified_notes.length} mục)</h3>
+        <h3>1. Các điểm cần lưu ý &amp; đối chiếu thêm (${this.dataset.unverified_notes.length} mục)</h3>
         <div class="formula-grid">
           ${this.dataset.unverified_notes
-            .map(
-              (u) => `
+            .map((u) => {
+              const copy = unverifiedDisplay[u.id];
+              return `
               <article class="formula-card unverified-card">
                 <div class="formula-head">
-                  <strong>${escapeHtml(u.topic)}</strong>
-                  <span class="badge badge-status-unverified">${escapeHtml(u.id)} · ${u.status}</span>
+                  <strong>${renderRichText(copy?.topic ?? formatProseTerminology(u.topic))}</strong>
+                  <span class="badge badge-status-unverified">Cần kiểm chứng</span>
                 </div>
-                <p class="small">${escapeHtml(u.reason)}</p>
+                <p class="small">${renderRichText(copy?.reason ?? formatProseTerminology(u.reason))}</p>
               </article>
-            `,
-            )
+            `;
+            })
             .join('')}
         </div>
 
-        <h3 style="margin-top:1.25rem">2. Sơ đồ tham khảo UNVERIFIED</h3>
+        <h3 style="margin-top:1.25rem">2. Sơ đồ tham khảo chưa thuộc phạm vi mặc định</h3>
         ${unverifiedCircuits
-          .map(
-            (c) => `
+          .map((c) => {
+            const cInfo = CIRCUIT_RECOGNITION_VI[c.id];
+            return `
             <div class="unverified-card" style="padding:1rem;border-radius:12px">
               <div class="formula-head">
-                <strong>${escapeHtml(c.id)} – ${escapeHtml(c.name)}</strong>
-                <span class="badge badge-status-unverified">UNVERIFIED · Chỉ tham khảo</span>
+                <strong>${escapeHtml(cInfo?.displayName ?? c.name)}</strong>
+                <span class="badge badge-status-unverified">Chỉ tham khảo</span>
               </div>
-              <p class="small">${escapeHtml(c.notes)}</p>
+              <p class="small">${renderRichText(cInfo?.recognition ?? formatProseTerminology(c.notes))}</p>
               ${renderCircuitSvg(c, { hideTitle: false })}
             </div>
-          `,
-          )
+          `;
+          })
           .join('')}
 
-        <h3 style="margin-top:1.25rem">3. Danh sách nguồn tài liệu (${this.dataset.sources.length} nguồn — sources.json)</h3>
+        <h3 style="margin-top:1.25rem">3. Danh mục tài liệu nguồn đối chiếu (${this.dataset.sources.length} nguồn)</h3>
         <div class="table-scroll">
           <table class="data-table compact">
-            <thead><tr><th>ID</th><th>Tài liệu</th><th>Trạng thái truy cập</th><th>Vị trí</th></tr></thead>
+            <thead><tr><th>Tài liệu</th><th>Trạng thái đối chiếu</th><th>Phạm vi trích dẫn</th></tr></thead>
             <tbody>
               ${this.dataset.sources
-                .map(
-                  (s) => `
+                .map((s) => {
+                  const cleanTitle =
+                    s.id === 'TABLE3'
+                      ? 'Slide Chương 5 Phần 2 — Bảng 4.3 sóng hài SinPWM 3 pha (Slide 68)'
+                      : s.title.replace(/image\([^)]*\)\.(webp|png|jpe?g)/gi, 'Ảnh chụp bài giảng / đề thi gốc');
+                  const cleanLocator = s.locator
+                    .replace(/image\([^)]*\)\.(webp|png|jpe?g)/gi, 'Ảnh chụp tài liệu gốc')
+                    .replace(/user message images?/gi, 'Ảnh chụp bài giảng / đề thi');
+                  return `
                   <tr>
-                    <td><code>${escapeHtml(s.id)}</code></td>
-                    <td>${escapeHtml(s.title)}</td>
-                    <td>${escapeHtml(s.access)}</td>
-                    <td class="muted small">${escapeHtml(s.locator)}</td>
+                    <td><strong>${escapeHtml(cleanTitle)}</strong></td>
+                    <td>${escapeHtml(accessLabels[s.access] ?? 'Tài liệu tham khảo')}</td>
+                    <td class="muted small">${escapeHtml(cleanLocator)}</td>
                   </tr>
-                `,
-                )
+                `;
+                })
                 .join('')}
             </tbody>
           </table>

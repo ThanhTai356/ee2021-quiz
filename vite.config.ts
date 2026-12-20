@@ -25,8 +25,16 @@ function injectSwPrecachePlugin(): Plugin {
         .sort()
         .map((f) => `./assets/${f}`);
 
-      // Compute deterministic build hash from built asset names + core data sizes
+      // Compute deterministic build hash from sw.js, index.html, built asset names, and core data files
+      const swSrc = fs.readFileSync(swPath, 'utf8');
+      const indexPath = path.join(distDir, 'index.html');
       const hash = crypto.createHash('sha256');
+      hash.update(swSrc);
+      if (fs.existsSync(indexPath)) {
+        hash.update('|idx:');
+        hash.update(fs.readFileSync(indexPath, 'utf8'));
+      }
+      hash.update('|assets:');
       hash.update(assetFiles.join('|'));
       if (fs.existsSync(dataDir)) {
         const dataFiles = fs.readdirSync(dataDir).filter((f) => f.endsWith('.json')).sort();
@@ -35,9 +43,8 @@ function injectSwPrecachePlugin(): Plugin {
           hash.update(`|${df}:${st.size}`);
         }
       }
-      const cacheVersion = `v4-${hash.digest('hex').slice(0, 8)}`;
+      const cacheVersion = `v5-${hash.digest('hex').slice(0, 8)}`;
 
-      const swSrc = fs.readFileSync(swPath, 'utf8');
       const injected = swSrc
         .replace("'/*__CACHE_VERSION__*/'", `'${cacheVersion}'`)
         .replace('/*__BUILD_ASSETS__*/', assetFiles.map((p) => `  '${p}',`).join('\n'));

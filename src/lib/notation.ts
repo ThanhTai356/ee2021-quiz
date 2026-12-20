@@ -158,7 +158,7 @@ export const NOTATION_GLOSSARY: NotationGlossaryEntry[] = [
     unit: 'V, A',
     physicalContext: 'Ký hiệu dấu mũ (ˆ) hoặc chỉ số m là BIÊN ĐỘ của một thành phần hình sin thuần túy: X_n (RMS) = X̂_n / √2.',
     sourceRef: 'Chuong 5_P2.pdf (s32, 36, 50: (Û_Ao)_h), HK241 (Câu 3 Bảng 1), CK182 (Câu 3: I_{1m}).',
-    confusionWarning: 'Bảng hài 1 pha (Bảng 4.1 / HK241) chuẩn hóa theo BIÊN ĐỘ /(U_d/2) → phải chia √2 để ra RMS; Bảng 3 pha (Bảng 4.3) đã là RMS áp dây /U_d!',
+    confusionWarning: 'Phân biệt bắt buộc 3 bảng hài SinPWM: Bảng 4.1 (1 pha bán cầu) chuẩn hóa biên độ/(U_d/2) → RMS = k_h·U_d/(2√2); Bảng 4.2 (1 pha cầu H) chuẩn hóa biên độ/U_d → RMS = k_h·U_d/√2; Bảng 4.3 (3 pha) đã là RMS áp dây/U_d → KHÔNG chia √2!',
     searchAliases: ['bien do', 'amplitude', 'peak', 'hat', 'dinh', 'bang hai', 'harmonic'],
   },
   {
@@ -433,6 +433,8 @@ export function formatLatexForDisplay(latex: string, ctx: NotationContext = {}):
   if (ctx.chapter !== 'AC-AC') {
     // Special exact pattern for F-pdc: P_o=V I_o=V_s I_{in} -> P_o=|U_o|I_o=U_d I_{\mathrm{in}}
     out = out.replace(/P_o=V\s*I_o=V_s\s*I_\{\\mathrm\{in\}\}/g, 'P_o=|U_o|I_o=U_d I_{\\mathrm{in}}');
+    // Clean up redundant leading factor "1(" in F-iso_half-gain: V_o/V_s=1(N_s/N_p)D -> U_o/U_d=(N_s/N_p)D
+    out = out.replace(/V_o\/V_s=1\(N_s\/N_p\)D/g, 'U_o/U_d=(N_s/N_p)D');
     out = out.replace(/\\Delta V_o(?![a-z])/g, '\\Delta U_o');
     out = out.replace(/\|V_o\|/g, '|U_o|');
     out = out.replace(/(?<!\\)V_o(?![a-z])/g, 'U_o');
@@ -863,8 +865,13 @@ const PROSE_REPLACEMENTS: Array<[RegExp, string]> = [
   ],
   [
     /Read normalization stated;\s*1ph peak divide √2,\s*three-phase line RMS divide √3 for nontriplen\./gi,
-    'Đọc đúng chuẩn hóa ghi trên bảng: bảng biên độ 1 pha chia √2 để ra RMS; bảng RMS áp dây 3 pha chia √3 để ra áp pha (bậc không chia hết cho 3).',
+    'Đọc đúng chuẩn hóa từng bảng: Bảng 4.1 (1 pha bán cầu, biên độ/(U_d/2)) nhân U_d/(2√2); Bảng 4.2 (1 pha cầu H, biên độ/U_d) nhân U_d/√2; Bảng 4.3 (3 pha, đã là RMS áp dây/U_d) nhân U_d (không chia √2), sang áp pha thì chia √3.',
   ],
+  [
+    /Theo topology trong circuits\.json;\s*dùng SI,\s*góc rad,\s*nếu V=\|Vo\| thì ghi rõ\.?/gi,
+    'Theo cực tính sơ đồ chuẩn EE2021; hệ đơn vị SI, góc tính bằng rad; với mạch Buck–Boost đảo cực phân biệt U_o có dấu âm và độ lớn |U_o|.',
+  ],
+  [/საშუალ\s*bình/g, 'trung bình'],
   [/Only the given table and assumptions\./gi, 'Chỉ sử dụng đúng bảng tra và giả thiết nêu trong đề.'],
   [/ideal complementary gating,\s*current reference leaves pole/gi, 'kích bổ sung lý tưởng (khóa trên/dưới ngược pha), chiều dòng dương đi ra khỏi cực nhánh'],
   [/DCM;\s*V=\|Vo\|\s*nearly constant;\s*no parasitic ringing/gi, 'chế độ dòng gián đoạn (DCM); |Uo| gần phẳng; bỏ qua dao động ký sinh'],
@@ -977,6 +984,30 @@ export function formatMcqOptionForDisplay(
     return formatProseTerminology(rawOption, ctx);
   }
 
+  // Circuit identification MCQ options: display full Vietnamese name for Push-pull
+  if (questionType === 'circuit_identification') {
+    if (rawOption === 'Push-pull') return 'Nguồn cách ly đẩy–kéo (Push-pull)';
+    return formatProseTerminology(rawOption, ctx);
+  }
+
+  // Mistake MCQ options: polish stray raw English/code tokens without breaking uniqueness
+  if (questionType === 'mistake') {
+    const mistakeOptMap: Record<string, string> = {
+      boundary: 'Ranh giới CCM–DCM',
+      'Us sqrt(0.5)': 'U_s\\sqrt{0.5}',
+      'Us cos30°': 'U_s\\cos 30^\\circ',
+      Us: 'U_s (bằng điện áp nguồn)',
+      '1 A chính xác': '1 A (tính sai không cộng bình phương)',
+      'chưa biết vì iA': 'Chưa xác định được vì chưa biết chiều dòng i_A',
+      'đợi dòng qua 0': 'Phải đợi dòng pha qua 0 mới đổi trạng thái',
+      '−100 W; II, tải→nguồn': '−100 W; góc phần tư II (tải → nguồn)',
+      '100 W; I': '+100 W; góc phần tư I',
+      '−100 W; IV': '−100 W; góc phần tư IV',
+      '100 W; II': '+100 W; góc phần tư II',
+    };
+    if (rawOption in mistakeOptMap) return mistakeOptMap[rawOption];
+  }
+
   // Formula & Mistake MCQ options: apply LaTeX formatter if math, else prose formatter
   const looksMath =
     /\\[a-zA-Z]+/.test(rawOption) ||
@@ -991,6 +1022,82 @@ export function formatMcqOptionForDisplay(
   return formatProseTerminology(rawOption, ctx);
 }
 
+const CLEAN_VAR_DESC: Record<string, { displayKey: string; displayDesc: string }> = {
+  T: { displayKey: 'T', displayDesc: 'Chu kỳ tuần hoàn của tín hiệu (s)' },
+  'x(t)': { displayKey: 'x(t)', displayDesc: 'Giá trị tức thời của điện áp hoặc dòng điện (V hoặc A)' },
+  X: { displayKey: 'X', displayDesc: 'Giá trị hiệu dụng toàn phần (cùng đơn vị với x)' },
+  X_0: { displayKey: 'X_0', displayDesc: 'Thành phần một chiều / trung bình (DC)' },
+  X_n: { displayKey: 'X_n', displayDesc: 'Giá trị hiệu dụng của sóng hài bậc n' },
+  n: { displayKey: 'n', displayDesc: 'Bậc sóng hài nguyên dương' },
+  'a_n,b_n': { displayKey: 'a_n, b_n', displayDesc: 'Hệ số khai triển Fourier (thành phần cos và sin)' },
+  ω: { displayKey: 'ω', displayDesc: 'Tần số góc cơ bản ω = 2πf_1 (rad/s)' },
+  f1: { displayKey: 'f_1', displayDesc: 'Tần số hài cơ bản (Hz)' },
+  d_k: { displayKey: 'd_k', displayDesc: 'Tỉ lệ thời gian chiếm dụng của khoảng trạng thái k (T_k / T)' },
+  X_k: { displayKey: 'X_k', displayDesc: 'Giá trị hằng của tín hiệu trong khoảng k' },
+  R: { displayKey: 'R', displayDesc: 'Điện trở tải (Ω)' },
+  L: { displayKey: 'L', displayDesc: 'Điện cảm (H)' },
+  Z_n: { displayKey: '|Z_n|', displayDesc: 'Độ lớn trở kháng tải ở sóng hài bậc n (Ω)' },
+  φ_n: { displayKey: 'φ_n', displayDesc: 'Góc lệch pha tải ở sóng hài bậc n (rad)' },
+  'U_n,I_n': { displayKey: 'U_n, I_n', displayDesc: 'Giá trị hiệu dụng điện áp và dòng điện sóng hài bậc n (V, A)' },
+  'U,I': { displayKey: 'U, I', displayDesc: 'Giá trị hiệu dụng toàn phần của điện áp và dòng điện (V, A)' },
+  'P,Q,S': { displayKey: 'P, Q, S', displayDesc: 'Công suất tác dụng (W), phản kháng (var), biểu kiến (VA)' },
+  k: { displayKey: 'k', displayDesc: 'Số pha (1 hoặc 3) hoặc tỉ lệ chu kỳ đóng (đóng ngắt chu kỳ nguyên)' },
+  'Vs,Ud': { displayKey: 'U_d', displayDesc: 'Điện áp nguồn một chiều ngõ vào / DC bus (V)' },
+  'Vo,Uo': { displayKey: 'U_o', displayDesc: 'Điện áp đầu ra trung bình có dấu (V)' },
+  V: { displayKey: '|U_o|', displayDesc: 'Độ lớn điện áp đầu ra trung bình (V)' },
+  D: { displayKey: 'D', displayDesc: 'Tỷ số thời gian đóng t_on / T_s (0 < D < 1)' },
+  'Ts,fs': { displayKey: 'T_s, f_s', displayDesc: 'Chu kỳ đóng ngắt (s) và tần số đóng ngắt f_s = 1/T_s (Hz)' },
+  'R,L,C': { displayKey: 'R, L, C', displayDesc: 'Điện trở tải (Ω), điện cảm (H), điện dung tụ lọc (F)' },
+  E: { displayKey: 'E', displayDesc: 'Sức điện động của tải R–L–E theo chiều quy ước u_o (V)' },
+  Io: { displayKey: 'I_o', displayDesc: 'Dòng điện tải trung bình (A; độ lớn với Buck–Boost)' },
+  IL: { displayKey: 'I_L', displayDesc: 'Dòng điện trung bình qua cuộn cảm (A)' },
+  'iL,io,iC': { displayKey: 'i_L, i_o, i_C', displayDesc: 'Dòng điện tức thời qua cuộn cảm, tải và tụ lọc (A)' },
+  'Iin,IS,ID': { displayKey: 'I_d, I_{S,tb}, I_{D,tb}', displayDesc: 'Dòng trung bình nguồn, khóa S và diode D trên cả chu kỳ T_s (A)' },
+  ΔiL: { displayKey: 'Δi_L', displayDesc: 'Độ nhấp nhô đỉnh–đỉnh của dòng cuộn cảm (A)' },
+  ΔVo: { displayKey: 'ΔU_o', displayDesc: 'Độ nhấp nhô đỉnh–đỉnh của điện áp đầu ra (V)' },
+  'Imax,Imin': { displayKey: 'i_{L,max}, i_{L,min}', displayDesc: 'Giá trị cực đại và cực tiểu tức thời của dòng cuộn cảm (A)' },
+  'Rcrit,Lcrit': { displayKey: 'R_crit, L_crit', displayDesc: 'Điện trở và điện cảm tới hạn tại ranh giới CCM–DCM (Ω, H)' },
+  K: { displayKey: 'K', displayDesc: 'Tham số không thứ nguyên K = 2Lf_s / R (dùng trong DCM)' },
+  M: { displayKey: 'M', displayDesc: 'Hệ số truyền đạt điện áp U_o / U_d' },
+  'V_S,off': { displayKey: 'U_{S,off,max}', displayDesc: 'Độ lớn điện áp khóa cực đại trên khóa S khi ngắt (V)' },
+  'V_D,reverse': { displayKey: '|u_{D,AK}|_max', displayDesc: 'Độ lớn điện áp khóa ngược cực đại trên diode D (V)' },
+  'U+,U−': { displayKey: 'U_+, U_-', displayDesc: 'Hai mức điện áp đầu ra của bộ băm xung hai mức (V)' },
+  R_ESR: { displayKey: 'R_ESR', displayDesc: 'Điện trở nối tiếp tương đương của tụ lọc (Ω)' },
+  'Np,Ns,Nr': { displayKey: 'N_p, N_s, N_r', displayDesc: 'Số vòng dây cuộn sơ cấp, thứ cấp và cuộn khử từ biến áp' },
+  Lm: { displayKey: 'L_m', displayDesc: 'Điện cảm từ hóa biến áp quy đổi về phía sơ cấp (H)' },
+  ILm: { displayKey: 'I_{Lm}', displayDesc: 'Dòng từ hóa trung bình quy đổi về sơ cấp (A)' },
+  Vpri: { displayKey: 'U_sơ cấp', displayDesc: 'Biên độ điện áp đặt lên cuộn sơ cấp biến áp (V)' },
+  Ud: { displayKey: 'U_d', displayDesc: 'Điện áp nguồn một chiều toàn bus DC (V)' },
+  'U_h,rms': { displayKey: 'U_{h,rms}', displayDesc: 'Giá trị hiệu dụng của sóng hài điện áp bậc h (V)' },
+  'U_1,rms': { displayKey: 'U_{1,rms}', displayDesc: 'Giá trị hiệu dụng thành phần cơ bản (hài bậc 1) của điện áp (V)' },
+  'U_AN, U_AB': { displayKey: 'U_{AN}, U_{AB}', displayDesc: 'Điện áp pha tải sao (U_{AN}) và điện áp dây (U_{AB}) (V)' },
+  'uAO,uBO,uCO': { displayKey: 'u_{AO}, u_{BO}, u_{CO}', displayDesc: 'Điện áp cực tức thời các nhánh so với trung điểm O của bus DC (V)' },
+  'sA,sB,sC': { displayKey: 's_A, s_B, s_C', displayDesc: 'Trạng thái khóa trên mỗi nhánh (1: đóng, 0: ngắt)' },
+  ma: { displayKey: 'm_a', displayDesc: 'Chỉ số điều chế biên độ (tỉ số biên độ sóng điều khiển trên sóng mang)' },
+  mf: { displayKey: 'm_f', displayDesc: 'Chỉ số điều chế tần số m_f = f_c / f_1' },
+  'fc,fs': { displayKey: 'f_c (f_s)', displayDesc: 'Tần số sóng mang tam giác / tần số đóng ngắt (Hz)' },
+  'r,rx': { displayKey: 'r, r_x', displayDesc: 'Tín hiệu điều khiển chuẩn hóa nằm trong [−1, 1]' },
+  d: { displayKey: 'd', displayDesc: 'Hệ số đóng cục bộ của khóa trên trong một chu kỳ sóng mang T_s' },
+  'Ts,T1': { displayKey: 'T_s, T_1', displayDesc: 'Chu kỳ sóng mang (T_s) và chu kỳ hài cơ bản (T_1) (s)' },
+  k_h: { displayKey: 'k_h', displayDesc: 'Hệ số sóng hài bậc h tra từ bảng theo đúng chuẩn hóa của bảng' },
+  δ: { displayKey: 'δ', displayDesc: 'Góc dịch pha giữa hai nhánh cầu H (rad)' },
+  'v*_x': { displayKey: 'u_x*', displayDesc: 'Điện áp pha đặt (tham chiếu) (V)' },
+  v0: { displayKey: 'u_0', displayDesc: 'Điện áp thứ tự không (offset chung) cộng thêm vào ba pha (V)' },
+  'n,h': { displayKey: 'n, h', displayDesc: 'Bậc sóng hài nguyên dương' },
+  Us: { displayKey: 'U_s', displayDesc: 'Giá trị hiệu dụng điện áp nguồn xoay chiều hình sin (V)' },
+  Um: { displayKey: 'U_m', displayDesc: 'Biên độ điện áp nguồn xoay chiều U_m = √2·U_s (V)' },
+  Uo: { displayKey: 'U_o', displayDesc: 'Giá trị hiệu dụng điện áp trên tải (U_{o,tb} là thành phần DC) (V)' },
+  θ: { displayKey: 'θ', displayDesc: 'Góc pha tức thời θ = ωt (rad)' },
+  'α,α1,α2': { displayKey: 'α, α_1, α_2', displayDesc: 'Góc kích (góc điều khiển) của SCR (rad)' },
+  β: { displayKey: 'β', displayDesc: 'Góc tắt dòng của SCR (rad)' },
+  φ: { displayKey: 'φ', displayDesc: 'Góc lệch pha tải R–L: φ = arctan(ωL/R) (rad)' },
+  'R,L': { displayKey: 'R, L', displayDesc: 'Điện trở tải (Ω) và điện cảm tải (H)' },
+  Z: { displayKey: '|Z|', displayDesc: 'Độ lớn trở kháng tải R–L ở tần số lưới √(R² + (ωL)²) (Ω)' },
+  'i,Io': { displayKey: 'i(θ), I_o', displayDesc: 'Dòng điện tải tức thời và giá trị hiệu dụng dòng tải (A)' },
+  'I_T,av,I_T,rms': { displayKey: 'I_{T,tb}, I_{T,rms}', displayDesc: 'Dòng điện trung bình và hiệu dụng qua mỗi SCR tính trên cả chu kỳ lưới (A)' },
+  'P,PF': { displayKey: 'P, PF', displayDesc: 'Công suất tác dụng trên tải (W) và hệ số công suất tổng (không thứ nguyên)' },
+};
+
 /**
  * Formats formula variable dictionary keys & descriptions for ReferenceView formula cards.
  */
@@ -999,12 +1106,20 @@ export function formatFormulaVarEntry(
   rawDesc: string,
   ctx: NotationContext = {},
 ): { displayKey: string; displayDesc: string } {
+  const clean = CLEAN_VAR_DESC[rawKey];
+  if (clean) {
+    // Context tweak for AC-AC k vs General k
+    if (rawKey === 'k' && ctx.chapter === 'AC-AC') {
+      return { displayKey: 'k', displayDesc: 'Tỉ lệ số chu kỳ đóng trên tổng chu kỳ điều khiển (n / (n + m))' };
+    }
+    return clean;
+  }
   let displayKey = rawKey;
   if (ctx.chapter !== 'AC-AC') {
-    if (rawKey === 'V_s' || rawKey === 'Vs') displayKey = 'U_d (cũ: V_s)';
-    else if (rawKey === 'V_o' || rawKey === 'Vo') displayKey = 'U_o (cũ: V_o)';
-    else if (rawKey === 'V') displayKey = '|U_o| (cũ: V)';
-    else if (rawKey === 'v_L') displayKey = 'u_L (cũ: v_L)';
+    if (rawKey === 'V_s' || rawKey === 'Vs') displayKey = 'U_d';
+    else if (rawKey === 'V_o' || rawKey === 'Vo') displayKey = 'U_o';
+    else if (rawKey === 'V') displayKey = '|U_o|';
+    else if (rawKey === 'v_L') displayKey = 'u_L';
     else if (rawKey === 'V_{S,off}') displayKey = 'U_{S,off,max}';
     else if (rawKey === 'V_{D,reverse}') displayKey = '|u_{D,AK}|_max';
   }
@@ -1012,6 +1127,98 @@ export function formatFormulaVarEntry(
     displayKey,
     displayDesc: formatProseTerminology(rawDesc, ctx),
   };
+}
+
+/**
+ * Selects only the variable-dictionary entries that actually appear in a formula's LaTeX
+ * (instead of dumping all ~25 generic chapter-wide variables on every card).
+ */
+export function filterRelevantFormulaVars(
+  latex: string,
+  variables: Record<string, string>,
+): Array<[string, string]> {
+  const matchTokens: Record<string, RegExp> = {
+    T: /\\int_0\^T|\\frac1T|\bT\b/,
+    'x(t)': /x\(t\)/,
+    X: /\bX\b|X\^2|\\hat X/,
+    X_0: /X_0/,
+    X_n: /X_n/,
+    n: /\bn\b|_n/,
+    'a_n,b_n': /a_n|b_n/,
+    ω: /\\omega/,
+    f1: /f_1|\\omega/,
+    d_k: /d_k/,
+    X_k: /X_k/,
+    R: /\bR\b/,
+    L: /\bL\b/,
+    Z_n: /Z_n/,
+    φ_n: /\\varphi_n/,
+    'U_n,I_n': /U_n|I_n|U_1|I_1/,
+    'U,I': /U_\{\\rm|I_\{\\rm|U_1|I_1/,
+    'P,Q,S': /\bP\b|P_1|Q_1|S_1|\bS\b/,
+    k: /\bk\b/,
+    'Vs,Ud': /V_s|U_d/,
+    'Vo,Uo': /V_o|U_o/,
+    V: /\bV\b/,
+    D: /\bD\b/,
+    'Ts,fs': /T_s|f_s/,
+    'R,L,C': /\bR\b|\bL\b|\bC\b/,
+    E: /\bE\b/,
+    Io: /I_o/,
+    IL: /I_L/,
+    'iL,io,iC': /i_L|i_o|i_C|i\(t\)/,
+    'Iin,IS,ID': /I_\{in\}|I_S|I_D|I_\{S,|I_\{D,/,
+    ΔiL: /\\Delta i/,
+    ΔVo: /\\Delta V_o|\\Delta U_o|\\Delta v/,
+    'Imax,Imin': /i_\{\\max|i_\{\\min/,
+    'Rcrit,Lcrit': /R_\{crit\}|L_\{crit\}/,
+    K: /\bK\b/,
+    M: /\bM\b/,
+    'V_S,off': /V_\{S,off\}/,
+    'V_D,reverse': /V_\{D,reverse\}/,
+    'U+,U−': /U_\+|U_-/,
+    R_ESR: /R_\{ESR\}/,
+    'Np,Ns,Nr': /N_p|N_s|N_r/,
+    Lm: /L_m/,
+    ILm: /I_\{Lm\}/,
+    Vpri: /V_\{pri\}/,
+    Ud: /U_d/,
+    'U_h,rms': /U_\{h,rms\}|U_\{n,rms\}|U_\{LL,h|U_\{ph,h/,
+    'U_1,rms': /U_\{1,rms\}|U_\{LL,1/,
+    'U_AN, U_AB': /U_\{AN|U_\{AB|u_\{AN|u_\{AB|U_\{LL/,
+    'uAO,uBO,uCO': /u_\{AO\}|u_\{BO\}|u_\{CO\}/,
+    'sA,sB,sC': /s_A|s_B|s_C|s_\{A,k\}/,
+    ma: /m_a/,
+    mf: /m_f/,
+    'fc,fs': /f_c|f_s/,
+    'r,rx': /\br\b|r_A|r_B|r_x/,
+    d: /\bd\b|d_k/,
+    'Ts,T1': /T_s|T_1/,
+    k_h: /k_h/,
+    δ: /\\delta/,
+    'v*_x': /v_[abcx]\^\*/,
+    v0: /v_0/,
+    'n,h': /\bn\b|\bh\b|_h|_n/,
+    Us: /U_s/,
+    Um: /U_m/,
+    Uo: /U_o|U_\{o,av\}/,
+    θ: /\\theta/,
+    'α,α1,α2': /\\alpha/,
+    β: /\\beta/,
+    φ: /\\varphi/,
+    'R,L': /\bR\b|\bL\b/,
+    Z: /\bZ\b/,
+    'i,Io': /\bi\b|i\(|I_o|I_\{L,1\}/,
+    'I_T,av,I_T,rms': /I_\{T,/,
+    'P,PF': /\bP\b|PF/,
+  };
+
+  const entries = Object.entries(variables);
+  const picked = entries.filter(([k]) => {
+    const re = matchTokens[k];
+    return re ? re.test(latex) : true;
+  });
+  return picked.length > 0 ? picked : entries.slice(0, 6);
 }
 
 /**

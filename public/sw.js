@@ -35,7 +35,20 @@ const CORE_PRECACHE = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(CORE_PRECACHE)).then(() => self.skipWaiting()),
+    caches
+      .open(SHELL_CACHE)
+      .then((cache) =>
+        Promise.all(
+          CORE_PRECACHE.map((url) => {
+            const req =
+              url === './' || url === './index.html' || url === './manifest.webmanifest'
+                ? new Request(url, { cache: 'reload' })
+                : new Request(url);
+            return cache.add(req);
+          }),
+        ),
+      )
+      .then(() => self.skipWaiting()),
   );
 });
 
@@ -84,10 +97,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network first with cached index.html fallback for offline subpath reload
+  // Navigation requests: network-first (revalidating with server) with versioned SHELL_CACHE fallback offline
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(new Request(req.url, { cache: 'no-cache' }))
         .then((res) => {
           if (res.ok) {
             const clone = res.clone();
@@ -95,39 +108,50 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./'))),
+        .catch(() =>
+          caches
+            .open(SHELL_CACHE)
+            .then((c) => c.match('./index.html').then((r) => r || c.match('./'))),
+        ),
     );
     return;
   }
 
-  // Waveform samples & data JSONs: cache-first in versioned DATA_CACHE
+  // Waveform samples & data JSONs: check current versioned DATA_CACHE/SHELL_CACHE first, else network
   if (url.pathname.includes('/data/')) {
     event.respondWith(
-      caches.match(req).then((cached) => {
+      caches.open(DATA_CACHE).then((dataCache) =>
+        dataCache.match(req).then((cachedData) => {
+          if (cachedData) return cachedData;
+          return caches.open(SHELL_CACHE).then((shellCache) =>
+            shellCache.match(req).then((cachedShell) => {
+              if (cachedShell) return cachedShell;
+              return fetch(req).then((res) => {
+                if (res.ok) {
+                  dataCache.put(req, res.clone());
+                }
+                return res;
+              });
+            }),
+          );
+        }),
+      ),
+    );
+    return;
+  }
+
+  // Static app assets (content-hashed JS, CSS, local KaTeX woff2 fonts): versioned SHELL_CACHE first
+  event.respondWith(
+    caches.open(SHELL_CACHE).then((shellCache) =>
+      shellCache.match(req).then((cached) => {
         if (cached) return cached;
         return fetch(req).then((res) => {
           if (res.ok) {
-            const clone = res.clone();
-            caches.open(DATA_CACHE).then((c) => c.put(req, clone));
+            shellCache.put(req, res.clone());
           }
           return res;
         });
       }),
-    );
-    return;
-  }
-
-  // Static app assets (JS, CSS, local KaTeX woff2 fonts): cache-first with runtime populate
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res.ok) {
-          const clone = res.clone();
-          caches.open(SHELL_CACHE).then((c) => c.put(req, clone));
-        }
-        return res;
-      });
-    }),
+    ),
   );
 });

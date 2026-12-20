@@ -2,6 +2,7 @@ import type { ComputedWaveform } from '../lib/waveformEngine';
 import { escapeHtml } from '../lib/katexRender';
 import { trimFloat } from '../lib/units';
 import { formatAxisUnitLabel, formatSignalDisplay } from '../lib/notation';
+import { formatWaveformLabel } from '../lib/questionCopy';
 
 const TRACE_COLORS = [
   '#2563eb', // blue
@@ -321,7 +322,7 @@ export function mountWaveformChart(
     const zoomToolbar =
       options.interactive !== false
         ? `<div class="wf-toolbar">
-            <span class="wf-source-tag">${wf.source === 'sample' ? 'Mẫu số WS' : wf.source === 'exam_override' ? 'Mốc đề thi' : 'Thuật toán W'}</span>
+            <span class="wf-source-tag">${wf.source === 'sample' ? 'Dạng sóng mẫu' : wf.source === 'exam_override' ? 'Mốc đề thi' : 'Dạng sóng giải tích'}</span>
             <div class="wf-zoom-btns">
               <button type="button" class="btn-xs" data-action="zoom-in" title="Phóng to trục X">Phóng to +</button>
               <button type="button" class="btn-xs" data-action="zoom-out" title="Thu nhỏ">Thu nhỏ −</button>
@@ -334,7 +335,7 @@ export function mountWaveformChart(
     target.innerHTML = `
       <div class="wf-wrap">
         ${zoomToolbar}
-        <svg viewBox="0 0 ${width} ${totalHeight}" class="wf-svg" role="img" aria-label="Đồ thị dạng sóng ${escapeHtml(wf.waveformId)}">
+        <svg viewBox="0 0 ${width} ${totalHeight}" class="wf-svg" role="img" aria-label="Đồ thị ${escapeHtml(formatWaveformLabel(wf.waveformId))}">
           ${panelSvgs.join('')}
           ${xLabels}
           ${axisTitle}
@@ -396,7 +397,7 @@ function openWaveformModal(
   overlay.innerHTML = `
     <div class="modal-dialog modal-wide" role="dialog" aria-modal="true" aria-label="Phóng to dạng sóng">
       <div class="modal-header">
-        <strong>${origOptions.hiddenSignalName ? 'Phóng to dạng sóng (ẩn tên)' : escapeHtml(wf.waveformId)}</strong>
+        <strong>${origOptions.hiddenSignalName ? 'Phóng to dạng sóng (ẩn tên)' : escapeHtml(formatWaveformLabel(wf.waveformId))}</strong>
         <button type="button" class="btn-icon modal-close" aria-label="Đóng">✕</button>
       </div>
       <div class="modal-body wf-modal-mount"></div>

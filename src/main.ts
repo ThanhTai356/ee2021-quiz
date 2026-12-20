@@ -172,9 +172,20 @@ class App {
     });
 
     try {
-      const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
-      // Proactively check for updated deployments when online
-      void reg.update().catch(() => undefined);
+      const reg = await navigator.serviceWorker.register('./sw.js', {
+        scope: './',
+        updateViaCache: 'none',
+      });
+      // Proactively check for updated deployments on load and when returning to foreground
+      const checkUpdate = () => {
+        if (navigator.onLine) {
+          void reg.update().catch(() => undefined);
+        }
+      };
+      checkUpdate();
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkUpdate();
+      });
       await this.refreshOfflineStatus();
     } catch {
       // Dev server or insecure context may reject SW; fail gracefully

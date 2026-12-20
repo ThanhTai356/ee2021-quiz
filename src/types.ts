@@ -329,6 +329,7 @@ export interface FilterConfig {
   topologies: string[]; // empty = all
   priorities: Priority[]; // default ['P1', 'P2']
   includeP3: boolean; // explicit separate P3 checkbox
+  includeSupplementary?: boolean; // default true; uncheck to focus strictly on core exam items
   difficulty: 'all' | Difficulty;
   method: string; // 'all' or specific method
   sessionSize: 10 | 20 | 50 | 0; // 0 = unlimited

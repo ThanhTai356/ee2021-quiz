@@ -21,10 +21,9 @@ import {
   resolveFieldUnit,
   trimFloat,
 } from '../lib/units';
-import { CHAPTER_LABELS, MODE_LABELS, TOPOLOGY_LABELS } from '../lib/search';
+import { CHAPTER_LABELS, METHOD_BADGE_LABELS, MODE_LABELS, TOPOLOGY_LABELS } from '../lib/search';
 import {
   buildOriginalExamNotationHint,
-  formatCalcTemplatePrompt,
   formatFieldDisplay,
   formatLatexForDisplay,
   formatMcqOptionForDisplay,
@@ -35,6 +34,16 @@ import {
   getFormulaAliasNote,
   type NotationContext,
 } from '../lib/notation';
+import { FORMULA_DISPLAY_MAP, MISTAKE_DISPLAY_MAP } from '../lib/formulaCopy';
+import {
+  CIRCUIT_RECOGNITION_VI,
+  formatSourceRefDisplay,
+  formatSwitchingCurrentPathVi,
+  getPolishedQuestionText,
+  getRelevantTemplateStepKeys,
+  polishTheoryAnswerDisplay,
+  type PolishedQuestionText,
+} from '../lib/questionCopy';
 import { renderCircuitSvg } from './CircuitSvg';
 import { mountWaveformChart } from './WaveformChart';
 import { mountScratchCanvas } from './ScratchCanvas';
@@ -246,6 +255,9 @@ export class QuizController {
       }
     }
 
+    const stateObj = q.type === 'switching_state' ? this.dataset.statesById.get(q.state_id) : undefined;
+    const polished = getPolishedQuestionText(q, stateObj);
+
     const modeBadge =
       q.type === 'mistake'
         ? MODE_LABELS.mistake
@@ -255,15 +267,22 @@ export class QuizController {
             ? MODE_LABELS.formula_mcq
             : MODE_LABELS[q.modes[0] ?? q.type] ?? q.type;
 
+    const methodBadge = METHOD_BADGE_LABELS[q.method] ?? q.method;
+    const suppBadge = polished.relevance.isSupplementary
+      ? `<span class="badge badge-supp" title="${escapeHtml(polished.relevance.reason ?? '')}">${escapeHtml(polished.relevance.badgeLabel)}</span>`
+      : '';
+
     const tagsHtml = hideIdentityTags
       ? `<span class="badge badge-mode">${escapeHtml(modeBadge)}</span>
-         <span class="badge badge-muted">Topology ẩn cho đến khi trả lời</span>
-         <span class="badge badge-prio">${q.priority}</span>`
+         <span class="badge badge-muted">Tên mạch ẩn cho đến khi trả lời</span>
+         <span class="badge badge-prio">${q.priority}</span>
+         ${suppBadge}`
       : `<span class="badge badge-mode">${escapeHtml(modeBadge)}</span>
          <span class="badge badge-ch">${escapeHtml(CHAPTER_LABELS[q.chapter] ?? q.chapter)}</span>
          <span class="badge badge-top">${escapeHtml(TOPOLOGY_LABELS[q.topology] ?? q.topology)}</span>
-         ${q.method !== 'general' ? `<span class="badge badge-method">${escapeHtml(q.method)}</span>` : ''}
+         ${q.method !== 'general' ? `<span class="badge badge-method">${escapeHtml(methodBadge)}</span>` : ''}
          <span class="badge badge-prio">${q.priority}</span>
+         ${suppBadge}
          ${isRetrySlot ? `<span class="badge badge-retry">Lặp lại câu sai</span>` : ''}`;
 
     this.container.innerHTML = `
@@ -277,10 +296,10 @@ export class QuizController {
           <span class="kbd-hint desktop-only">1-4 chọn · Space lật · Enter tiếp · ←/→</span>
         </div>
 
-        <article class="quiz-card">
+        <article class="quiz-card" data-q-id="${escapeHtml(q.id)}" data-q-type="${escapeHtml(q.type)}" data-session-mode="${escapeHtml(this.session.filter.mode)}">
           <div class="quiz-tags">${tagsHtml}</div>
-          <div class="quiz-prompt">${this.renderPromptHtml(q, tmplInst)}</div>
-          ${q.conditions && !hideIdentityTags ? `<div class="quiz-cond">Điều kiện: ${escapeHtml(formatProseTerminology(q.conditions, { chapter: q.chapter, topology: q.topology }))}</div>` : ''}
+          <div class="quiz-prompt">${this.renderPromptHtml(q, tmplInst, polished)}</div>
+          ${polished.conditions && !hideIdentityTags ? `<div class="quiz-cond">Điều kiện: ${renderRichText(polished.conditions)}</div>` : ''}
 
           <div class="quiz-visual-slot" data-slot="visual"></div>
 
@@ -288,7 +307,7 @@ export class QuizController {
             ${this.renderInteractionHtml(q, st, isMcq, tmplInst)}
           </div>
 
-          ${st.revealed ? this.renderAnswerRevealHtml(q, st, tmplInst) : ''}
+          ${st.revealed ? this.renderAnswerRevealHtml(q, st, tmplInst, polished) : ''}
         </article>
 
         <!-- Thumb-friendly sticky bottom bar (44px+ targets) -->
@@ -330,8 +349,11 @@ export class QuizController {
     this.bindEvents(q, st, isMcq, tmplInst);
   }
 
-  private renderPromptHtml(q: AnyQuestion, tmplInst: TemplateInstance | null): string {
-    const ctx = getQuestionNotationCtx(q);
+  private renderPromptHtml(
+    q: AnyQuestion,
+    tmplInst: TemplateInstance | null,
+    polished: PolishedQuestionText,
+  ): string {
     if (q.type === 'calculation_template' && tmplInst) {
       const paramChips = Object.entries(tmplInst.vars)
         .map(([k, v]) => {
@@ -340,24 +362,20 @@ export class QuizController {
           return `<span class="param-chip" title="${escapeHtml(fDisp.labelVi)}"><strong>${fDisp.symbolHtml}</strong> = ${escapeHtml(formatEngineering(v, u))}</span>`;
         })
         .join('');
-      const displayPrompt = formatCalcTemplatePrompt(q.prompt, q.target, q.topology, q.chapter);
       return `
-        <div>${renderRichText(displayPrompt)}</div>
+        <div>${renderRichText(polished.prompt)}</div>
         <div class="param-grid">${paramChips}</div>
       `;
     }
     const origNum =
       'original_number' in q && typeof q.original_number === 'number'
-        ? `<span class="orig-num">#${q.original_number}</span> `
+        ? `<span class="orig-num">Câu #${q.original_number}</span> `
         : '';
-    const promptText = ctx.preserveOriginalExam
-      ? q.prompt
-      : formatProseTerminology(q.prompt, { chapter: q.chapter, topology: q.topology });
-    const examNotationHint = ctx.preserveOriginalExam
-      ? buildOriginalExamNotationHint(q.prompt, q.chapter)
+    const examNotationHint = polished.preserveOriginalExam
+      ? buildOriginalExamNotationHint(polished.prompt, q.chapter)
       : null;
     return `
-      <div>${origNum}${renderRichText(promptText)}</div>
+      <div>${origNum}${renderRichText(polished.prompt)}</div>
       ${examNotationHint ? `<div class="notation-hint">${escapeHtml(examNotationHint)}</div>` : ''}
     `;
   }
@@ -433,7 +451,7 @@ export class QuizController {
         ${numericFields.length > 0 ? this.renderNumericInputFields(numericFields, st, q.tolerance, ctx) : ''}
         ${
           nonNumericKeys.length > 0
-            ? `<div class="rubric-hint muted small">Bài có ${nonNumericKeys.length} ý định tính/dãy giá trị (${escapeHtml(nonNumericLabels.join(', '))}) — đối chiếu rubric sau khi lật đáp án.</div>`
+            ? `<div class="rubric-hint muted small">Bài có ${nonNumericKeys.length} ý định tính hoặc chuỗi giá trị (${escapeHtml(nonNumericLabels.join(', '))}) — đối chiếu đáp án chuẩn sau khi lật đáp án.</div>`
             : ''
         }
         ${
@@ -476,7 +494,7 @@ export class QuizController {
                 .map(
                   (ph, idx) => `
                   <button type="button" class="chip ${st.phaseSigns[idx] > 0 ? 'active' : ''}" data-phase-toggle="${idx}">
-                    i_${ph} ${st.phaseSigns[idx] > 0 ? '> 0 (ra cực)' : '< 0 (vào cực)'}
+                    i<sub>${ph}</sub> ${st.phaseSigns[idx] > 0 ? '> 0 (ra cực)' : '< 0 (vào cực)'}
                   </button>
                 `,
                 )
@@ -558,13 +576,15 @@ export class QuizController {
     q: AnyQuestion,
     st: QuestionLocalState,
     tmplInst: TemplateInstance | null,
+    polished: PolishedQuestionText,
   ): string {
     const parts: string[] = [];
+    let suppressExplanation = false;
 
     // Non-official answer disclaimer when official_answer === false
     if (q.official_answer === false) {
       parts.push(
-        `<div class="unofficial-banner">Lưu ý: Lời giải biên soạn kiểm chứng (<code>official_answer: false</code>) — không phải đáp án chính thức phát hành từ giảng viên.</div>`,
+        `<div class="unofficial-banner">Lưu ý: Lời giải tham khảo đã được kiểm chứng lại bằng tính toán — không phải bản đáp án chính thức do giảng viên phát hành.</div>`,
       );
     }
 
@@ -572,6 +592,7 @@ export class QuizController {
     const dispCtx: NotationContext = { chapter: q.chapter, topology: q.topology };
     if (q.type === 'formula') {
       const fRec = q.formula_id ? this.dataset.formulasById.get(q.formula_id) : undefined;
+      const fCopy = fRec ? FORMULA_DISPLAY_MAP[fRec.id] : undefined;
       const formattedAns = formatLatexForDisplay(q.answer, dispCtx);
       const aliasNote = getFormulaAliasNote(q.answer, formattedAns);
       parts.push(`<div class="answer-latex-box">${renderLatex(formattedAns, true)}</div>`);
@@ -579,23 +600,33 @@ export class QuizController {
         parts.push(`<div class="formula-alias-note">${escapeHtml(aliasNote)}</div>`);
       }
       if (fRec) {
+        const signText = fCopy?.signConvention ?? formatProseTerminology(fRec.sign_convention, dispCtx);
+        const timeText = fCopy?.timeBasis ?? formatProseTerminology(fRec.time_basis, dispCtx);
         parts.push(`
           <div class="meta-detail-grid">
-            <div><strong>Quy ước dấu:</strong> ${escapeHtml(formatProseTerminology(fRec.sign_convention, dispCtx))}</div>
-            <div><strong>Cơ sở thời gian:</strong> ${escapeHtml(formatProseTerminology(fRec.time_basis, dispCtx))}</div>
+            <div><strong>Quy ước dấu:</strong> ${renderRichText(signText)}</div>
+            <div><strong>Cơ sở thời gian:</strong> ${renderRichText(timeText)}</div>
           </div>
         `);
       }
     } else if (q.type === 'theory' || q.type === 'mistake' || q.type === 'circuit_identification' || q.type === 'waveform') {
       const dispAns =
         q.type === 'theory'
-          ? formatProseTerminology(String(q.answer), dispCtx)
+          ? polishTheoryAnswerDisplay(q.id, String(q.answer), { chapter: q.chapter, topology: q.topology })
           : formatMcqOptionForDisplay(String(q.answer), q.type, dispCtx);
-      parts.push(`<div class="answer-main"><strong>Đáp án:</strong> ${renderOptionHtml(dispAns)}</div>`);
+      parts.push(
+        `<div class="answer-main"><strong>Đáp án:</strong> ${
+          q.type === 'theory' ? renderRichText(dispAns) : renderOptionHtml(dispAns)
+        }</div>`,
+      );
+      if (q.type === 'theory' && polished.explanation.trim() === dispAns.trim()) {
+        suppressExplanation = true;
+      }
       if (q.type === 'circuit_identification') {
         const c = this.dataset.circuitsById.get((q as CircuitQuestion).circuit_id);
         if (c) {
-          parts.push(`<div class="small"><strong>${escapeHtml(c.name)}</strong> (${escapeHtml(c.english)}) — ${escapeHtml(formatProseTerminology(c.recognition, dispCtx))}</div>`);
+          const cInfo = CIRCUIT_RECOGNITION_VI[c.id];
+          parts.push(`<div class="small"><strong>${escapeHtml(cInfo?.displayName ?? c.name)}</strong> (${escapeHtml(c.english)})</div>`);
         }
       }
     } else if (q.type === 'switching_state') {
@@ -607,25 +638,27 @@ export class QuizController {
           .map(([k, v]) => {
             const sigDisp = formatSignalDisplay(k);
             const exprDisp = formatSwitchingValueExpr(k, v, stateObj.topology);
-            return `<tr><td title="${escapeHtml(sigDisp.nameVi)}"><strong>${sigDisp.symbolHtml}</strong> <span class="muted tiny">(${escapeHtml(sigDisp.nameVi)})</span></td><td>${escapeHtml(exprDisp)}</td></tr>`;
+            return `<tr><td title="${escapeHtml(sigDisp.nameVi)}"><strong>${sigDisp.symbolHtml}</strong> <span class="muted tiny">(${escapeHtml(sigDisp.nameVi)})</span></td><td>${renderRichText(exprDisp)}</td></tr>`;
           })
           .join('');
         parts.push(`
           <div class="sw-answer-block">
-            <div><strong>Xung kích (gate):</strong> <code>${escapeHtml(formatGateSummary(stateObj.gate))}</code></div>
+            <div><strong>Trạng thái xung kích:</strong> ${escapeHtml(formatGateSummary(stateObj.gate))}</div>
             <div><strong>Linh kiện thực sự dẫn:</strong> ${
               resolved.conductingDevices.length > 0
                 ? resolved.conductingDevices.map((d) => `<span class="badge badge-ok">${escapeHtml(d)}</span>`).join(' ')
-                : '<span class="muted">Không có linh kiện bán dẫn dẫn (iL = 0)</span>'
+                : '<span class="muted">Không có linh kiện bán dẫn dẫn (i_L = 0)</span>'
             }</div>
             ${resolved.notes.length > 0 ? `<ul class="sw-notes">${resolved.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>` : ''}
-            <div><strong>Đường dòng:</strong> ${escapeHtml(stateObj.current_path)}</div>
+            <div><strong>Đường dòng:</strong> ${renderRichText(formatSwitchingCurrentPathVi(stateObj.current_path, stateObj.id))}</div>
             ${valsHtml ? `<div class="table-scroll"><table class="data-table compact"><thead><tr><th>Đại lượng tức thời</th><th>Biểu thức (theo quy ước chuẩn EE2021)</th></tr></thead><tbody>${valsHtml}</tbody></table></div>` : ''}
           </div>
         `);
       }
     } else if (q.type === 'calculation_template' && tmplInst) {
+      const relevantKeys = new Set(getRelevantTemplateStepKeys(q as CalculationTemplate));
       const stepsHtml = Object.entries(tmplInst.computed)
+        .filter(([k]) => relevantKeys.has(k))
         .map(([k, v]) => {
           const rawExpr = (q as CalculationTemplate).expressions.find(([name]) => name === k)?.[1] ?? '';
           const dispExpr = formatTemplateExprDisplay(rawExpr, q.topology);
@@ -646,7 +679,7 @@ export class QuizController {
           <span class="ans-val-big">${escapeHtml(formatEngineering(tmplInst.expected, tmplInst.unit))}</span>
         </div>
         <details class="steps-details" open>
-          <summary>Các bước thế số (SI)</summary>
+          <summary>Các bước thế số (hệ SI)</summary>
           <div class="table-scroll">
             <table class="data-table compact">
               <thead><tr><th>Đại lượng</th><th>Biểu thức</th><th class="num">Giá trị</th></tr></thead>
@@ -662,7 +695,7 @@ export class QuizController {
         .map(([k, v]) => {
           const u = resolveFieldUnit(k, se.numeric_units);
           const fDisp = formatFieldDisplay(k, seCtx);
-          const showOldTag = fDisp.oldAlias && fDisp.oldAlias !== fDisp.plainSymbol;
+          const showOldTag = polished.preserveOriginalExam && fDisp.oldAlias && fDisp.oldAlias !== fDisp.plainSymbol;
           const formatted =
             typeof v === 'number'
               ? formatEngineering(v, u)
@@ -680,8 +713,9 @@ export class QuizController {
           </table>
         </div>
       `);
-      if (se.official_key_summary) {
-        parts.push(`<div class="official-note"><strong>Tóm tắt đáp án đề gốc:</strong> ${escapeHtml(se.official_key_summary)}</div>`);
+      const summaryText = polished.officialKeySummary ?? (se.official_key_summary ? formatProseTerminology(se.official_key_summary, seCtx) : undefined);
+      if (summaryText) {
+        parts.push(`<div class="official-note"><strong>Tóm tắt đáp án đề gốc:</strong> ${renderRichText(summaryText)}</div>`);
       }
       if (se.complete_model_values) {
         const modelRows = Object.entries(se.complete_model_values)
@@ -718,32 +752,34 @@ export class QuizController {
     }
 
     // Explanation
-    if (q.explanation) {
-      parts.push(`<div class="explanation-box"><strong>Giải thích:</strong> ${renderRichText(formatProseTerminology(q.explanation, dispCtx))}</div>`);
+    if (polished.explanation && !suppressExplanation) {
+      parts.push(`<div class="explanation-box"><strong>Giải thích:</strong> ${renderRichText(polished.explanation)}</div>`);
     }
 
-    // Mistake warnings
+    // Mistake warnings (no raw M-* IDs)
     if (q.mistake_ids && q.mistake_ids.length > 0) {
       const mCards = q.mistake_ids
         .map((mid) => this.dataset.mistakesById.get(mid))
         .filter(Boolean)
-        .map(
-          (m) =>
-            `<div class="mistake-pill"><strong>⚠ ${escapeHtml(m!.id)} – ${escapeHtml(formatProseTerminology(m!.title))}:</strong> ${escapeHtml(formatProseTerminology(m!.remediation))}</div>`,
-        )
+        .map((m) => {
+          const mCopy = MISTAKE_DISPLAY_MAP[m!.id];
+          const title = mCopy?.title ?? formatProseTerminology(m!.title);
+          const rem = mCopy?.remediation ?? formatProseTerminology(m!.remediation);
+          return `<div class="mistake-pill"><strong>⚠ Lưu ý dễ nhầm – ${renderRichText(title)}:</strong> ${renderRichText(rem)}</div>`;
+        })
         .join('');
       if (mCards) parts.push(`<div class="mistakes-wrap">${mCards}</div>`);
     }
 
-    // Source badges (ALWAYS subtle, AFTER answer reveal!)
+    // Source badges (human-readable Vietnamese, subtle, AFTER answer reveal!)
     if (q.sources && q.sources.length > 0) {
       const badges = q.sources
         .map((s) => {
           const doc = this.dataset.sourcesById.get(s.source_id);
-          const title = doc ? `${doc.title} (${s.locator})` : `${s.source_id} (${s.locator})`;
-          return `<span class="source-badge" title="${escapeHtml(title)}">${escapeHtml(s.source_id)}: ${escapeHtml(s.locator)}</span>`;
+          const srcDisp = formatSourceRefDisplay(s, doc);
+          return `<span class="source-badge" title="${escapeHtml(srcDisp.title)}">${escapeHtml(srcDisp.label)}</span>`;
         })
-        .join('');
+        .join(' ');
       parts.push(`<div class="source-row"><span class="muted tiny">Nguồn:</span> ${badges}</div>`);
     }
 

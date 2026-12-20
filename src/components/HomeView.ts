@@ -54,7 +54,7 @@ export function renderHomeView(
       <div class="hero-top">
         <div>
           <h1 class="hero-title">EE2021 – Cơ sở Điện tử Công suất</h1>
-          <p class="hero-sub">Ôn thi cuối kỳ HCMUT • ${stats.overall.total} mục đã kiểm tra cấu trúc • Offline-first</p>
+          <p class="hero-sub">Ôn thi cuối kỳ HCMUT • ${stats.overall.total} câu ôn tập • Học ngoại tuyến (Offline)</p>
         </div>
         <button type="button" class="btn btn-secondary" data-act="stats">
           Thống kê (${stats.overall.mastered}/${stats.overall.total})
@@ -89,7 +89,7 @@ export function renderHomeView(
 
       <!-- Filter 1: Content Mode -->
       <div class="filter-block">
-        <label class="filter-label">1. Loại nội dung (Mode)</label>
+        <label class="filter-label">1. Dạng câu hỏi ôn tập</label>
         <div class="chip-grid" role="radiogroup" aria-label="Loại nội dung">
           ${ORDERED_MODES.map((m) => {
             const cnt = filterQuestions(dataset.allQuestions, { ...filter, mode: m }).length;
@@ -103,7 +103,7 @@ export function renderHomeView(
       <!-- Filter 2: Chapter & Topology Multi-select -->
       <div class="filter-block">
         <div class="filter-row-head">
-          <label class="filter-label">2. Chương &amp; Topology (chọn nhiều đồng thời)</label>
+          <label class="filter-label">2. Chương &amp; Mạch biến đổi (chọn nhiều đồng thời)</label>
           ${
             filter.chapters.length > 0 || filter.topologies.length > 0
               ? `<button type="button" class="btn-link" data-act="clear-ch-top">Bỏ chọn tất cả</button>`
@@ -122,7 +122,7 @@ export function renderHomeView(
         </div>
 
         <details class="topo-details" ${filter.topologies.length > 0 ? 'open' : ''}>
-          <summary>Chọn chi tiết Topology (${filter.topologies.length === 0 ? 'Tất cả' : `${filter.topologies.length} đã chọn`})</summary>
+          <summary>Chọn chi tiết mạch biến đổi (${filter.topologies.length === 0 ? 'Tất cả' : `${filter.topologies.length} đã chọn`})</summary>
           <div class="topo-groups">
             ${chapters
               .filter((ch) => filter.chapters.length === 0 || filter.chapters.includes(ch))
@@ -166,7 +166,13 @@ export function renderHomeView(
               <span>Mở P3 (Mở rộng)</span>
             </label>
           </div>
-          <div class="muted tiny">UNVERIFIED luôn tách riêng trong Tra cứu → Vùng kiểm chứng.</div>
+          <div class="checkbox-row" style="margin-top:6px">
+            <label class="check-pill check-supp">
+              <input type="checkbox" data-supp="1" ${filter.includeSupplementary !== false ? 'checked' : ''} />
+              <span>Bao gồm câu tự sinh &amp; kiến thức bổ trợ</span>
+            </label>
+          </div>
+          <div class="muted tiny">Chế độ ôn mặc định ưu tiên câu sát đề thi và bài giảng trước. Nội dung chưa kiểm chứng tách riêng ở Tra cứu → Cần kiểm chứng.</div>
         </div>
 
         <div class="filter-block">
@@ -206,7 +212,7 @@ export function renderHomeView(
 
       ${
         matched.length === 0
-          ? `<div class="empty-warn">Không có câu hỏi nào khớp tổ hợp bộ lọc hiện tại. Hãy nới rộng phương pháp, topology hoặc bật P3.</div>`
+          ? `<div class="empty-warn">Không có câu hỏi nào khớp tổ hợp bộ lọc hiện tại. Hãy nới rộng phương pháp, mạch biến đổi hoặc bật thêm kiến thức bổ trợ / P3.</div>`
           : ''
       }
     </section>
@@ -284,6 +290,11 @@ export function renderHomeView(
   container.querySelector<HTMLInputElement>('[data-p3]')?.addEventListener('change', (e) => {
     const checked = (e.target as HTMLInputElement).checked;
     cb.onUpdateFilter({ ...filter, includeP3: checked });
+  });
+
+  container.querySelector<HTMLInputElement>('[data-supp]')?.addEventListener('change', (e) => {
+    const checked = (e.target as HTMLInputElement).checked;
+    cb.onUpdateFilter({ ...filter, includeSupplementary: checked });
   });
 
   container.querySelector<HTMLSelectElement>('#sel-method')?.addEventListener('change', (e) => {

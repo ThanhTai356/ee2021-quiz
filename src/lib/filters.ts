@@ -1,5 +1,6 @@
 import type { AnyQuestion, ContentMode, DatasetBundle, FilterConfig, Priority, ProgressRecord } from '../types';
 import { fisherYatesShuffle } from './templateSolver';
+import { getExamPriorityRank, getQuestionRelevance } from './questionCopy';
 
 export function createDefaultFilter(): FilterConfig {
   return {
@@ -8,6 +9,7 @@ export function createDefaultFilter(): FilterConfig {
     topologies: [],
     priorities: ['P1', 'P2'],
     includeP3: false,
+    includeSupplementary: true,
     difficulty: 'all',
     method: 'all',
     sessionSize: 20,
@@ -86,6 +88,11 @@ export function filterQuestions(
       if (q.method.toLowerCase() !== methodNorm) return false;
     }
 
+    // 6. Optional supplementary toggle (when explicitly unchecked, keep strictly core exam/lecturer items)
+    if (filter.includeSupplementary === false && getQuestionRelevance(q).isSupplementary) {
+      return false;
+    }
+
     return true;
   });
 }
@@ -131,11 +138,26 @@ export function buildSessionQueue(
     }
   }
 
+  const shuffleByExamRelevance = (items: AnyQuestion[]): AnyQuestion[] => {
+    const groups = new Map<number, AnyQuestion[]>();
+    for (const q of items) {
+      const rank = getExamPriorityRank(q);
+      if (!groups.has(rank)) groups.set(rank, []);
+      groups.get(rank)!.push(q);
+    }
+    const ranks = Array.from(groups.keys()).sort((a, b) => a - b);
+    const out: AnyQuestion[] = [];
+    for (const r of ranks) {
+      out.push(...fisherYatesShuffle(groups.get(r)!, rng));
+    }
+    return out;
+  };
+
   const ordered = [
     ...fisherYatesShuffle(b0, rng),
     ...fisherYatesShuffle(b1, rng),
-    ...fisherYatesShuffle(b2, rng),
-    ...fisherYatesShuffle(b3, rng),
+    ...shuffleByExamRelevance(b2),
+    ...shuffleByExamRelevance(b3),
   ];
 
   const ids = ordered.map((q) => q.id);

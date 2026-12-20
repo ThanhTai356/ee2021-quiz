@@ -66,6 +66,7 @@ function sanitizeFilter(raw: unknown, fallback: FilterConfig): FilterConfig {
         ? f.priorities.filter((x): x is 'P1' | 'P2' | 'P3' => x === 'P1' || x === 'P2' || x === 'P3')
         : ['P1', 'P2'],
     includeP3: Boolean(f.includeP3),
+    includeSupplementary: typeof f.includeSupplementary === 'boolean' ? f.includeSupplementary : true,
     difficulty: f.difficulty === 'easy' || f.difficulty === 'medium' || f.difficulty === 'hard' ? f.difficulty : 'all',
     method: typeof f.method === 'string' ? f.method : 'all',
     sessionSize: f.sessionSize === 10 || f.sessionSize === 20 || f.sessionSize === 50 || f.sessionSize === 0 ? f.sessionSize : 20,

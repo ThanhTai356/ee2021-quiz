@@ -48,7 +48,7 @@ export function openStatsModal(
       <div class="modal-body stats-body">
         <div class="stats-kpi-row">
           <div class="kpi"><span class="kpi-val">${stats.overall.attempted}</span><span class="kpi-lbl">Đã làm / ${stats.overall.total}</span></div>
-          <div class="kpi"><span class="kpi-val text-ok">${stats.overall.mastered}</span><span class="kpi-lbl">Đã thuộc (streak≥1)</span></div>
+          <div class="kpi"><span class="kpi-val text-ok">${stats.overall.mastered}</span><span class="kpi-lbl">Đã nắm vững</span></div>
           <div class="kpi"><span class="kpi-val text-danger">${stats.overall.wrongPending}</span><span class="kpi-lbl">Sai / Chưa thuộc</span></div>
           <div class="kpi"><span class="kpi-val text-warn">${stats.overall.due}</span><span class="kpi-lbl">Đến hạn ôn</span></div>
         </div>
@@ -91,10 +91,10 @@ export function openStatsModal(
             </table>
           </div>
 
-          <h4>Theo Topology</h4>
+          <h4>Theo Mạch biến đổi</h4>
           <div class="table-scroll">
             <table class="data-table">
-              <thead><tr><th>Topology</th><th class="num">Đã làm</th><th class="num">Thuộc</th><th class="num">Sai</th><th class="num">Đến hạn</th></tr></thead>
+              <thead><tr><th>Mạch biến đổi</th><th class="num">Đã làm</th><th class="num">Thuộc</th><th class="num">Sai</th><th class="num">Đến hạn</th></tr></thead>
               <tbody>${renderRows(stats.byTopology, TOPOLOGY_LABELS)}</tbody>
             </table>
           </div>
@@ -145,8 +145,8 @@ export function openStatsModal(
       <div class="confirm-box">
         <div>Tìm thấy <strong>${res.count}</strong> bản ghi hợp lệ${res.skippedUnknown > 0 ? ` (bỏ qua ${res.skippedUnknown} ID lạ)` : ''}. Chọn cách nhập:</div>
         <div class="confirm-btns">
-          <button type="button" class="btn btn-primary btn-sm" data-confirm-import="merge">Gộp (Merge)</button>
-          <button type="button" class="btn btn-warn btn-sm" data-confirm-import="replace">Ghi đè (Replace)</button>
+          <button type="button" class="btn btn-primary btn-sm" data-confirm-import="merge">Gộp tiến độ</button>
+          <button type="button" class="btn btn-warn btn-sm" data-confirm-import="replace">Thay thế toàn bộ</button>
           <button type="button" class="btn btn-secondary btn-sm" data-confirm-import="cancel">Hủy</button>
         </div>
       </div>
